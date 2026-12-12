@@ -7,7 +7,7 @@
     "P41"
   ],
   "objective": "Maximise defensible numeric coverage across every applicable Local-54 county, constituency and ward cell by systematically exhausting direct, derived, secondary, spatial, statistical small-area, temporal projection and constrained downscaling methods before retaining an unavailable disposition.",
-  "baseline_source": "data/completeness/local-54-summary.json",
+  "baseline_source": "data/p40/frozen-local-54-summary.json",
   "frozen_pre_p41_baseline": {
     "total_cells": 96498,
     "numeric_evidence_cells": 6007,

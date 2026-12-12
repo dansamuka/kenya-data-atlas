@@ -9,7 +9,7 @@
 // reclassifies nothing in the underlying ledger.
 import fs from 'node:fs';
 import path from 'node:path';
-import { REASON_CLASSIFICATIONS } from '../p40/reason-classifications.mjs';
+import { currentClassifications } from './current-reason-classifications.mjs';
 import { selectMethod } from './method-selection.mjs';
 
 const root = process.cwd();
@@ -25,6 +25,7 @@ function fail(message) {
 }
 
 function main() {
+  const REASON_CLASSIFICATIONS = currentClassifications(readJson('data/audit/local-54-reaudit-queue.json'), readJson('data/p40/frozen-local-54-reaudit-queue.json'));
   const policy = readJson('data/policy/local-54-indicator-contract.json');
   const manifest = readJson('data/completeness/local-54-indicator-manifest.json');
   const ledger = readJson('data/completeness/local-54-slot-ledger.json');
@@ -71,7 +72,7 @@ function main() {
       let sourceUrl = null;
 
       if (isFullyNumeric) {
-        barrierClassification = 'already_numeric';
+        barrierClassification = a.statusCounts.published_modelled ? 'already_modelled' : 'already_numeric';
       } else if (isCountyOnlyBelowCounty || isFullyNotApplicable) {
         barrierClassification = 'not_applicable';
       } else {

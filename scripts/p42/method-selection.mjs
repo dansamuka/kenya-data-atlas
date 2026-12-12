@@ -37,6 +37,9 @@ const MODELLED_METHOD_BY_TREATMENT_CLASS = {
 
 export function selectMethod({ barrierClassification, treatmentClass, allowedStates, indicatorId = null }) {
   switch (barrierClassification) {
+    case 'already_modelled':
+      return { method_class: indicatorId === 'IND-POPULATION' ? 'spatial_derivation' : (MODELLED_METHOD_BY_TREATMENT_CLASS[treatmentClass] || null), feasibility_class: 'C', rationale: 'Numeric coverage includes modelled estimates; not an official observation. Retain method-specific validation and uncertainty.' };
+
     case 'already_numeric':
       return { method_class: 'direct_or_official_derived', feasibility_class: 'A', rationale: 'already resolved with a numeric S0/S1 value; no further method needed.' };
 
