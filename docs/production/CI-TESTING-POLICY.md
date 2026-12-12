@@ -1,0 +1,35 @@
+# KDA production testing policy — P43–P60
+
+Status: implementation candidate, pending CI and review. This supplements the production specification; it does not waive its acceptance criteria or P60 certification. Existing phase-specific statistical thresholds and historical evidence remain authoritative.
+
+## Levels
+
+| Level | Trigger | Required evidence |
+|---|---|---|
+| L1 Session | Each implementation package | Focused positive, negative and regression tests; real commands and exit codes |
+| L2 Integration | Substantive PR | Canonical rebuild, zero drift, all existing deterministic validators, affected security/API/model tests, geometry audit; affected browser/runtime checks |
+| L3 Milestone | S04, S07, S14, S16, S24 | Full applicable integration suite, independent parity and risk-specific tests |
+| L4 Release | S18, S25, S31 if approved | Full P60 gates on exact candidate, all browser/accessibility/performance/security checks, independent review, deployment and rollback evidence |
+
+Milestone choices follow the existing 31-session execution register. A milestone does not authorize a release. S01 remains evidence capture; S02 must restore deterministic gates.
+
+## Scheduling rules
+
+- Full deterministic validation stays on main and PRs, including all P38/P39 checks; the new diagnostic runner executes all top-level test scripts instead of stopping at the first red script. No original npm test constituent is removed. Nested scripts still retain their own existing fail-fast semantics.
+- Full browser/Lighthouse audit stays on main, manual release candidates and substantive PRs; documentation-only PRs run static checks.
+- Historical v1.0 terminal rehearsal runs for release orchestration/metadata changes and manual release candidates. It must run before certification.
+- Historical P23 Cycle 2 audits run for affected evidence, scripts, geography, registries, completeness or package changes and manual dispatch; unrelated PRs record explicit deferral. The 109-packet and 55+54 cohort workflows retain every original assertion, but run deterministic packet checks in bounded jobs, not one VM per packet. These checks are not independent human source review.
+- P22 source/eligibility, Pulse history, completion governance and scheduled monitoring remain intact.
+- Historical branch inventory refresh is manual before repository cleanup. Keep frozen archival evidence and never execute cleanup as an ordinary CI test.
+- World Bank refresh is a reviewed data candidate, not a direct production write.
+- External link availability is advisory, not proof of source correctness. Source rights, dates and hashes still gate publication.
+- Any deferred check is NOT_RUN or NOT_APPLICABLE with a reason; it never implies PASS for that check.
+- Keep current workflow/job identities wherever possible. Required-check settings could not be inspected; do not merge until required checks and independent review are confirmed.
+
+## Consolidation roadmap
+
+Functional groups: (1) deterministic build/data contract, (2) source ingestion, (3) provenance/freshness, (4) geography/model assurance, (5) API/distribution, (6) runtime/browser accessibility, (7) performance, (8) security, (9) monitoring, (10) release/recovery. Keep specialised workflows where necessary. Do not delete 49 historical workflow files, change their recorded P39 archival status, or remove required checks without a reviewed migration. Consolidate remaining overlapping workflows after baseline evidence and required-check inventory are verified.
+
+## Evidence and rollback
+
+Record exact SHA, scope, commands, outputs, exit codes, artifacts and explicit deferred gates. Full suite failure blocks integration/release. Restore prior workflow files via reviewed revert if orchestration fails; no data migration or production deploy is part of this change.

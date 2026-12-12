@@ -11,26 +11,53 @@ on:
 
 jobs:
   build-manifest:
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Determine historical evidence audit scope
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          full=true
+          if [[ "$EVENT" == pull_request ]]; then
+            git diff --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/kda-p23-paths"
+            full=false
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                data/p23/*|scripts/p23/*|tests/p23/*|.github/workflows/p23*|data/geography/*|data/indicators/*|data/completeness/*|package.json|package-lock.json) full=true ;;
+              esac
+            done < "$RUNNER_TEMP/kda-p23-paths"
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          if [[ "$full" == false ]]; then
+            echo 'Historical P23 packet audit not applicable to this PR; manual dispatch and affected changes retain all packet assertions.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.full == 'true'
         with:
           python-version: '3.12'
       - name: Build exact 109-packet manifest
+        if: steps.scope.outputs.full == 'true'
         run: python scripts/p23/build-cycle2-109way-promotion-review.py
       - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.full == 'true'
         with:
           name: p23-cycle2-109way-promotion-review
           path: data/p23/p23-cycle2-109way-promotion-review.json
 
   review-worker:
     needs: build-manifest
-    strategy:
-      fail-fast: false
-      max-parallel: 109
-      matrix:
-        worker: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108]
+    if: needs.build-manifest.outputs.full == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,25 +67,25 @@ jobs:
       - name: Rebuild governed manifest
         run: python scripts/p23/build-cycle2-109way-promotion-review.py
       - name: Validate independent worker packet
-        env:
-          WORKER: ${{ matrix.worker }}
         run: |
           python - <<'PY'
-          import json, os
+          import json
           p=json.load(open('data/p23/p23-cycle2-109way-promotion-review.json'))
-          i=int(os.environ['WORKER']); r=p['packets'][i]
-          assert r['worker']==i
-          g=r['governance']; assert g=={'no_inheritance':True,'no_promotion':True,'promotion_authorized':False,'canonical_turnout_written':False}
-          if r['promotion_candidate']:
-              assert r['cycle1_terminal_state']=='verified'
-              assert set(r['required_revalidation'])=={'source_provenance','source_pdf_sha256','review_context_image_sha256','render_dpi_250','candidate_arithmetic','governed_denominator','target_geo_mapping'}
-          else:
-              assert r['cycle1_terminal_state']!='verified' and r['required_revalidation']==[]
-          print(f"worker={i} geo={r['geo_code']} state={r['cycle1_terminal_state']} candidate={r['promotion_candidate']} no_promotion=true")
+          assert len(p['packets'])==109
+          for i,r in enumerate(p['packets']):
+              assert r['worker']==i
+              g=r['governance']; assert g=={'no_inheritance':True,'no_promotion':True,'promotion_authorized':False,'canonical_turnout_written':False}
+              if r['promotion_candidate']:
+                  assert r['cycle1_terminal_state']=='verified'
+                  assert set(r['required_revalidation'])=={'source_provenance','source_pdf_sha256','review_context_image_sha256','render_dpi_250','candidate_arithmetic','governed_denominator','target_geo_mapping'}
+              else:
+                  assert r['cycle1_terminal_state']!='verified' and r['required_revalidation']==[]
+              print(f"worker={i} geo={r['geo_code']} state={r['cycle1_terminal_state']} candidate={r['promotion_candidate']} no_promotion=true")
           PY
 
   aggregate-gate:
     needs: [build-manifest, review-worker]
+    if: needs.build-manifest.outputs.full == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -81,7 +81,7 @@ jobs:
         run: |
           node scripts/p17/finalize-release.mjs
           npm run build:data
-          npm test
+          node scripts/ci/run-all-validators.mjs
           npm run geography:audit
 
       - name: Verify rehearsal stayed local

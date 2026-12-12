@@ -69,7 +69,17 @@ jobs:
             data/ui/initial-pulse.json
 
       - name: Validate geography, catalogue, indicators and sprint releases
-        run: npm test
+        run: node scripts/ci/run-all-validators.mjs
 
       - name: Independent Shapely geometry audit
+        if: success() || failure()
         run: npm run geography:audit
+
+      - name: Upload validator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kda-validator-results
+          path: artifacts/ci/validator-results.json
+          if-no-files-found: warn
+          retention-days: 30
