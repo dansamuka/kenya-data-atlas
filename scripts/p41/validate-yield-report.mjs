@@ -1,5 +1,5 @@
 // P41 -- offline validation of the committed access-attempt record and yield report. Re-derives
-// the reconciliation against the live slot ledger and the frozen P40 baseline on every run.
+// the reconciliation against the original P41 phase input snapshot and the frozen P40 baseline on every run.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,7 +19,7 @@ function main() {
   const tranche = readJson('data/p40/p41-tranche-contract.json');
   const accessRecord = readJson('data/p41/access-attempt-record.json');
   const report = readJson('data/p41/yield-report.json');
-  const ledger = readJson('data/completeness/local-54-slot-ledger.json');
+  const snapshot = readJson('data/p40/frozen-local-54-summary.json');
 
   // 1. Every family in the tranche has an access-attempt entry, and vice versa.
   const trancheFamilies = new Set(tranche.selected_source_families);
@@ -48,10 +48,11 @@ function main() {
     if (!covered) fail(`tranche reason group "${group}" has no access-attempt coverage`);
   }
 
-  // 3. Yield report reconciles against the live ledger and the frozen P40 baseline.
-  const totalCells = ledger.rows.length;
-  const numericCellsNow = ledger.rows.filter(r => r.value !== '').length;
-  if (report.current.numeric_evidence_cells !== numericCellsNow) fail('yield report current numeric_evidence_cells does not match the live slot ledger');
+  // 3. Yield report reconciles against the frozen phase snapshot and the frozen P40 baseline.
+  const totalCells = snapshot.total_cells;
+  const numericCellsNow = snapshot.numeric_evidence_cells;
+  if (report.current.numeric_evidence_pct !== Number((100 * numericCellsNow / totalCells).toFixed(2))) fail('yield report current percentage differs from frozen phase snapshot');
+  if (report.current.numeric_evidence_cells !== numericCellsNow) fail('yield report current numeric_evidence_cells does not match the frozen phase snapshot');
   if (report.baseline.numeric_evidence_cells !== tranche.frozen_baseline.numeric_evidence_cells) fail('yield report baseline does not match the frozen P40 tranche baseline');
   const expectedCellGain = numericCellsNow - tranche.frozen_baseline.numeric_evidence_cells;
   if (report.cell_gain !== expectedCellGain) fail(`yield report cell_gain (${report.cell_gain}) does not match the re-derived gain (${expectedCellGain})`);

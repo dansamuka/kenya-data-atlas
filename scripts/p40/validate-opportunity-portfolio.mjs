@@ -1,6 +1,6 @@
 // P40 -- offline validation of the committed opportunity portfolio, structural exclusion ledger
-// and P41 tranche contract. Re-derives the full reconciliation from source registries on every
-// run rather than trusting the committed files' own claims.
+// and P41 tranche contract against the original phase input snapshot. Later promotions
+// must not rewrite the historic tranche or its access evidence.
 import fs from 'node:fs';
 import path from 'node:path';
 import { REASON_CLASSIFICATIONS, SOURCE_FAMILY, VALID_CLASSIFICATIONS } from './reason-classifications.mjs';
@@ -18,8 +18,8 @@ function fail(message) {
 }
 
 function main() {
-  const reaudit = readJson('data/audit/local-54-reaudit-queue.json');
-  const ledger = readJson('data/completeness/local-54-slot-ledger.json');
+  const reaudit = readJson('data/p40/frozen-local-54-reaudit-queue.json');
+  const snapshot = readJson('data/p40/frozen-local-54-summary.json');
   const portfolio = readJson('data/p40/opportunity-portfolio.json');
   const structuralExclusion = readJson('data/p40/structural-exclusion-ledger.json');
   const tranche = readJson('data/p40/p41-tranche-contract.json');
@@ -31,6 +31,9 @@ function main() {
   for (const id of queueIds) if (!portfolioIds.has(id)) fail(`reason_id ${id} in the reaudit queue is missing from the portfolio`);
   for (const id of portfolioIds) if (!queueIds.has(id)) fail(`reason_id ${id} in the portfolio is not in the reaudit queue`);
 
+  const queueById = new Map(reaudit.rows.map(r => [r.reason_id, r]));
+  for (const o of portfolio.opportunities) if (o.cell_count !== queueById.get(o.reason_id)?.cell_count) fail(`reason ${o.reason_id}: frozen queue count mismatch`);
+
   // 2. Every classification is valid and matches the committed reason-classifications module.
   for (const o of portfolio.opportunities) {
     const expected = REASON_CLASSIFICATIONS[o.reason_id];
@@ -40,20 +43,22 @@ function main() {
     if (o.family !== SOURCE_FAMILY[o.reason_id]) fail(`reason_id ${o.reason_id} portfolio family does not match SOURCE_FAMILY`);
   }
 
-  // 3. Full cell reconciliation against the live slot ledger.
-  const byStatus = {};
-  for (const row of ledger.rows) byStatus[row.status] = (byStatus[row.status] || 0) + 1;
-  const numericCells = ledger.rows.filter(r => r.value !== '').length;
-  const totalCells = ledger.rows.length;
+  // 3. Full cell reconciliation against the frozen phase input snapshot.
+  const byStatus = snapshot.by_status;
+  const numericCells = snapshot.numeric_evidence_cells;
+  const totalCells = snapshot.total_cells;
+  if (Object.values(byStatus).reduce((sum, n) => sum + n, 0) !== totalCells) fail('frozen snapshot status total mismatch');
+  if (snapshot.governed_closure_cells !== totalCells - numericCells) fail('frozen snapshot closure mismatch');
+  if (reaudit.rows.reduce((sum, r) => sum + r.cell_count, 0) !== reaudit.cell_count) fail('frozen queue cell total mismatch');
   const governedClosureCells = totalCells - numericCells;
   const notApplicableCells = byStatus.not_applicable || 0;
   const retiredReplacedCells = byStatus.retired_replaced || 0;
   const structuralCells = notApplicableCells + retiredReplacedCells;
   const addressableCells = governedClosureCells - structuralCells;
 
-  if (portfolio.reconciliation.total_local_54_cells !== totalCells) fail('portfolio total_local_54_cells does not match the live slot ledger');
-  if (portfolio.reconciliation.addressable_cells !== addressableCells) fail('portfolio addressable_cells does not match the live slot ledger reconciliation');
-  if (structuralExclusion.total_structural_exclusion_cells !== structuralCells) fail('structural-exclusion-ledger total does not match the live slot ledger');
+  if (portfolio.reconciliation.total_local_54_cells !== totalCells) fail('portfolio total_local_54_cells does not match the frozen phase input snapshot');
+  if (portfolio.reconciliation.addressable_cells !== addressableCells) fail('portfolio addressable_cells does not match the frozen phase input snapshot reconciliation');
+  if (structuralExclusion.total_structural_exclusion_cells !== structuralCells) fail('structural-exclusion-ledger total does not match the frozen phase input snapshot');
 
   const portfolioSum = portfolio.opportunities.reduce((sum, o) => sum + o.cell_count, 0);
   if (portfolioSum !== addressableCells) fail(`portfolio opportunities sum to ${portfolioSum} cells, expected ${addressableCells}`);

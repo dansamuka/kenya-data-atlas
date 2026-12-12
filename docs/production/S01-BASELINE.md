@@ -71,3 +71,6 @@ Branch protection could not be read (403); workflow/job names and unconditional 
 
 ## Proportionate CI follow-up
 See [CI testing policy](CI-TESTING-POLICY.md). Two historical P23 workflows previously provisioned 218 packet-worker VMs per applicable pair of runs; deterministic per-packet assertions are retained in bounded jobs and unrelated PRs explicitly defer them. Existing full deterministic validators remain mandatory; the new all-constituent diagnostic runner records all top-level failures. No independent sign-off or phase closure claimed. Review the exact candidate CI and branch protection before merge.
+
+## Historical validator drift follow-up
+Run 49015412334 confirmed the P38 fix advanced CI to P40, which failed because the September portfolio is compared with the later P42 queue. P40/P41 historical checks now use pinned original source snapshots, with Git object verification in CI; current P29/P35 checks are unchanged. See [evidence boundary](P40-P41-FROZEN-EVIDENCE.md). P42 current matrix and any remaining errors require further diagnostic results. Browser installation and static audit passed on run 49015412198; browser test conclusion not yet verified.

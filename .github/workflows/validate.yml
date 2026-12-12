@@ -68,6 +68,14 @@ jobs:
             data/release \
             data/ui/initial-pulse.json
 
+      - name: Verify frozen P40/P41 inputs against historical Git objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object data/p40/frozen-local-54-summary.json)" = "$(git rev-parse c1994b049ebdf21444cba942e6f7c633a8cffe1d:data/completeness/local-54-summary.json)"
+          test "$(git hash-object data/p40/frozen-local-54-reaudit-queue.json)" = "$(git rev-parse c1994b049ebdf21444cba942e6f7c633a8cffe1d:data/audit/local-54-reaudit-queue.json)"
+          test "$(git rev-parse c1994b049ebdf21444cba942e6f7c633a8cffe1d:data/completeness/local-54-summary.json)" = "$(git rev-parse 6113760142b8e8c69a36551df6ad84a57d8d4e7c:data/completeness/local-54-summary.json)"
+
       - name: Validate geography, catalogue, indicators and sprint releases
         run: node scripts/ci/run-all-validators.mjs
 
