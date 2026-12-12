@@ -1,0 +1,63 @@
+# S01 / P43 baseline evidence and handover — 2026-12-12
+
+**Status: BLOCKED (partial evidence capture; not release certification).** No application/data changes, deployment, phase closure, or independent approval claimed.
+
+## Pinned evidence
+- KDA main: [61b9877b4d7f6d06ac35891c50f4c680fe985c2d](https://github.com/dansamuka/kenya-data-atlas/commit/61b9877b4d7f6d06ac35891c50f4c680fe985c2d), committed 2026-09-27 13:17 UTC; tree 005271ac8e1e9c8209a2d389455e0532165cbb24.
+- Devrules v1.1.0 at e6250e6b7b60f198fadf6295b13d083a6dfa613d: policy, AGENTS, orchestration, audit, runtime QA, release delivery and project knowledge skills inspected. No root KDA AGENTS.md at pinned SHA (404); root inventory also shows none. Further local policy and dependency risk review pending.
+- GitHub metadata: public, main default; 98 workflow files; package and lockfile blobs 65a1ce3d06a6794a54d91022fe9bfeb542494a69 and a8a88262666218faebaecb43da1de3d58aa07a88. Two branch pages captured (200 names; pagination not exhausted). Release listing shows v1.0.0; tag endpoint denied. Existing open [PR 283](https://github.com/dansamuka/kenya-data-atlas/pull/283) and [status issue 245](https://github.com/dansamuka/kenya-data-atlas/issues/245) remain untouched.
+- Most recent returned Actions run: [46010863659](https://github.com/dansamuka/kenya-data-atlas/actions/runs/46010863659), status workflow succeeded 2026-11-27 13:52 UTC on pinned SHA. This is not a release test; scheduled workflow inactivity is a hypothesis, P59-08.
+- [Manifest](https://github.com/dansamuka/kenya-data-atlas/blob/61b9877b4d7f6d06ac35891c50f4c680fe985c2d/data/distribution/manifest.json) generated 2026-09-23: 103 indicators, 9,994 series, 13,778 observations, 72 datasets, 1,788 geographies, 247 evidence records. README claims 98 indicators, 3,370 series, 6,864 observations and 50 datasets; confirmed documentation drift, not a new registry recomputation.
+- [Local-54 summary](https://github.com/dansamuka/kenya-data-atlas/blob/61b9877b4d7f6d06ac35891c50f4c680fe985c2d/data/completeness/local-54-summary.json): 96,498 total, 93,960 children, 7,762 numeric, 88,736 closures, 0 unclassified, 12,180 N/A, 10 boundary holds. Independent arithmetic on summary: 54*(47+290+1450)=96,498; 54*(290+1450)=93,960; 3,643+2,364+1,755=7,762; 7,762/(96,498-12,180)=9.2056%. Full slot-ledger recomputation NOT_RUN. Legacy summary 20,115 resolved is separate.
+- Existing CI [validate.yml](https://github.com/dansamuka/kenya-data-atlas/blob/61b9877b4d7f6d06ac35891c50f4c680fe985c2d/.github/workflows/validate.yml) and [release-audit.yml](https://github.com/dansamuka/kenya-data-atlas/blob/61b9877b4d7f6d06ac35891c50f4c680fe985c2d/.github/workflows/release-audit.yml) trigger on PR to main, but fail fast; validation rebuilds before npm test, so PR CI alone is not raw baseline test evidence.
+
+## Prioritized findings / issue register (initial triage)
+| Ticket | Classification | Finding / next verification |
+|---|---|---|
+| P45-18 | DOCUMENTED | Prior v1.2 audit reported checksum drift and six validators failing; not independently rerun here. S02 must restore all gates. |
+| P45-01/02/03 | VERIFIED_CODE | sw.js lines 2,8,15–17: static cache, deletes every other origin cache; HTML fallback for arbitrary failed requests. Runtime offline/sibling-cache tests pending. |
+| P45-07 | VERIFIED_CODE | assets/router.js lines 30–43: unguarded decodeURIComponent and rendering flag set before parse; malformed URL risk. Runtime reproduction pending. |
+| P45-11–17 | DOCUMENTED | Prior audit defects retained; reproduce before fix, preserve individual PR and regression gates. |
+| P46-05 | VERIFIED_ARTIFACT | README versus distribution manifest counts differ; regenerate from canonical products, preserve historical claims. |
+| P44-11/13/14 | DOCUMENTED | Prior freshness findings; verify actual source releases and schedules, no speculative values. |
+| P59-08 | RISK/HYPOTHESIS | Last status run 27 Nov; confirm schedule enabled and actual delivery. |
+| P47/P49 | DOCUMENTED | Existing model and ranking assurance mandatory; retain unresolved spatial/fiscal gaps. |
+All remaining v1.3 tickets are in the execution plan; classifications in the source spec remain evidence-qualified. No historical ledgers edited. Source inventory initial families: KNBS, CBK, Treasury, CoB, Auditor-General, CRA, IEBC, CA, EPRA, NDMA, health, education, roads and counties. Exact rights, owners, cadence and current checks pending P44/P43-07. No interview or reviewer identity invented.
+
+## Actual check receipt
+| Command/check | Result | Evidence |
+|---|---|---|
+| git ls-remote https://github.com/dansamuka/kenya-data-atlas.git HEAD | FAIL (environment) | fatal: unable to access; Could not resolve host: github.com |
+| GitHub API main and tree | PASS | pinned above |
+| git hash-object uploaded spec and original execution plan | PASS | spec 7e51f44f8dbe7f2b2ba8a9d350f0b75fb032b0fc; original plan 1a313690ba7cdb6df53a2b045b0d94200e5813c7; GitHub blob creation matches both |
+| SHA-256 cross-reference | FAIL then corrected | uploaded plan contained stale a512568b...; actual spec SHA-256 34ea03af81705bde61687bc2cce7775dcbdd2eafeaa17870e6f2ab1a33a528dd; corrected plan blob 6f64180064119513cb329672226f9c9e044ba6ba. No scope/ticket edits. |
+| npm ci; npm test; npm run build:data; npm run geography:audit; npm run p16:static; npm run p16:browser; npm run p16:lighthouse | NOT_RUN | no local checkout due DNS failure; existing PR workflows may execute but results must be retrieved, not assumed |
+| Live fingerprint and browser walkthrough | NOT_RUN | exact deployed SHA, hashes, screenshots and network errors remain unverified |
+| Independent reviewer / named interviews | BLOCKED | human decision; no independent sign-off |
+
+## Gate and ticket status
+G1 BLOCKED (pinned revision captured; clean checkout/full inventory pending); G2 NOT_RUN; G3 BLOCKED (summary arithmetic only); G4 BLOCKED (full independent source/ledger verification pending); G5 NOT_RUN; G6 NOT_RUN; G7 BLOCKED (review pending); G8 NOT_APPLICABLE (docs-only candidate; no deployment authorized).
+P43-01 partial; P43-02 blocked; P43-03 not run; P43-04 not run; P43-05 partial; P43-06 partial; P43-07 partial; P43-08 candidate; P43-09 blocked. P43-10 assigned S04. No PASS assigned to any complete ticket.
+The new execution plan is the proposed sole successor scheduling authority for P43–P60; P00–P42 ledgers and existing status issue remain unchanged. Maintain session status only in this plan's successor status mechanism after review, with immutable evidence links. S01 status remains blocked until raw baseline checks attempted and actual exit codes captured; S02 preparations only, no dependent merge/certification.
+
+## Next bounded action
+From a networked runner, clone the pinned commit, verify clean status, run the baseline commands below independently (raw npm test before build; also execute each npm test constituent separately without short-circuiting), capture exit codes and artifacts, then rebuild and compare diffs in a disposable checkout. Inspect every route on desktop/mobile, compare deployed hashes against GitHub Pages deployment metadata, recompute full registries and Local-54, inventory source rights and obtain reviewer decision. Do not regenerate or publish data as part of S01. Record actual findings and independent review before updating S01.
+
+```bash
+git clone https://github.com/dansamuka/kenya-data-atlas.git
+cd kenya-data-atlas
+git checkout --detach 61b9877b4d7f6d06ac35891c50f4c680fe985c2d
+git status --porcelain
+npm ci
+npm test
+npm run geography:audit
+npm run p16:static
+npm run p16:browser
+npm run p16:lighthouse
+npm run build:data
+git diff --stat
+git diff --exit-code
+```
+Use existing workflow Node 22, Python 3.12, Shapely, pinned P16 browser tool versions and browser installation instructions. Record exact environment and all failures. Do not suppress failures.
+
+Rollback: close unmerged documentation PR; if later merged, revert its commit(s) via reviewed PR. No production data or source changes.
