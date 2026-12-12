@@ -12,11 +12,38 @@ permissions:
 
 jobs:
   browser-release-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine browser audit scope
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          full=true
+          if [[ "$EVENT" == pull_request ]]; then
+            git diff --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/kda-audit-paths"
+            full=false
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                docs/*|*.md|data/production-completion-execution.json) ;;
+                *) full=true ;;
+              esac
+            done < "$RUNNER_TEMP/kda-audit-paths"
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          if [[ "$full" == false ]]; then
+            echo 'Browser and Lighthouse checks deferred: documentation-only PR; full audit required on main or manual release candidate.' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,32 +58,38 @@ jobs:
         run: npm run opportunities:build
 
       - name: Install pinned P16 audit tools without changing lockfile
+        if: steps.scope.outputs.full == 'true'
         run: npm install --no-save --package-lock=false @playwright/test@1.55.0 @axe-core/playwright@4.10.2 lighthouse@13.4.1
 
       - name: Cache Playwright browser binaries
+        if: steps.scope.outputs.full == 'true'
         id: playwright-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-1.55.0
+          key: ubuntu-24.04-${{ runner.arch }}-playwright-1.55.0
 
       - name: Install Playwright system dependencies
+        if: steps.scope.outputs.full == 'true'
         run: npx playwright install-deps chromium firefox webkit
 
       - name: Install Chromium Firefox and WebKit
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        if: steps.scope.outputs.full == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium firefox webkit
 
       - name: Deterministic P16 static and internal-link gates
         run: npm run p16:static
 
       - name: Chromium Firefox WebKit smoke and axe audit
+        if: steps.scope.outputs.full == 'true'
         run: npm run p16:browser
 
       - name: Lighthouse cold-load budgets
+        if: steps.scope.outputs.full == 'true'
         run: npm run p16:lighthouse
 
       - name: External link health inventory
+        if: steps.scope.outputs.full == 'true'
         continue-on-error: true
         run: npm run p16:links -- --check-external --report=artifacts/p16-link-audit.json
 
