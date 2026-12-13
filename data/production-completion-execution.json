@@ -6,7 +6,7 @@
   "ticket_count": 174,
   "core_session_count": 25,
   "conditional_session_count": 6,
-  "status_authority": "existing canonical execution register selected in S01; this file is proposed import input, not live status",
+  "status_authority": "Canonical P43–P60 candidate execution register, pending integration of PR 284; historical P00–P42 authorities unchanged. Session status is distinct from technical check results.",
   "sessions": [
     {
       "id": "S01",
@@ -36,8 +36,25 @@
       ],
       "output": "Baseline report, issue register, commands and artifacts",
       "acceptance": "Clean checkout captured; all scripts attempted with actual exit codes; deployment relation confirmed or blocker recorded; historical gates unchanged. Failing baseline tests are findings, not a green release. S01 baseline may pass as evidence capture with documented red tests; it does not certify the product. Actual interviews and final scope follow in S04.",
-      "status": "planned",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        {
+          "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
+          "path": "docs/production/S01-BASELINE.md",
+          "status": "PASS",
+          "scope": "candidate test evidence capture",
+          "runs": [
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104873",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104802",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104765"
+          ]
+        },
+        {
+          "status": "BLOCKED",
+          "scope": "original clean main baseline, deployment fingerprint or recorded limitation, reviewer decision and required integration review",
+          "next": "Capture remaining baseline receipts; request reviewer decision. Independent preparatory S03 work permitted."
+        }
+      ]
     },
     {
       "id": "S02",
@@ -57,8 +74,19 @@
       ],
       "output": "Deterministic rebuild, regenerated checksums and full validator runner",
       "acceptance": "Every validator executes; clean full suite green; deliberate checksum corruption fails; no validators disabled.",
-      "status": "planned",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        {
+          "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
+          "status": "PASS",
+          "scope": "technical acceptance on candidate: 49/49 validators, zero build drift, checksum mutation exits 0/1/0, historical hashes verified",
+          "url": "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104873"
+        },
+        {
+          "status": "BLOCKED",
+          "scope": "formal closure requires S01 and reviewed integration; no production claim"
+        }
+      ]
     },
     {
       "id": "S03",
@@ -741,8 +769,13 @@
       ],
       "output": "Authorized survey access, model cards and candidate packages",
       "acceptance": "Pre-registered promotion thresholds; leakage/spatial holdouts/uncertainty; independent review; failed candidates rejected, no restricted data published. Gate approval precedes fitting, with independent human review of promotion.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     },
     {
       "id": "S27",
@@ -764,8 +797,13 @@
       "prerequisite_and_retest_slices": [],
       "output": "Approved comparisons/composites or forecasting",
       "acceptance": "Demand approved; matched periods, construct validity, sensitivity, no personal causality, forecasting beats approved baseline with out-of-sample evidence; otherwise withhold.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     },
     {
       "id": "S28",
@@ -784,8 +822,13 @@
       "prerequisite_and_retest_slices": [],
       "output": "Evidence-bound editorial/reporting workflows",
       "acceptance": "Every numeric claim traces to approved observations; adversarial hallucination tests; human review; checked translations and rights.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     },
     {
       "id": "S29",
@@ -811,8 +854,13 @@
       ],
       "output": "Optional project/opportunity integration and exploratory tool",
       "acceptance": "Verified active records/expiry/owner; stable IDs, no duplicate conflicting records, privacy rights; no causal predictions or unverified personal eligibility.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     },
     {
       "id": "S30",
@@ -837,8 +885,13 @@
       "prerequisite_and_retest_slices": [],
       "output": "Demand-backed historical backfill, tooling, visual refinements, export formats",
       "acceptance": "Measured benefit, compatibility, regression and rights gates; no needless framework migration; split by approved extension. Visual regression checks can start earlier as QA, even if full P51-07 is deferred.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     },
     {
       "id": "S31",
@@ -860,8 +913,13 @@
       "prerequisite_and_retest_slices": [],
       "output": "Certified extension release or approved deferral",
       "acceptance": "All approved extension-specific and prior core gates pass; independent sign-off, exact deployment and rollback; no demand means defer, not complete. Requires every approved extension session included in the candidate to pass; no need to implement unapproved extensions.",
-      "status": "planned",
-      "evidence": []
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
     }
   ],
   "gate_ids": [
