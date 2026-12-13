@@ -79,6 +79,9 @@ jobs:
       - name: Validate geography, catalogue, indicators and sprint releases
         run: node scripts/ci/run-all-validators.mjs
 
+      - name: Checksum mutation regression (S02)
+        run: node scripts/ci/checksum-mutation-test.mjs
+
       - name: Independent Shapely geometry audit
         if: success() || failure()
         run: npm run geography:audit
@@ -88,6 +91,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kda-validator-results
-          path: artifacts/ci/validator-results.json
+          path: |
+            artifacts/ci/validator-results.json
+            artifacts/ci/checksum-mutation.json
           if-no-files-found: warn
           retention-days: 30
