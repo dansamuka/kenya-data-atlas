@@ -86,3 +86,8 @@ S01 is evidence capture, not release certification. Original main clean raw-test
 
 ## 2026-12-13 audit dependency diagnostic
 Exact candidate 4fe4f931a100f4958951386811a848a5271f51f3: validation run 49065769314 job 150927602015 PASS including mutation exits 0/1/0; browser run 49065769251 job 150927602068 PASS, 97 browser tests and all three Lighthouse budgets. Core install zero vulnerabilities; temporary audit install two high severity. Added explicit npm audit JSON and exit-code capture to existing browser workflow, with registry/report failure surfaced; findings remain unresolved and block security acceptance. New diagnostic NOT_RUN until candidate CI. No dependency upgrade, data change or release approval. Original main baseline and reviewer decision remain BLOCKED.
+
+
+## Owner decision — 2026-12-13
+
+Owner approved v1.3 and S01–S25; S26–S31 deferred. Isolated original baseline testing authorized. Documented baseline limitations accepted where permitted, including unresolved deployment fingerprint. Independent human reviewer nomination deferred to P60; supersedes earlier reviewer-related S01 blockers above. No independent certification claimed. Original clean baseline test receipts and independent ledger reconciliation remain NOT_RUN in this iteration; S01 remains IN_PROGRESS. Governance amendment: 3307af2292516fdd7cc17f08670738a1ccf6b8de.
