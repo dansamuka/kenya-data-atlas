@@ -1,10 +1,10 @@
 {
   "schema_version": "kda.p38.workflow-inventory.v1",
   "as_of": "2026-09-21",
-  "total_workflows": 98,
+  "total_workflows": 99,
   "by_classification": {
     "permanent_gate": 12,
-    "historical_one_off": 49,
+    "historical_one_off": 50,
     "shared_gate": 36,
     "reusable_manual_tool": 1
   },
@@ -1575,6 +1575,19 @@
       "triggers": [
         "pull_request",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "file": "s01-original-baseline.yml",
+      "workflow_name": "S01 original baseline receipts",
+      "classification": "historical_one_off",
+      "reason": "every triggering path (1 total, across pull_request) references only this workflow's own files -- will not fire again once that narrow task is closed",
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "paths": [
+        ".github/workflows/s01-original-baseline.yml"
       ]
     },
     {
