@@ -31,7 +31,7 @@
         },
         {
           "ticket": "P43-09",
-          "requirement": "Identify reviewer and record decision; actual independent sign-off remains mandatory at P60."
+          "requirement": "Owner-approved reviewer nomination deferral to P60; final independent sign-off remains mandatory."
         }
       ],
       "output": "Baseline report, issue register, commands and artifacts",
@@ -51,8 +51,8 @@
         },
         {
           "status": "BLOCKED",
-          "scope": "original clean main baseline, deployment fingerprint or recorded limitation, reviewer decision and required integration review",
-          "next": "Capture remaining baseline receipts; request reviewer decision. Independent preparatory S03 work permitted."
+          "scope": "original clean main baseline, deployment fingerprint or recorded limitation, owner-approved reviewer deferral and applicable integration review",
+          "next": "Capture remaining baseline receipts; reviewer nomination deferred to P60. Independent preparatory S03 work permitted."
         }
       ]
     },
@@ -156,7 +156,7 @@
         }
       ],
       "output": "Actual demand report, workflow/alert evidence, stabilization status; default-off opportunity notice and scope decision",
-      "acceptance": "At least five named real users across required groups, ten questions, reviewer decision; scheduled run and alert delivery verified; hotfixes approved, deployed and smoke-tested; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand/reviewer decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
+      "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved, deployed and smoke-tested; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
       "status": "planned",
       "evidence": []
     },
