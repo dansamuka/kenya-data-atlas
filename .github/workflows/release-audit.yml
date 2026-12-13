@@ -61,6 +61,21 @@ jobs:
         if: steps.scope.outputs.full == 'true'
         run: npm install --no-save --package-lock=false @playwright/test@1.55.0 @axe-core/playwright@4.10.2 lighthouse@13.4.1
 
+      - name: Capture audit-tool dependency advisories
+        if: steps.scope.outputs.full == 'true'
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          # npm audit may return nonzero for findings or registry errors.
+          # Preserve the actual exit and report; do not interpret this as a security pass.
+          set +e
+          npm audit --json > artifacts/p16-npm-audit.json
+          audit_exit=$?
+          set -e
+          printf '%s\n' "$audit_exit" > artifacts/p16-npm-audit.exit
+          node -e 'const a=require("./artifacts/p16-npm-audit.json"); if(a.error || !a.metadata) { console.error("AUDIT_BLOCKED",a.error || "missing metadata"); process.exit(1); } console.log(JSON.stringify({counts:a.metadata.vulnerabilities,findings:a.vulnerabilities},null,2));'
+          echo "Audit command exit: $audit_exit (findings require review; not a release security pass)"
+
       - name: Cache Playwright browser binaries
         if: steps.scope.outputs.full == 'true'
         id: playwright-cache
