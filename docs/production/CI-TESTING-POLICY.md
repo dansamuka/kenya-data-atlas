@@ -24,7 +24,7 @@ Milestone choices follow the existing 31-session execution register. A milestone
 - World Bank refresh is a reviewed data candidate, not a direct production write.
 - External link availability is advisory, not proof of source correctness. Source rights, dates and hashes still gate publication.
 - Any deferred check is NOT_RUN or NOT_APPLICABLE with a reason; it never implies PASS for that check.
-- Keep current workflow/job identities wherever possible. Required-check settings could not be inspected; do not merge until required checks and independent review are confirmed.
+- Keep current workflow/job identities wherever possible. Required-check settings could not be inspected; do not merge until applicable required checks, PR protections, independent-context QA and applicable approvals are confirmed. Under the owner governance amendment of 2026-12-13, independent human reviewer nomination and review are not S01 or intermediate session completion gates; independent human certification remains mandatory at P60 (including applicable L4 certification milestones). Model-specific publication approvals and all other release gates remain unchanged.
 
 ## Consolidation roadmap
 
