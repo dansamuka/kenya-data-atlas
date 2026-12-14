@@ -33,3 +33,6 @@ Functional groups: (1) deterministic build/data contract, (2) source ingestion, 
 ## Evidence and rollback
 
 Record exact SHA, scope, commands, outputs, exit codes, artifacts and explicit deferred gates. Full suite failure blocks integration/release. Restore prior workflow files via reviewed revert if orchestration fails; no data migration or production deploy is part of this change.
+
+## Owner scheduling amendment — 2026-12-14
+S18 retains full applicable technical Tier 1 readiness tests but is not a certified release. Consolidate all independent human reviewer appointment, review and sign-off at S25/P60. Preserve session-level independent reference tests, automated QA, required PR protections and non-review approvals. No publication requiring deferred approval; staged evidence only. S25 re-runs complete applicable P60 certification before authorized release. S31 remains conditional.

@@ -31,7 +31,7 @@
         },
         {
           "ticket": "P43-09",
-          "requirement": "Owner-approved reviewer nomination deferral to P60; final independent sign-off remains mandatory."
+          "requirement": "Owner-approved deferral of nomination and all independent human review to S25/P60; no intermediate reviewer blocker."
         }
       ],
       "output": "Baseline report, issue register, commands and artifacts",
@@ -51,8 +51,8 @@
         },
         {
           "status": "BLOCKED",
-          "scope": "original clean main baseline, deployment fingerprint or recorded limitation, owner-approved reviewer deferral and applicable integration review",
-          "next": "Capture remaining baseline receipts; reviewer nomination deferred to P60. Independent preparatory S03 work permitted."
+          "scope": "original clean main baseline, deployment fingerprint or recorded limitation and applicable integration review",
+          "next": "Capture remaining baseline receipts; reviewer nomination and consolidated review deferred to S25/P60. Independent preparatory S03 work permitted."
         }
       ]
     },
@@ -156,7 +156,7 @@
         }
       ],
       "output": "Actual demand report, workflow/alert evidence, stabilization status; default-off opportunity notice and scope decision",
-      "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved, deployed and smoke-tested; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
+      "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved and smoke-tested on authorized staging/candidate; public deployment requiring independent review deferred to S25; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
       "status": "planned",
       "evidence": []
     },
@@ -572,8 +572,8 @@
           "requirement": "Verify approved Tier 1 scope and unresolved limitations."
         }
       ],
-      "output": "Independent release evidence pack, immutable manifest/tag, approval, deployment",
-      "acceptance": "All Tier 1 blockers cleared; ≤5% P0-family series overdue; zero missing required freshness fields under ratified semantics; 100% provenance, zero unexplained drift; all advertised API paths pass; retained public functions safe; independent sign-off and approved deployment fingerprint match; otherwise no release. Re-run P60 on exact release candidate; Tier 2 redesign is not required, but retained public routes must not publish false data or regress in essential safety/accessibility.",
+      "output": "Technical Tier 1 release-readiness evidence pack and candidate manifest",
+      "acceptance": "All applicable Tier 1 technical gates pass: ≤5% P0-family series overdue; zero missing required freshness fields under ratified semantics; 100% provenance, zero unexplained drift; advertised API paths pass; retained public functions safe. Independent human review and certified deployment deferred to S25. S19 may proceed on verified technical evidence; no interim certified release.",
       "status": "planned",
       "evidence": []
     },
@@ -933,7 +933,6 @@
     "G8"
   ],
   "release_sessions": [
-    "S18",
     "S25",
     "S31"
   ],
@@ -944,5 +943,13 @@
     "prerequisites_acyclic": true,
     "original_ticket_priorities_preserved": true
   },
-  "dependency_semantics": "Prior packages must pass applicable prerequisite checks. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release."
+  "dependency_semantics": "Prior packages must pass applicable prerequisite checks. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. S18 technical readiness permits S19; deferred independent human review is not an intermediate blocker. Final core review and certification occur at S25. No review-dependent public promotion before approval.",
+  "technical_release_readiness_sessions": [
+    "S18"
+  ],
+  "owner_review_scheduling": {
+    "effective_date": "2026-12-14",
+    "final_core_review_session": "S25",
+    "policy": "Owner decision 2026-12-14: consolidate independent human reviewer nomination, independent human review of all accumulated core evidence and final sign-off at S25/P60, after S01–S24 technical implementation. S18 is a technical Tier 1 readiness checkpoint, not a certified or public release. S19–S24 may proceed on a technically passing S18 candidate without independent human sign-off. Preserve independent reference calculations, separate-context automated QA, negative tests, source verification, required PR protections and other accountable maintainer approvals at their existing gates. Do not promote or publish any model/data that requires an outstanding independent human approval; stage it or withhold it until the final review. Use non-public staging for early deployment smoke checks where public release would require deferred review; record public deployment NOT_RUN, not PASS. At S25 obtain reviewer nomination, review and sign-off over all accumulated evidence, repeat all applicable P60 gates on the exact final candidate, then authorized deployment and verification. S26–S31 remain deferred; if separately approved, their original approval and release gates remain applicable."
+  }
 }
