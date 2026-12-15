@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: read
 
 concurrency:
   group: p17-v1-release
@@ -35,14 +36,21 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const sha = context.sha;
-            const required = ['Validate Atlas data', 'P16 release audit', 'pages build and deployment'];
+            // The Pages gate follows the configured source: the legacy branch build, or the
+            // approval-gated Actions deploy (pages-deploy.yml, 2026-12-15) once Pages is switched to it.
+            const pagesBuildType = (await github.rest.repos.getPages({ owner, repo }).catch(() => ({ data: {} }))).data.build_type || 'legacy';
+            const PAGES_GATE = 'pages build and deployment';
+            const PAGES_ALIASES = [PAGES_GATE, 'Deploy site to GitHub Pages'];
+            const required = ['Validate Atlas data', 'P16 release audit', PAGES_GATE];
             const terminalFailure = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'stale']);
             const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
             for (let attempt = 0; attempt < 80; attempt++) {
               const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, { owner, repo, head_sha: sha, per_page: 100 });
               const state = {};
               for (const name of required) {
-                const candidates = runs.filter(run => run.name === name).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                const byName = n => runs.filter(run => run.name === n);
+                const pool = name === PAGES_GATE && pagesBuildType === 'workflow' ? byName(PAGES_ALIASES[1]) : byName(name);
+                const candidates = pool.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
                 state[name] = candidates[0] || null;
               }
               core.info(`Candidate gate state ${sha}: ${required.map(name => `${name}=${state[name]?.status || 'missing'}/${state[name]?.conclusion || '-'}`).join(' | ')}`);
@@ -129,14 +137,21 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const sha = process.env.RELEASE_SHA;
-            const required = ['Validate Atlas data', 'P16 release audit', 'pages build and deployment'];
+            // The Pages gate follows the configured source: the legacy branch build, or the
+            // approval-gated Actions deploy (pages-deploy.yml, 2026-12-15) once Pages is switched to it.
+            const pagesBuildType = (await github.rest.repos.getPages({ owner, repo }).catch(() => ({ data: {} }))).data.build_type || 'legacy';
+            const PAGES_GATE = 'pages build and deployment';
+            const PAGES_ALIASES = [PAGES_GATE, 'Deploy site to GitHub Pages'];
+            const required = ['Validate Atlas data', 'P16 release audit', PAGES_GATE];
             const terminalFailure = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'stale']);
             const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
             for (let attempt = 0; attempt < 80; attempt++) {
               const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, { owner, repo, head_sha: sha, per_page: 100 });
               const state = {};
               for (const name of required) {
-                const candidates = runs.filter(run => run.name === name).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                const byName = n => runs.filter(run => run.name === n);
+                const pool = name === PAGES_GATE && pagesBuildType === 'workflow' ? byName(PAGES_ALIASES[1]) : byName(name);
+                const candidates = pool.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
                 state[name] = candidates[0] || null;
               }
               core.info(`Release gate state ${sha}: ${required.map(name => `${name}=${state[name]?.status || 'missing'}/${state[name]?.conclusion || '-'}`).join(' | ')}`);

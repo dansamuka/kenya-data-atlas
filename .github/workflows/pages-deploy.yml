@@ -1,0 +1,63 @@
+name: Deploy site to GitHub Pages
+
+# Separates "merged" from "published" (spec v1.4, G8; owner decision 2026-12-15).
+# Activation, once, in repository settings:
+#   1. Settings -> Environments -> github-pages -> Required reviewers: the accountable maintainer.
+#   2. Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# Until step 2 is done, Pages keeps deploying from the main branch and this workflow only
+# reports that it is inactive, so it never double-deploys.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  mode:
+    runs-on: ubuntu-24.04
+    outputs:
+      actions_source: ${{ steps.mode.outputs.actions_source }}
+    steps:
+      - name: Read the Pages build source
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo unknown)"
+          echo "Pages build_type: ${build_type}"
+          if [[ "$build_type" == workflow ]]; then
+            echo "actions_source=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "actions_source=false" >> "$GITHUB_OUTPUT"
+            echo "Pages still deploys from the branch (build_type=${build_type}); approval-gated deploy inactive. See the header of this workflow to activate it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    needs: mode
+    if: needs.mode.outputs.actions_source == 'true'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record release fingerprint (P43-02 / P46-06)
+        run: |
+          set -euo pipefail
+          printf '{"commit":"%s","deployed_by":"pages-deploy.yml","run_id":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > release-fingerprint.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
