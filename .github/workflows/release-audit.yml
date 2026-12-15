@@ -59,7 +59,8 @@ jobs:
 
       - name: Install pinned P16 audit tools without changing lockfile
         if: steps.scope.outputs.full == 'true'
-        run: npm install --no-save --package-lock=false @playwright/test@1.55.0 @axe-core/playwright@4.10.2 lighthouse@13.4.1
+        # Versions come from tools/p16-audit/package.json; its lockfile is what npm audit checks below.
+        run: npm install --no-save --package-lock=false $(node -p "Object.entries(require('./tools/p16-audit/package.json').devDependencies).map(([n,v])=>n+'@'+v).join(' ')")
 
       - name: Capture audit-tool dependency advisories
         if: steps.scope.outputs.full == 'true'
@@ -69,7 +70,8 @@ jobs:
           # npm audit may return nonzero for findings or registry errors.
           # Preserve the actual exit and report; do not interpret this as a security pass.
           set +e
-          npm audit --json > artifacts/p16-npm-audit.json
+          # The root lockfile never contains the --no-save tools, so audit their own pinned lockfile.
+          npm audit --json --prefix tools/p16-audit > artifacts/p16-npm-audit.json
           audit_exit=$?
           set -e
           printf '%s\n' "$audit_exit" > artifacts/p16-npm-audit.exit
@@ -82,7 +84,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ubuntu-24.04-${{ runner.arch }}-playwright-1.55.0
+          key: ubuntu-24.04-${{ runner.arch }}-p16-${{ hashFiles('tools/p16-audit/package-lock.json') }}
 
       - name: Install Playwright system dependencies
         if: steps.scope.outputs.full == 'true'

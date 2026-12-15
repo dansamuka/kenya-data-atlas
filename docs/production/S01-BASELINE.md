@@ -106,3 +106,39 @@ Inventory-only correction `1be3f2817cdfa3719c4b54a2cf433610a8ec116d`: P38 workfl
 ### Owner decision — 2026-12-14
 Owner decision 2026-12-14: consolidate independent human reviewer nomination, independent human review of all accumulated core evidence and final sign-off at S25/P60, after S01–S24 technical implementation. S18 is a technical Tier 1 readiness checkpoint, not a certified or public release. S19–S24 may proceed on a technically passing S18 candidate without independent human sign-off. Preserve independent reference calculations, separate-context automated QA, negative tests, source verification, required PR protections and other accountable maintainer approvals at their existing gates. Do not promote or publish any model/data that requires an outstanding independent human approval; stage it or withhold it until the final review. Use non-public staging for early deployment smoke checks where public release would require deferred review; record public deployment NOT_RUN, not PASS. At S25 obtain reviewer nomination, review and sign-off over all accumulated evidence, repeat all applicable P60 gates on the exact final candidate, then authorized deployment and verification. S26–S31 remain deferred; if separately approved, their original approval and release gates remain applicable.
 Reviewer absence no longer blocks S01 or intermediate technical sessions. All remaining non-review baseline receipts remain outstanding unless independently evidenced. No new CI or phase closure claimed by this amendment.
+
+
+## S01 closure evidence — 2026-12-15
+
+All checks below were run on 15 December 2026 (Africa/Nairobi) from a networked environment against pinned SHAs. No application or public data was changed to obtain them.
+
+**Original-baseline reproduction (`61b9877b`).** Clean clone, `npm ci`, every `npm test` constituent run without short-circuiting: 43/49 PASS; FAIL `distribution:validate`, `p28:validate`, `p38:validate`, `p40:validate`, `p41:validate`, `p42:validate` — the same set as run 49090576273. Root causes (all stale derived artifacts after the late-September P42 promotions, none a data-value error):
+
+| Validator | Cause |
+|---|---|
+| distribution | `data/results/county-results.json` committed with a different metric order and older `generated_at`; all 659 county×indicator metrics are value-identical to the rebuilt file |
+| p28 | P28A legacy-source audit not regenerated: 3,781 closure cells recorded vs 2,041 live; the 1,740 difference equals the promoted WorldPop cells |
+| p38 | three P42 workflow files missing from the inventory (95 vs 98) |
+| p40 / p41 / p42 | historical portfolio/yield baselines compared with the post-P42 ledger (addressed by the frozen-evidence boundary) |
+
+Also stale: `data/policy/indicator-policy.json` lacked 1,755 series (1,740 WorldPop + 15 SAE).
+
+**Geometry audit (`geography:audit` exit 1 in run 49090576273).** Environment artefact: the diagnostic workflow did not install Shapely and `scripts/geography/audit-geometry.py` lines 29–34 exit 1 on `ImportError`. With Shapely 2.2.0 the original SHA reports `0 critical, 0 warnings`. The workflow now installs Shapely.
+
+**Deployment relation (P43-02).** GitHub deployment 6692692710 (`github-pages`) records `61b9877b` deployed successfully at 2026-09-27 13:21 UTC, with no later deployment. Live check of https://dansamuka.github.io/kenya-data-atlas/: `index.html`, `sw.js`, `assets/router.js`, `assets/geo-explorer.js`, `assets/data-loader.js` byte-identical to `61b9877b` (SHA-256 prefixes c2f6da29c034b17e, 3aed8f42a98a3044, 979c012351f95532, 25ca7e3cd65a7020, bc3f3dd928a47ac9). Served JSON arrived whitespace-stripped, so byte hashes differ; canonical (sorted-key) content hashes of `local-54-summary.json`, `distribution/manifest.json`, `results/county-results.json` and `release/v1.0.0.json` match the commit exactly. Pages deploys every push to `main` (branch source), so merge currently equals public deployment. Status: VERIFIED_RUNTIME.
+
+**Live runtime reproductions.** P45-11 VERIFIED_RUNTIME: `#/explore/KEN-C047?indicator=IND-POPULATION` loads Kenya and rewrites the URL to `#/explore/KEN?...`. P45-07 VERIFIED_RUNTIME: `#/explore/%E0%A4%A` throws `URIError: URI malformed`; a following navigation to `#/compare` leaves Rankings displayed until reload.
+
+**Audit-tool advisory (resolves the "two high vs npm audit 0" discrepancy).** One advisory counted twice (`playwright` and its dependant `@playwright/test`): GHSA-7mvr-c777-76hp, Playwright < 1.55.1 downloads browsers without verifying TLS certificates. `npm audit` reads the root lockfile, which never contains the `--no-save --package-lock=false` tools, so it reported 0. Scope: CI runner supply chain only; not shipped to site visitors. Remediation in this PR: tools pinned in `tools/p16-audit/package.json` (Playwright 1.55.1, lockfile audits 0 vulnerabilities), installed from that file and audited with `npm audit --prefix tools/p16-audit`.
+
+**Scheduled workflows (P59-08).** `kda-status.yml` state `disabled_inactivity` (GitHub 60-day rule; last run 2026-11-27). `worldbank-national-integration.yml` active but failed on every run since 2026-08-29; the fix in this PR must be on `main` before the 2027-01-01 quarterly run. Status: VERIFIED_RUNTIME.
+
+**Original-SHA browser evidence.** The S01 diagnostic workflow now also runs `p16:static`, `p16:browser` and `p16:lighthouse` against `61b9877b` (Playwright 1.55.1). Result recorded below once CI completes.
+
+## S02 completion — 2026-12-15
+
+- Committed the rebuilt outputs (P28A audit, indicator policy, county results).
+- Geography reports keep their `generated_at` when content is unchanged (`scripts/geography/stable-report.mjs`), so `npm run build:data` is byte-stable: a second rebuild produces zero diff.
+- `npm run build:data` refreshes the P38 workflow inventory offline (`scripts/p38/refresh-workflow-inventory.mjs`); existing P38/P39 evidence entries are never rewritten, new one-off workflows are recorded as retained, not archived.
+- CI drift check now covers every file under `data/`, including untracked files.
+- Raw `npm test` constituents on the committed tree, no rebuild first: 49/49 PASS; checksum mutation 0/1/0; geometry audit 0 critical, 0 warnings.

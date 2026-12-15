@@ -39,34 +39,19 @@ jobs:
       - name: Rebuild all published data products
         run: npm run build:data
 
-      - name: Fail if seeds and committed build outputs diverge
+      - name: Fail if committed build outputs diverge from a clean rebuild
         shell: bash
         run: |
-          git diff --exit-code -- \
-            data/geography/registry/geographies.json \
-            data/geography/registry/geographies.csv \
-            data/geography/registry/aliases.json \
-            data/geography/registry/aliases.csv \
-            data/geography/registry/geometry-versions.json \
-            data/geography/registry/geometry-versions.csv \
-            data/geography/geometry \
-            data/geography/reference \
-            data/catalogue/registry \
-            data/indicators/seed/derived/area-computed.json \
-            data/indicators/registry/units.json \
-            data/indicators/registry/units.csv \
-            data/indicators/registry/indicators.json \
-            data/indicators/registry/indicators.csv \
-            data/indicators/registry/series.json \
-            data/indicators/registry/series.csv \
-            data/indicators/registry/observations.json \
-            data/indicators/registry/observations.csv \
-            data/countyiq/county-summary.json \
-            data/opportunities/opportunity-registry.json \
-            data/completeness \
-            data/distribution \
-            data/release \
-            data/ui/initial-pulse.json
+          set -euo pipefail
+          # Every file under data/ (and the generated P38/P39 inventories) must be byte-identical
+          # after npm run build:data. Commit the rebuilt outputs with any change that alters them.
+          drift="$(git status --porcelain --untracked-files=all -- data)"
+          if [[ -n "$drift" ]]; then
+            echo "::error::Committed data outputs differ from a clean rebuild. Run npm run build:data and commit the result."
+            echo "$drift"
+            git diff --stat -- data
+            exit 1
+          fi
 
       - name: Verify frozen P40/P41 inputs against historical Git objects
         shell: bash

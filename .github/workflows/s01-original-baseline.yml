@@ -19,6 +19,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install geometry audit dependency
+        # audit-geometry.py exits 1 without Shapely (lines 29-34); earlier receipts lacked it.
+        run: python -m pip install --disable-pip-version-check shapely
       - name: Capture original baseline without rebuilding
         shell: bash
         run: |
@@ -44,6 +50,13 @@ jobs:
           done < "$RECEIPTS/validators.txt"
           capture p29-ledger npm run p29:validate
           capture geography-audit npm run geography:audit
+          # Original-SHA browser evidence (P43-03). Tools are not pinned in the original lockfile;
+          # 1.55.1 is the first Playwright release without GHSA-7mvr-c777-76hp.
+          capture p16-static npm run p16:static
+          capture p16-tools npm install --no-save --package-lock=false @playwright/test@1.55.1 @axe-core/playwright@4.10.2 lighthouse@13.4.1
+          capture p16-browser-install npx playwright install --with-deps chromium firefox webkit
+          capture p16-browser npm run p16:browser
+          capture p16-lighthouse npm run p16:lighthouse
           git status --porcelain > "$RECEIPTS/pre-rebuild-status.txt"
           capture rebuild npm run build:data
           git diff --stat > "$RECEIPTS/rebuild-diff-stat.txt"

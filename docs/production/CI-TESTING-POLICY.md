@@ -36,3 +36,6 @@ Record exact SHA, scope, commands, outputs, exit codes, artifacts and explicit d
 
 ## Owner scheduling amendment — 2026-12-14
 S18 retains full applicable technical Tier 1 readiness tests but is not a certified release. Consolidate all independent human reviewer appointment, review and sign-off at S25/P60. Preserve session-level independent reference tests, automated QA, required PR protections and non-review approvals. No publication requiring deferred approval; staged evidence only. S25 re-runs complete applicable P60 certification before authorized release. S31 remains conditional.
+
+## Owner execution amendment — 2026-12-15
+No timelines apply. Any level of testing may run whenever capacity is available; milestone levels describe evidence scope, not dates. The validation drift check covers all of `data/`, and `npm run build:data` must be byte-stable. Hotfixes that pass L2 deploy publicly on maintainer approval.

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStableReport } from './stable-report.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -136,7 +137,7 @@ const versionsPath = path.join(outputDir, 'geometry-versions.json');
 const versionsExist = await readFile(versionsPath, 'utf8').then(() => true).catch(() => false);
 if (!versionsExist) await writeFile(versionsPath, JSON.stringify(geometryVersions, null, 2) + '\n');
 if (!versionsExist) await writeFile(path.join(outputDir, 'geometry-versions.csv'), toCsv(geometryVersions, ['geometry_id','geography_id','boundary_version','geometry_revision','geometry_source_id','valid_from','valid_to','source_id','source_url','source_crs','geometry_hash','quality_status','limitation']));
-await writeFile(path.join(outputDir, 'applied-corrections.json'), JSON.stringify({ generated_at: new Date().toISOString(), source_id: SOURCE_ID, applied: appliedCorrections }, null, 2) + '\n');
+await writeStableReport(path.join(outputDir, 'applied-corrections.json'), { generated_at: new Date().toISOString(), source_id: SOURCE_ID, applied: appliedCorrections });
 console.log(JSON.stringify({ geographies: registry.length, country: 1, counties: counties.length, constituencies: constituencies.length, wards: wards.length, aliases: aliases.length, geometry_versions: geometryVersions.length, boundary_version: BOUNDARY_VERSION, corrections_applied: appliedCorrections.length, validated_geometries: 0 }, null, 2));
 for (const id of new Set(appliedCorrections.map(c => c.correction_id))) {
   const c = appliedCorrections.find(item => item.correction_id === id);

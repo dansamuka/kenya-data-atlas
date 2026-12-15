@@ -1,8 +1,8 @@
 {
   "spec_id": "KDA-SPEC-P43-P60",
-  "spec_version": "1.3-draft",
+  "spec_version": "1.4-draft",
   "status": "proposed_not_executed",
-  "source_spec_sha256": "34ea03af81705bde61687bc2cce7775dcbdd2eafeaa17870e6f2ab1a33a528dd",
+  "source_spec_sha256": "d516b4289766dae573f6ebb052bdc1426a0221fbe9b44e9e8a1f0d255e5704ab",
   "ticket_count": 174,
   "core_session_count": 25,
   "conditional_session_count": 6,
@@ -53,6 +53,13 @@
           "status": "BLOCKED",
           "scope": "original clean main baseline, deployment fingerprint or recorded limitation and applicable integration review",
           "next": "Capture remaining baseline receipts; reviewer nomination and consolidated review deferred to S25/P60. Independent preparatory S03 work permitted."
+        },
+        {
+          "date": "2026-12-15",
+          "path": "docs/production/S01-BASELINE.md#s01-closure-evidence--2026-12-15",
+          "status": "PASS",
+          "scope": "original-SHA reproduction (43/49, root causes), geometry audit cause, deployment relation VERIFIED_RUNTIME, P45-07/P45-11 live reproductions, audit advisory resolved, P59-08 verified",
+          "pending": "original-SHA browser/Lighthouse receipt from S01 diagnostic workflow"
         }
       ]
     },
@@ -85,6 +92,12 @@
         {
           "status": "BLOCKED",
           "scope": "formal closure requires S01 and reviewed integration; no production claim"
+        },
+        {
+          "date": "2026-12-15",
+          "path": "docs/production/S01-BASELINE.md#s02-completion--2026-12-15",
+          "status": "PASS",
+          "scope": "rebuilt outputs committed; byte-stable rebuild; full data/ drift check; raw 49/49 validators; mutation 0/1/0"
         }
       ]
     },
@@ -943,7 +956,7 @@
     "prerequisites_acyclic": true,
     "original_ticket_priorities_preserved": true
   },
-  "dependency_semantics": "Prior packages must pass applicable prerequisite checks. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. S18 technical readiness permits S19; deferred independent human review is not an intermediate blocker. Final core review and certification occur at S25. No review-dependent public promotion before approval.",
+  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly.",
   "technical_release_readiness_sessions": [
     "S18"
   ],
@@ -951,5 +964,9 @@
     "effective_date": "2026-12-14",
     "final_core_review_session": "S25",
     "policy": "Owner decision 2026-12-14: consolidate independent human reviewer nomination, independent human review of all accumulated core evidence and final sign-off at S25/P60, after S01–S24 technical implementation. S18 is a technical Tier 1 readiness checkpoint, not a certified or public release. S19–S24 may proceed on a technically passing S18 candidate without independent human sign-off. Preserve independent reference calculations, separate-context automated QA, negative tests, source verification, required PR protections and other accountable maintainer approvals at their existing gates. Do not promote or publish any model/data that requires an outstanding independent human approval; stage it or withhold it until the final review. Use non-public staging for early deployment smoke checks where public release would require deferred review; record public deployment NOT_RUN, not PASS. At S25 obtain reviewer nomination, review and sign-off over all accumulated evidence, repeat all applicable P60 gates on the exact final candidate, then authorized deployment and verification. S26–S31 remain deferred; if separately approved, their original approval and release gates remain applicable."
+  },
+  "owner_execution_amendment": {
+    "effective_date": "2026-12-15",
+    "policy": "Remove all timelines; allow immediate implementation whenever capacity is available. Session numbers are work-package identifiers, not a schedule. All acceptance gates, evidence standards and final P60 certification unchanged. Maintainer-approved hotfixes deploy publicly. S26-S31 remain deferred."
   }
 }
