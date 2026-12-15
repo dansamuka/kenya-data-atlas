@@ -26,3 +26,12 @@ test('P45-11: legacy #map/<code> links still resolve to the place', async ({ pag
   await page.waitForTimeout(1000);
   await expect.poll(() => page.evaluate(() => location.hash), { timeout: 15_000 }).toContain('/explore/KEN-C047');
 });
+
+test('P45-11: leaving Explore before the map finishes loading is not undone', async ({ page }) => {
+  await page.goto('/#/explore/KEN-C047?indicator=IND-POPULATION', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => { location.hash = '#/data'; });
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'data');
+  await page.waitForTimeout(4000);
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'data');
+  expect(await page.evaluate(() => location.hash)).toBe('#/data');
+});

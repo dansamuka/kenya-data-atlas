@@ -51,6 +51,8 @@
   // P45-11: the router canonicalises legacy #map/<code> to #/explore/<code>, so both forms must be read.
   function safeDecode(value){try{return decodeURIComponent(value);}catch(_){return null;}}
   function isPlaceHash(hash){return /^#(?:map\/|\/explore\/)[^?]/.test(hash);}
+  // Only rewrite the URL while the visitor is still on Explore; a slow boot must not pull them back.
+  function onExploreHash(hash){return /^#(?:map\/|\/explore(?:[/?]|$))/.test(hash);}
   function parseHash(){
     const match=location.hash.match(/^#(?:map|\/explore)\/([^?]+)(?:\?(.*))?$/);if(!match)return{};
     const params=new URLSearchParams(match[2]||'');
@@ -62,7 +64,7 @@
     const geo=geoById.get(geographyId),indicator=indicatorById.get(indicatorId);if(!geo)return null;
     return`#/explore/${encodeURIComponent(geo.geo_code)}${indicator?`?indicator=${encodeURIComponent(indicator.indicator_code)}`:''}`;
   }
-  function updateHashInPlace(){const hash=hashFor(currentGeographyId,currentIndicatorId);if(hash)history.replaceState(null,'',hash);}
+  function updateHashInPlace(){const hash=hashFor(currentGeographyId,currentIndicatorId);if(hash&&hash!==location.hash&&onExploreHash(location.hash))history.replaceState(null,'',hash);}
   function pushHash(){const hash=hashFor(currentGeographyId,currentIndicatorId);if(hash)history.pushState(null,'',hash);}
 
   async function ensureGeometry(level){
@@ -161,7 +163,12 @@
     const geo=geoById.get(geographyId);if(!geo)return false;currentGeographyId=geographyId;if(options.indicatorId)currentIndicatorId=options.indicatorId;syncIndicatorSelect();await renderCurrent();
     if(options.pushHash===false)updateHashInPlace();else pushHash();return true;
   }
-  async function selectGeography(geographyId,options){await boot();return selectGeographyInternal(geographyId,options);}
+  async function selectGeography(geographyId,options){
+    await boot();
+    // Re-selecting the place already shown is a no-op, so a route restore does not reset the open profile.
+    if(geographyId===currentGeographyId&&(!options?.indicatorId||options.indicatorId===currentIndicatorId))return true;
+    return selectGeographyInternal(geographyId,options);
+  }
 
   async function renderCurrent(){
     const generation=++renderGeneration,geo=geoById.get(currentGeographyId);if(!geo)return;
