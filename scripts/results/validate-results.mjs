@@ -14,4 +14,9 @@ for(const g of out.indicator_rankings){assert(g.rows.length===47,`${g.indicator_
 assert(Array.isArray(out.recognition)&&out.recognition.length===6,'expected six recognition categories');
 for(const c of out.counties){assert(c.geo_code&&c.name,`county identity incomplete`);assert(c.evidence?.count>0,`${c.name}: no evidence records`);assert(c.development_snapshot,`${c.name}: no development snapshot`);}
 const narok=out.fiscal_delivery.find(x=>x.geo_code==='KEN-C033');assert(narok&&narok.score===null,'Narok fiscal score should remain withheld');
+// P45-12 (S03): a withheld fiscal score or missing input must stay null everywhere, never 0.
+for(const c of out.counties){
+  if(c.fiscal_delivery?.score===null)assert(c.administration?.current_fiscal_score===null,`${c.name}: administration score must be null while the fiscal score is withheld, got ${c.administration?.current_fiscal_score}`);
+  if((c.fiscal_delivery?.missing_data||[]).includes('arrears_control'))assert(c.fiscal_delivery?.pending_bills_pct_budget===null,`${c.name}: pending bills must be null when arrears input is missing`);
+}
 console.log(`PUBLIC_RESULTS_VALID counties=${out.coverage.counties} ranked_indicators=${out.coverage.ranked_indicators} fiscal_scores=${out.coverage.fiscal_scores} recognition=${out.recognition.length}`);

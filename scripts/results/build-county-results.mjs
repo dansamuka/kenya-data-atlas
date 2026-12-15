@@ -13,7 +13,8 @@ if(counties.length!==47)throw new Error(`Results release requires 47 CountyIQ co
 const evidenceRows=Array.isArray(evidence)?evidence:Array.isArray(evidence.records)?evidence.records:Array.isArray(evidence.counties)?evidence.counties.flatMap(c=>c.documents||[]):[];
 const evidenceByCounty=new Map();
 for(const r of evidenceRows){if(!evidenceByCounty.has(r.geo_code))evidenceByCounty.set(r.geo_code,[]);evidenceByCounty.get(r.geo_code).push(r);}
-const round=(v,d=2)=>Number.isFinite(Number(v))?Number(Number(v).toFixed(d)):null;
+// P45-12 (S03): null/undefined/'' mean "not published" and must stay null; Number(null) is 0, which silently scored withheld counties as zero.
+const round=(v,d=2)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(Number(v).toFixed(d));
 const latestView=m=>m?.latest?{value:m.latest.value??null,period_label:m.latest.period_label??null,unit_code:m.latest.unit_code??null,source_url:m.latest.provenance?.source_url||null}:null;
 
 const countyRows=counties.map(c=>{

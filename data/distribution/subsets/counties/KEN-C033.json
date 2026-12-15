@@ -423,7 +423,7 @@
       "revenue_score": 86.18,
       "arrears_score": null,
       "osr_target_attainment_pct": 94,
-      "pending_bills_pct_budget": 0,
+      "pending_bills_pct_budget": null,
       "wage_ceiling_compliant": true,
       "missing_data": [
         "arrears_control"
@@ -434,7 +434,7 @@
       "latest_fiscal_year": "2024/25",
       "overall_absorption_change_pp": 10.52,
       "development_absorption_change_pp": 40.6,
-      "current_fiscal_score": 0
+      "current_fiscal_score": null
     },
     "strengths_and_gaps": {
       "working_well": [
