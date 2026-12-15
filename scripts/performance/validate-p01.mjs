@@ -67,7 +67,7 @@ function validateLazyConsumers(){
 function validateCompactData(){
   assert(pulse?.meta?.schema_version===1,'initial pulse schema_version must be 1');
   assert(pulse?.meta?.card_count===8&&pulse.cards?.length===8,'initial pulse must contain eight national cards');
-  const required=new Set(['KDA-CPI-YOY-KEN','KDA-USDKES-MONTHLY-AVG-KEN','KDA-WB-NY-GDP-MKTP-CD-KEN','KDA-WB-NY-GDP-PCAP-CD-KEN','KDA-CBR-KEN','KDA-TBILL91-MONTHLY-AVG-KEN','KDA-POP-TOTAL-KEN','KDA-VOTERS-KEN']);
+  const required=new Set(['KDA-CPI-YOY-KEN','KDA-USDKES-MONTHLY-AVG-KEN','KDA-WB-NY-GDP-MKTP-CD-KEN','KDA-WB-NY-GDP-PCAP-CD-KEN','KDA-CBR-KEN','KDA-TBILL91-KEN','KDA-POP-TOTAL-KEN','KDA-VOTERS-KEN']);
   for(const card of pulse.cards){
     required.delete(card.series_code);
     assert(Array.isArray(card.history)&&card.history.length>0,`${card.series_code} has no history`);

@@ -1,25 +1,60 @@
 {
-  "sprint": "Data Sprint 3 \u2014 Historical Kenya",
+  "sprint": "Data Sprint 3 — Historical Kenya",
   "generated_at": "2026-08-27T19:05:06.467464Z",
   "sources": {
     "knbs_cpi": {
       "url": "https://www.centralbank.go.ke/inflation-rates/",
       "retrieved_at": "2026-08-27T19:05:17.696253Z",
       "sha256": "d4e14dc41fb980e894b4529ecd9ceb48e2c098e98fa9793d112a7522678b6a76",
-      "rows": 259,
+      "rows": 263,
       "first": "2005-01-01",
-      "last": "2026-07-01",
+      "last": "2026-11-01",
       "quality": "A",
-      "note": "CBK official historical inflation table; source column/page attributes inflation statistics to KNBS."
+      "note": "CBK official historical inflation table; source column/page attributes inflation statistics to KNBS.",
+      "refreshes": [
+        {
+          "refreshed_at": "2026-12-15",
+          "program": "P44-11 (S09 slice pulled forward, owner decision 2026-12-15)",
+          "rows_added": [
+            "2026-08",
+            "2026-09",
+            "2026-10",
+            "2026-11"
+          ],
+          "method": "Values transcribed from the CBK inflation-rates table (12-month inflation column) and cross-checked against the KNBS monthly CPI releases: August 6.6% (released 31 Aug 2026), September 6.8% (30 Sep), October 7.3% (30 Oct), November 7.6% (30 Nov).",
+          "knbs_releases": [
+            "https://www.knbs.or.ke/wp-content/uploads/2026/08/Kenya-Consumer-Price-Indices-and-Inflation-Rates-August-2026.pdf",
+            "https://www.knbs.or.ke/wp-content/uploads/2026/09/Kenya-Consumer-Price-Indices-and-Inflation-Rates-September-2026.pdf",
+            "https://www.knbs.or.ke/wp-content/uploads/2026/10/Kenya-Consumer-Price-Indices-and-Inflation-Rates-October-2026.pdf",
+            "https://www.knbs.or.ke/wp-content/uploads/2026/11/Kenya-Consumer-Price-Indices-and-Inflation-Rates-November-2026.pdf"
+          ],
+          "page_hash": "not captured: page read through a web tool, not downloaded; sha256 above still describes the 2026-08-27 snapshot"
+        }
+      ]
     },
     "cbk_cbr": {
       "url": "https://www.centralbank.go.ke/rates/central-bank-rate/",
       "retrieved_at": "2026-08-27T19:05:17.833702Z",
       "sha256": "9c53e685b446d542314e3c9f8f4d5322b4cf023ac61fed818b93f526f95b058f",
-      "rows": 122,
+      "rows": 124,
       "first": "2008-08-06",
-      "last": "2026-08-11",
-      "quality": "A"
+      "last": "2026-12-09",
+      "quality": "A",
+      "refreshes": [
+        {
+          "refreshed_at": "2026-12-15",
+          "program": "P44-11",
+          "rows_added": [
+            "2026-10-07",
+            "2026-12-09"
+          ],
+          "method": "8.75% retained at the MPC meetings of 7 October 2026 (CBK key-rates panel, rate dated 07/10/2026) and 9 December 2026 (CBK MPC press release).",
+          "evidence": [
+            "https://centralbank.go.ke/wp-content/uploads/post/MPC-Press-Release-Meeting-of-December-9-2026.pdf"
+          ],
+          "page_hash": "not captured: read through a web tool"
+        }
+      ]
     },
     "cbk_fx": {
       "url": "https://www.centralbank.go.ke/uploads/exchange_rates/312193872_Monthly%20Exchange%20rate%20%28period%20average%29.csv",

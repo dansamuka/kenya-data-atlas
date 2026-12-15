@@ -37,11 +37,12 @@ const [cpi,cbr,fx,tbill,epra,cob,sources,geos,datasets,releases,series,obs,indic
 ]);
 
 // ---------------- source snapshots
-assert(cpi.length===259,`CPI: expected 259 monthly observations, found ${cpi.length}`);
+// Counts follow the recorded source snapshot (P44-11 refreshes append rows) rather than a hardcoded total.
+assert(cpi.length>=259&&cpi.length===sources.sources.knbs_cpi.rows,`CPI: ${cpi.length} monthly observations, sources.json records ${sources.sources.knbs_cpi.rows}`);
 assert(cpi[0].period_start==='2005-01-01',`CPI: unexpected first period ${cpi[0].period_start}`);
-assert(cpi.at(-1).period_start==='2026-07-01',`CPI: unexpected last period ${cpi.at(-1).period_start}`);
+assert(cpi.at(-1).period_start===sources.sources.knbs_cpi.last,`CPI: last period ${cpi.at(-1).period_start} does not match sources.json ${sources.sources.knbs_cpi.last}`);
 assertUnique(cpi,r=>r.period_start,'CPI');
-assertContinuousMonths(cpi,'2005-01','2026-07','CPI');
+assertContinuousMonths(cpi,'2005-01',sources.sources.knbs_cpi.last.slice(0,7),'CPI');
 for(const r of cpi) finiteRange(r.inflation_yoy_pct,-10,40,`CPI ${r.period_start}`);
 
 assert(cbr.length>=120,`CBR: expected at least 120 decision observations, found ${cbr.length}`);
@@ -96,7 +97,7 @@ for(const fy of fiscalYears) assert(releaseCodes.has(`REL-COB-FY${fy.replace('/'
 // ---------------- native series
 const seriesByCode=new Map(series.map(s=>[s.series_code,s]));
 const own=s=>obs.filter(o=>o.series_id===s.series_id);
-const cpiSeries=seriesByCode.get('KDA-CPI-YOY-KEN'); assert(cpiSeries,'native: missing CPI series'); assert(own(cpiSeries).length===259,`native CPI: expected 259 observations, found ${own(cpiSeries).length}`);
+const cpiSeries=seriesByCode.get('KDA-CPI-YOY-KEN'); assert(cpiSeries,'native: missing CPI series'); assert(own(cpiSeries).length===cpi.length,`native CPI: expected ${cpi.length} observations (one per snapshot row), found ${own(cpiSeries).length}`);
 const cbrSeries=seriesByCode.get('KDA-CBR-KEN'); assert(cbrSeries,'native: missing CBR series'); assert(own(cbrSeries).length>=120,`native CBR: only ${own(cbrSeries).length} observations`);
 const fxSeries=seriesByCode.get('KDA-USDKES-MONTHLY-AVG-KEN'); assert(fxSeries,'native: missing monthly-average FX series'); assert(own(fxSeries).length===fx.length,`native FX count mismatch`);
 const tbSeries=seriesByCode.get('KDA-TBILL91-MONTHLY-AVG-KEN'); assert(tbSeries,'native: missing monthly-average T-bill series'); assert(own(tbSeries).length===tbill.length,`native T-bill count mismatch`);

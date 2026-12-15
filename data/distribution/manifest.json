@@ -8,7 +8,7 @@
     "units": 21,
     "indicators": 103,
     "series": 9994,
-    "observations": 13778,
+    "observations": 13795,
     "geographies": 1788,
     "counties": 47,
     "datasets": 72,
@@ -75,41 +75,41 @@
       "formats": {
         "json": {
           "path": "data/indicators/registry/series.json",
-          "bytes": 12150280,
-          "sha256": "a7d597ce3597a4079b3ceb851c48f32107efec6d5f628d67a9b2d6a019f22420"
+          "bytes": 12150284,
+          "sha256": "faaf43bf1f50ec1fa1bb9efbeff3c6c6d4246ddb6b42d6dbc53fd6c33e52d119"
         },
         "csv": {
           "path": "data/indicators/registry/series.csv",
-          "bytes": 6110030,
-          "sha256": "75a97ddd4c6c5322a86a6e2dc5fb98785a4226aa3570c588f25ed331ca80fbfd"
+          "bytes": 6110034,
+          "sha256": "7686b7a8b794381375ebff8cbddf5e012f1b0629a21f8a5f2da6da7e089fa5ad"
         },
         "ndjson": {
           "path": "data/distribution/ndjson/series.ndjson",
-          "bytes": 10474057,
-          "sha256": "cc0ae15d06631da4dcd6b7b58c6fa539d85ebe769afa699100c5d1e714b4e1b6"
+          "bytes": 10474061,
+          "sha256": "af7d2e1cf92b400a2d0cbca897f21eed5926f15d9257cba563d37cd3c6bb2c52"
         }
       }
     },
     {
       "id": "observations",
       "description": "Published observations with provenance and uncertainty fields",
-      "record_count": 13778,
+      "record_count": 13795,
       "schema": "data/distribution/schemas/observation.schema.json",
       "formats": {
         "json": {
           "path": "data/indicators/registry/observations.json",
-          "bytes": 20721989,
-          "sha256": "b413767881051742c7e59e25f92788897c6c9d7f6c6d3015f310a377bdd9fede"
+          "bytes": 20745355,
+          "sha256": "9b3e1dc232496692e81450d6b162f3348011497966502d67c6d7f570f3e7bfdf"
         },
         "csv": {
           "path": "data/indicators/registry/observations.csv",
-          "bytes": 10973635,
-          "sha256": "274deda65c941035787264d41832db82c05c3bf20e7f34a8893c3595e25089ef"
+          "bytes": 10985016,
+          "sha256": "6c6a58619ef8be33ef371f41118e9bff74ee3fc97fe772cd91351b161118d338"
         },
         "ndjson": {
           "path": "data/distribution/ndjson/observations.ndjson",
-          "bytes": 17981582,
-          "sha256": "657a6cad6e54cc86ed4d27b8b908b71d927ef37de83cd1ed3ab97f8e5c5fb1f6"
+          "bytes": 18001582,
+          "sha256": "095ccc6b96ca32085b9cda608d12b055a3d24b95301d9e7a8a63a09831881a09"
         }
       }
     },
@@ -214,17 +214,17 @@
         "json": {
           "path": "data/catalogue/registry/releases.json",
           "bytes": 52600,
-          "sha256": "9d6b299a51f2981e7f4673af99361dfdf81ce21a8b57581c8649e3c10c1a3595"
+          "sha256": "e9a74ce80572d38d644cc3920b03d8891d647e09c444ce5f62639ca2c9840818"
         },
         "csv": {
           "path": "data/catalogue/registry/releases.csv",
           "bytes": 33217,
-          "sha256": "2e66cc52720ebeb60e4c7dea08d5c4a6c128152896f8b61e250fece225c8360b"
+          "sha256": "5de854ec638fde9b12af9a9762c3587cb4baa3c76650c234fb5b955b6802db50"
         },
         "ndjson": {
           "path": "data/distribution/ndjson/releases.ndjson",
           "bytes": 47107,
-          "sha256": "c1a520b3bcd95f053e4aa54cd682cbaf2e9fb324f6e46014ca1fa68dcfd214fb"
+          "sha256": "0c2c4a7a1b294d635aa21351b7adefc295005959f300062a3ab9ea75b50b8f2a"
         }
       }
     },
@@ -302,8 +302,8 @@
       "count": 103,
       "index": {
         "path": "data/distribution/subsets/indicators/index.json",
-        "bytes": 24332,
-        "sha256": "3c40e59948314d6cfeed152292585e166f33b20f7f15d389a45909fd55ccd586"
+        "bytes": 24333,
+        "sha256": "fbb2079b3365d4ccf4f0c251d51009b65cdcf6008449b4f7da7d2c2b398265b3"
       },
       "path_pattern": "data/distribution/subsets/indicators/{indicator_code}.json"
     }

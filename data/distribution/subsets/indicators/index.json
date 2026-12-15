@@ -32,7 +32,7 @@
     "name": "Central Bank Rate",
     "path": "data/distribution/subsets/indicators/IND-CBR.json",
     "series_count": 1,
-    "observation_count": 122
+    "observation_count": 124
   },
   {
     "indicator_code": "IND-CLASS-C-RURAL-ROAD-LENGTH",
@@ -116,7 +116,7 @@
     "name": "Consumer price inflation",
     "path": "data/distribution/subsets/indicators/IND-CPI-INFLATION.json",
     "series_count": 1,
-    "observation_count": 259
+    "observation_count": 263
   },
   {
     "indicator_code": "IND-CPI-INFLATION-WB-ANNUAL",
@@ -648,7 +648,7 @@
     "name": "91-day Treasury bill rate",
     "path": "data/distribution/subsets/indicators/IND-TBILL-91.json",
     "series_count": 1,
-    "observation_count": 1
+    "observation_count": 12
   },
   {
     "indicator_code": "IND-TBILL-91-MONTHLY-AVG",
