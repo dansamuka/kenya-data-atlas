@@ -36,7 +36,7 @@
       ],
       "output": "Baseline report, issue register, commands and artifacts",
       "acceptance": "Clean checkout captured; all scripts attempted with actual exit codes; deployment relation confirmed or blocker recorded; historical gates unchanged. Failing baseline tests are findings, not a green release. S01 baseline may pass as evidence capture with documented red tests; it does not certify the product. Actual interviews and final scope follow in S04.",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "evidence": [
         {
           "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
@@ -59,7 +59,7 @@
           "path": "docs/production/S01-BASELINE.md#s01-closure-evidence--2026-12-15",
           "status": "PASS",
           "scope": "original-SHA reproduction (43/49, root causes), geometry audit cause, deployment relation VERIFIED_RUNTIME, P45-07/P45-11 live reproductions, audit advisory resolved, P59-08 verified",
-          "pending": "original-SHA browser/Lighthouse receipt from S01 diagnostic workflow"
+          "browser_run": "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675746"
         }
       ]
     },
@@ -81,7 +81,7 @@
       ],
       "output": "Deterministic rebuild, regenerated checksums and full validator runner",
       "acceptance": "Every validator executes; clean full suite green; deliberate checksum corruption fails; no validators disabled.",
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "evidence": [
         {
           "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
@@ -98,6 +98,16 @@
           "path": "docs/production/S01-BASELINE.md#s02-completion--2026-12-15",
           "status": "PASS",
           "scope": "rebuilt outputs committed; byte-stable rebuild; full data/ drift check; raw 49/49 validators; mutation 0/1/0"
+        },
+        {
+          "date": "2026-12-15",
+          "sha": "b8d013ed",
+          "status": "PASS",
+          "scope": "14/14 PR workflows; full data drift check; 49/49 validators; tool audit 0",
+          "runs": [
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675654",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675706"
+          ]
         }
       ]
     },
@@ -138,7 +148,7 @@
       ],
       "output": "Hotfix regression suite and candidate builds",
       "acceptance": "Malformed link recovers; county/constituency/ward URLs survive reload; withheld Narok not ranked as zero; matched petrol period; correct precision/units; tooltip closes, one toggle; 208 template statements checked as applicable; no synthetic fallback. Each issue reproduced or proved already fixed. If a previously reported count changes, recompute rather than hardcoding 208. Unsupported composite withheld; source-period and typed-error prerequisites precede fixes.",
-      "status": "planned",
+      "status": "IN_PROGRESS",
       "evidence": []
     },
     {

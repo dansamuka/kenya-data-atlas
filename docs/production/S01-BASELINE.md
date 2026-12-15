@@ -133,7 +133,11 @@ Also stale: `data/policy/indicator-policy.json` lacked 1,755 series (1,740 World
 
 **Scheduled workflows (P59-08).** `kda-status.yml` state `disabled_inactivity` (GitHub 60-day rule; last run 2026-11-27). `worldbank-national-integration.yml` active but failed on every run since 2026-08-29; the fix in this PR must be on `main` before the 2027-01-01 quarterly run. Status: VERIFIED_RUNTIME.
 
-**Original-SHA browser evidence.** The S01 diagnostic workflow now also runs `p16:static`, `p16:browser` and `p16:lighthouse` against `61b9877b` (Playwright 1.55.1). Result recorded below once CI completes.
+**Original-SHA browser evidence.** The S01 diagnostic workflow now also runs `p16:static`, `p16:browser` and `p16:lighthouse` against `61b9877b` (Playwright 1.55.1). [Run 49489675746](https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675746): install 0, raw `npm test` 1 (same six validators), geography audit 0, p16 static 0, browser install 0, p16 browser 0, Lighthouse 0, rebuild 0.
+
+**S01 status: PASS (evidence capture).** Every P43 baseline item is captured with actual exit codes, the deployment relation is established, and the red original-baseline checks are recorded and remediated in S02. Independent reviewer nomination remains at S25/P60 by owner decision; full independent slot-ledger recomputation is carried by P47-01. This is not product certification.
+
+**S02 status: PASS on candidate b8d013ed.** [Validation 49489675654](https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675654): rebuild, full `data/` drift check, 49/49 validators, checksum mutation 0/1/0, geometry audit. [Browser 49489675706](https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675706): tool audit 0 vulnerabilities, 97 browser tests, Lighthouse budgets. All 14 PR workflows green.
 
 ## S02 completion — 2026-12-15
 
