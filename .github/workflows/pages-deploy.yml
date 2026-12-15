@@ -33,13 +33,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo unknown)"
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)"
           echo "Pages build_type: ${build_type}"
           if [[ "$build_type" == workflow ]]; then
             echo "actions_source=true" >> "$GITHUB_OUTPUT"
-          else
+          elif [[ "$build_type" == legacy ]]; then
             echo "actions_source=false" >> "$GITHUB_OUTPUT"
             echo "Pages still deploys from the branch (build_type=${build_type}); approval-gated deploy inactive. See the header of this workflow to activate it." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::Unrecognized Pages build source: $build_type"
+            exit 1
           fi
 
   deploy:
