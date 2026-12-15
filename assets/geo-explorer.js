@@ -48,15 +48,19 @@
     if(root)root.dataset.geoState='error';
   }
 
+  // P45-11: the router canonicalises legacy #map/<code> to #/explore/<code>, so both forms must be read.
+  function safeDecode(value){try{return decodeURIComponent(value);}catch(_){return null;}}
+  function isPlaceHash(hash){return /^#(?:map\/|\/explore\/)[^?]/.test(hash);}
   function parseHash(){
-    const match=location.hash.match(/^#map\/([^?]+)(?:\?indicator=(.+))?$/);if(!match)return{};
-    const geoCode=decodeURIComponent(match[1]),indicatorCode=match[2]?decodeURIComponent(match[2]):null;
+    const match=location.hash.match(/^#(?:map|\/explore)\/([^?]+)(?:\?(.*))?$/);if(!match)return{};
+    const params=new URLSearchParams(match[2]||'');
+    const geoCode=safeDecode(match[1]),indicatorCode=params.get('indicator');if(!geoCode)return{};
     const geo=geographies.find(g=>g.geo_code===geoCode),indicator=indicatorCode?indicatorByCode.get(indicatorCode):null;
     return{geoId:geo?.geography_id||null,indicatorId:indicator?.indicator_id||null};
   }
   function hashFor(geographyId,indicatorId){
     const geo=geoById.get(geographyId),indicator=indicatorById.get(indicatorId);if(!geo)return null;
-    return`#map/${geo.geo_code}${indicator?`?indicator=${indicator.indicator_code}`:''}`;
+    return`#/explore/${encodeURIComponent(geo.geo_code)}${indicator?`?indicator=${encodeURIComponent(indicator.indicator_code)}`:''}`;
   }
   function updateHashInPlace(){const hash=hashFor(currentGeographyId,currentIndicatorId);if(hash)history.replaceState(null,'',hash);}
   function pushHash(){const hash=hashFor(currentGeographyId,currentIndicatorId);if(hash)history.pushState(null,'',hash);}
@@ -259,9 +263,9 @@
   setLoading('Map data loads as you approach this section.');
   if(root){root.addEventListener('pointerdown',()=>boot().catch(()=>{}),{once:true});root.addEventListener('focusin',()=>boot().catch(()=>{}),{once:true});}
   if(KDA&&root)KDA.whenVisible(root,()=>boot(),{rootMargin:'700px 0px'});
-  if(location.hash.startsWith('#map/'))boot().catch(()=>{});
+  if(isPlaceHash(location.hash))boot().catch(()=>{});
   window.addEventListener('hashchange',()=>{
-    if(!location.hash.startsWith('#map/'))return;
+    if(!isPlaceHash(location.hash))return;
     boot().then(()=>{const state=parseHash();if(state.geoId&&(state.geoId!==currentGeographyId||state.indicatorId&&state.indicatorId!==currentIndicatorId))selectGeographyInternal(state.geoId,{pushHash:false,indicatorId:state.indicatorId});}).catch(()=>{});
   });
 })();
