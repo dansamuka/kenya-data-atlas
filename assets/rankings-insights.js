@@ -8,7 +8,7 @@
   if(!KDA)return;
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const finite=v=>Number.isFinite(Number(v));
+  const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)); // P45-12: null is withheld, not 0
   const nfmt=(v,d=1)=>finite(v)?Number(v).toLocaleString('en-KE',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
   const signed=(v,suffix='')=>finite(v)?`${Number(v)>0?'+':''}${nfmt(v,2)}${suffix}`:'—';
   let bootPromise=null,data=null,activeTab='development';

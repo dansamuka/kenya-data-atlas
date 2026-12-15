@@ -236,8 +236,8 @@
       "formats": {
         "json": {
           "path": "data/results/county-results.json",
-          "bytes": 1423523,
-          "sha256": "723da2be05297c74735dbd518a7dda630672d48053c2f6f94102d7721f7f3b1b"
+          "bytes": 1423532,
+          "sha256": "7760fab52e77eb9905392e02fdfec7f1cbb921d5f94c64ad870a1c3933f40063"
         },
         "csv": {
           "path": "data/distribution/csv/county-results.csv",
@@ -246,8 +246,8 @@
         },
         "ndjson": {
           "path": "data/distribution/ndjson/county-results.ndjson",
-          "bytes": 540616,
-          "sha256": "018ecd73ed581bcb065025b990fe3c35efbcf13e898765d85eeddb6668922ac2"
+          "bytes": 540622,
+          "sha256": "bf7aa46f4b1acbc24c074f34108c21a54442c3934b6e5c448d544efa2bcb9989"
         }
       }
     },

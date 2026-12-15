@@ -7,7 +7,7 @@
   const KDA=window.KDAData,R=window.KDARouter;
   if(!KDA)return;
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-  const finite=v=>Number.isFinite(Number(v));
+  const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)); // P45-12: null is withheld, not 0
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const countyAcronyms=new Map(Object.entries({
     'Baringo':'BAR','Bomet':'BOM','Bungoma':'BNG','Busia':'BUS','Elgeyo/Marakwet':'ELM','Embu':'EMB','Garissa':'GRS','Homa Bay':'HBY','Isiolo':'ISL','Kajiado':'KJD','Kakamega':'KAK','Kericho':'KRC','Kiambu':'KBU','Kilifi':'KLF','Kirinyaga':'KRG','Kisii':'KSI','Kisumu':'KSM','Kitui':'KTU','Kwale':'KWL','Laikipia':'LKP','Lamu':'LAM','Machakos':'MCK','Makueni':'MKN','Mandera':'MDR','Marsabit':'MRS','Meru':'MER','Migori':'MIG','Mombasa':'MSA',"Murang'a":'MUR','Nairobi':'NBO','Nakuru':'NKR','Nandi':'NDI','Narok':'NRK','Nyamira':'NYM','Nyandarua':'NDR','Nyeri':'NYR','Samburu':'SBR','Siaya':'SYA','Taita Taveta':'TTV','Tana River':'TNR','Tharaka-Nithi':'THN','Trans Nzoia':'TNZ','Turkana':'TRK','Uasin Gishu':'UGS','Vihiga':'VHG','Wajir':'WJR','West Pokot':'WPK'
