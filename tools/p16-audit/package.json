@@ -1,0 +1,10 @@
+{
+  "name": "kda-p16-audit-tools",
+  "private": true,
+  "description": "Pinned P16 browser/Lighthouse audit tools. CI installs these into the root without saving; this lockfile exists so npm audit can see them.",
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.55.1",
+    "lighthouse": "13.4.1"
+  }
+}

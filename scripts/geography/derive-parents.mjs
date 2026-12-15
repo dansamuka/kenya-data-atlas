@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStableReport } from './stable-report.mjs';
 import polygonClipping from 'polygon-clipping';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -243,7 +244,7 @@ for (const [level, file] of [['constituency', 'constituencies.geojson'], ['count
 report.clipping_precision_failures = clippingFailures;
 if (clippingFailures.length) report.warnings.push(`${clippingFailures.length} clipping operation(s) hit a floating-point precision limit and were skipped; see clipping_precision_failures.`);
 report.status = report.errors.length ? 'fail' : 'pass';
-await writeFile(path.join(root, 'data/geography/derived-geometry-report.json'), JSON.stringify(report, null, 2) + '\n');
+await writeStableReport(path.join(root, 'data/geography/derived-geometry-report.json'), report);
 
 if (report.status === 'pass') {
   const existing = await read('data/geography/registry/geometry-versions.json');

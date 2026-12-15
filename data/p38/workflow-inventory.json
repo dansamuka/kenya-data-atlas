@@ -1,11 +1,11 @@
 {
   "schema_version": "kda.p38.workflow-inventory.v1",
   "as_of": "2026-09-21",
-  "total_workflows": 95,
+  "total_workflows": 99,
   "by_classification": {
     "permanent_gate": 12,
-    "historical_one_off": 49,
-    "shared_gate": 33,
+    "historical_one_off": 50,
+    "shared_gate": 36,
     "reusable_manual_tool": 1
   },
   "workflows": [
@@ -1447,6 +1447,67 @@
       ]
     },
     {
+      "file": "p42-published-sae-probe.yml",
+      "workflow_name": "P42 published Kenya SAE source probe",
+      "classification": "shared_gate",
+      "reason": "path-scoped trigger(s) covering more than this workflow's own files -- an ongoing shared validation gate",
+      "triggers": [
+        "push"
+      ],
+      "paths": [
+        ".github/workflows/p42-published-sae-probe.yml",
+        "scripts/p42/probe_published_sae.py",
+        "scripts/p42/validate_published_sae_counties.py",
+        "scripts/p42/compare_published_sae_geometry.py",
+        "scripts/p42/build_published_sae_candidate.py",
+        "data/p42/published-sae-promotion-contract.json"
+      ]
+    },
+    {
+      "file": "p42-published-sae-promote.yml",
+      "workflow_name": "P42 published SAE promotion",
+      "classification": "shared_gate",
+      "reason": "path-scoped trigger(s) covering more than this workflow's own files -- an ongoing shared validation gate",
+      "triggers": [
+        "push"
+      ],
+      "paths": [
+        ".github/workflows/p42-published-sae-promote.yml",
+        "data/p42/published-sae-constituency-candidate.json",
+        "data/p42/published-sae-county-validation.json",
+        "data/p42/published-sae-geometry-crosswalk.json",
+        "data/p42/published-sae-promotion-contract.json",
+        "scripts/p42/apply-published-sae.mjs",
+        "scripts/p42/validate-published-sae-candidate.mjs",
+        "package.json",
+        "docs/methodology/P42-PUBLISHED-SAE.md"
+      ]
+    },
+    {
+      "file": "p42-worldpop-population.yml",
+      "workflow_name": "P42 WorldPop population execution",
+      "classification": "shared_gate",
+      "reason": "path-scoped trigger(s) covering more than this workflow's own files -- an ongoing shared validation gate",
+      "triggers": [
+        "push"
+      ],
+      "paths": [
+        ".github/workflows/p42-worldpop-population.yml",
+        "data/p42/worldpop-population-contract.json",
+        "scripts/p42/worldpop_population.py",
+        "scripts/p42/validate-worldpop-population-candidate.mjs",
+        "scripts/p42/apply-worldpop-population.mjs",
+        "scripts/p42/validate-worldpop-population-promotion.mjs",
+        "package.json",
+        "docs/methodology/P42-WORLDPOP-POPULATION.md",
+        "scripts/p42/method-selection.mjs",
+        "scripts/p42/build-numeric-maximisation-matrix.mjs",
+        "scripts/p42/validate-numeric-maximisation-matrix.mjs",
+        "tests/p42/method-selection.spec.mjs",
+        "data/p42/numeric-maximisation-matrix.json"
+      ]
+    },
+    {
       "file": "placeholder-taxonomy.yml",
       "workflow_name": "Generated native registries and CountyIQ mart",
       "classification": "shared_gate",
@@ -1514,6 +1575,19 @@
       "triggers": [
         "pull_request",
         "workflow_dispatch"
+      ]
+    },
+    {
+      "file": "s01-original-baseline.yml",
+      "workflow_name": "S01 original baseline receipts",
+      "classification": "historical_one_off",
+      "reason": "every triggering path (1 total, across pull_request) references only this workflow's own files -- will not fire again once that narrow task is closed",
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "paths": [
+        ".github/workflows/s01-original-baseline.yml"
       ]
     },
     {

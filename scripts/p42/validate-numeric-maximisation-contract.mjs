@@ -9,7 +9,9 @@ function fail(message) { console.error('P42_CONTRACT_FAIL ' + message); process.
 
 const contract = readJson('data/p42/numeric-maximisation-contract.json');
 const local54 = readJson('data/policy/local-54-indicator-contract.json');
-const summary = readJson('data/completeness/local-54-summary.json');
+const summary = readJson('data/p40/frozen-local-54-summary.json');
+const current = readJson('data/completeness/local-54-summary.json');
+if (current.total_cells !== summary.total_cells) fail('current denominator differs from frozen contract');
 
 if (contract.phase !== 'P42') fail('phase must be P42');
 if (JSON.stringify(contract.depends_on) !== JSON.stringify(['P41'])) fail('P42 must depend on P41');

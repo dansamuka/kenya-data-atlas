@@ -19,19 +19,48 @@ jobs:
     steps:
       - name: Check out candidate
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine terminal rehearsal scope
+        id: scope
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          full=true
+          if [[ "$EVENT" == pull_request ]]; then
+            git diff --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/kda-rehearsal-paths"
+            full=false
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                scripts/p17/*|data/release/*|docs/releases/*|package.json|package-lock.json|.github/workflows/p17-publish.yml|.github/workflows/release-rehearsal.yml|.github/workflows/validate.yml|.github/workflows/release-audit.yml) full=true ;;
+              esac
+            done < "$RUNNER_TEMP/kda-rehearsal-paths"
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          if [[ "$full" == false ]]; then
+            echo 'Terminal release simulation deferred: no release orchestration or metadata change. Manual rehearsal remains mandatory at release.' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Set up Node.js
+        if: steps.scope.outputs.full == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
       - name: Set up Python
+        if: steps.scope.outputs.full == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
+        if: steps.scope.outputs.full == 'true'
         run: |
           npm ci
           python -m pip install --disable-pip-version-check shapely
@@ -48,13 +77,15 @@ jobs:
           echo 'RELEASE_GATE_ORCHESTRATION_OK dispatchable=true'
 
       - name: Simulate terminal v1.0 state without publishing
+        if: steps.scope.outputs.full == 'true'
         run: |
           node scripts/p17/finalize-release.mjs
           npm run build:data
-          npm test
+          node scripts/ci/run-all-validators.mjs
           npm run geography:audit
 
       - name: Verify rehearsal stayed local
+        if: steps.scope.outputs.full == 'true'
         shell: bash
         run: |
           set -euo pipefail

@@ -12,7 +12,7 @@ import {
 const root = process.cwd();
 
 test('every reason_id in the committed reaudit queue has exactly one classification', () => {
-  const reaudit = JSON.parse(fs.readFileSync(path.join(root, 'data/audit/local-54-reaudit-queue.json'), 'utf8'));
+  const reaudit = JSON.parse(fs.readFileSync(path.join(root, 'data/p40/frozen-local-54-reaudit-queue.json'), 'utf8'));
   const queueIds = reaudit.rows.map(r => r.reason_id);
   assert.equal(new Set(queueIds).size, queueIds.length, 'reaudit queue itself has a duplicate reason_id');
   for (const id of queueIds) {

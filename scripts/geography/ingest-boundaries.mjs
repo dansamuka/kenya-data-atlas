@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeStableReport } from './stable-report.mjs';
 import polygonClipping from 'polygon-clipping';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -432,7 +433,7 @@ for (const config of configs) {
   if (disagreements.length) report.warnings.push(`${config.level}: ${disagreements.length} polygon(s) sit outside the independently sourced reference parent layer. The legal registry governs the hierarchy; these are marked provisional and listed in reference-divergence.json.`);
   if (containmentIssues.length > disagreements.length) report.warnings.push(`${config.level}: ${containmentIssues.length - disagreements.length} polygon(s) show edge misalignment against the reference layer; marked provisional.`);
   if (repairs.length) report.warnings.push(`${config.level}: repaired ${repairs.length} materially invalid polygon(s); max area change ${(Math.max(...repairs.map(r => r.area_delta)) * 100).toFixed(4)}%. All ${features.length} polygons normalised to valid OGC geometry.`);
-  if (config.level === 'ward') await writeFile(path.join(root, 'data/geography/reference-divergence.json'), JSON.stringify({ generated_at: report.generated_at, reference_layer: 'HDX-KENYA-ELECTIONS-CONSTITUENCIES-2018', canonical_hierarchy: 'KDA-TRANSCRIPTION-LN14-2012', note: 'The registry hierarchy is authoritative. These wards were verified against the 2012 delimitation and the registry assignment is correct; the divergence is a defect in the reference constituency layer, not in the registry.', divergences: containmentIssues }, null, 2) + '\n');
+  if (config.level === 'ward') await writeStableReport(path.join(root, 'data/geography/reference-divergence.json'), { generated_at: report.generated_at, reference_layer: 'HDX-KENYA-ELECTIONS-CONSTITUENCIES-2018', canonical_hierarchy: 'KDA-TRANSCRIPTION-LN14-2012', note: 'The registry hierarchy is authoritative. These wards were verified against the 2012 delimitation and the registry assignment is correct; the divergence is a defect in the reference constituency layer, not in the registry.', divergences: containmentIssues });
   if (config.level !== 'ward') continue;
   for (const feature of features) geometryVersions.push({
     geometry_id: deterministicUuid(`geometry:${feature.id}:${BOUNDARY_VERSION}:${GEOMETRY_REVISION}`),
@@ -454,7 +455,7 @@ for (const config of configs) {
 // County, constituency and country geometry are produced by derive-parents.mjs
 // from the canonical ward layer. Nothing downstream of this script publishes them.
 report.status = report.errors.length ? 'fail' : 'pass';
-await writeFile(path.join(root, 'data/geography/geometry-validation-report.json'), JSON.stringify(report, null, 2) + '\n');
+await writeStableReport(path.join(root, 'data/geography/geometry-validation-report.json'), report);
 if (report.status === 'pass') {
   // Ward versions only. derive-parents.mjs appends the derived parent levels.
   await writeFile(path.join(registryRoot, 'geometry-versions.json'), JSON.stringify(geometryVersions, null, 2) + '\n');

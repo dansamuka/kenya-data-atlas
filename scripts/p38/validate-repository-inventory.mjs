@@ -56,9 +56,9 @@ assert(new Set(workflowInventory.workflows.map(w => w.file)).size === workflowIn
 // cross-check against the real committed workflow directory, so the snapshot cannot silently omit a file
 const workflowDir = path.join(root, '.github/workflows');
 const actualWorkflowFiles = fs.readdirSync(workflowDir).filter(f => f.endsWith('.yml') || f.endsWith('.yaml'));
-assert(actualWorkflowFiles.length === workflowInventory.workflows.length, `workflow inventory has ${workflowInventory.workflows.length} entries but .github/workflows/ currently has ${actualWorkflowFiles.length} files -- run npm run p38:build to refresh the snapshot`);
+assert(actualWorkflowFiles.length === workflowInventory.workflows.length, `workflow inventory has ${workflowInventory.workflows.length} entries but .github/workflows/ currently has ${actualWorkflowFiles.length} files -- run npm run p38:refresh-workflows (or npm run build:data) to refresh the snapshot`);
 for (const f of actualWorkflowFiles) {
-  assert(workflowInventory.workflows.some(w => w.file === f), `${f} exists in .github/workflows/ but is missing from the committed inventory -- run npm run p38:build to refresh the snapshot`);
+  assert(workflowInventory.workflows.some(w => w.file === f), `${f} exists in .github/workflows/ but is missing from the committed inventory -- run npm run p38:refresh-workflows (or npm run build:data) to refresh the snapshot`);
 }
 
 // --- gate: the first cleanup batch is reviewable and reconstructable, capped at 50 ---

@@ -27,13 +27,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-validate:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,30 +42,25 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Patch architecture and UI wiring
+      - name: Install Atlas dependencies
+        run: npm ci
+
+      - name: Check architecture and UI wiring
         run: |
           node scripts/indicators/apply-worldbank-architecture.mjs
           node scripts/indicators/apply-worldbank-ui-wiring.mjs
+          git diff --exit-code -- index.html db/schema/indicators.sql scripts/indicators/validate-registry.mjs
 
-      - name: Build publication-gated catalogue
-        run: |
-          node scripts/catalogue/apply-worldbank-catalogue-seed.mjs
-          node scripts/catalogue/build-catalogue.mjs
-          node scripts/sprint1/build-native.mjs catalogue
-          node scripts/catalogue/validate-catalogue.mjs
+      - name: Prepare publication-gated catalogue seed
+        run: node scripts/catalogue/apply-worldbank-catalogue-seed.mjs
 
       - name: Fetch World Bank WDI snapshot
         run: node scripts/indicators/fetch-worldbank.mjs
 
-      - name: Build indicator registry
+      - name: Apply snapshot and rebuild all canonical products
         run: |
-          node scripts/indicators/compute-derived-area.mjs
           node scripts/indicators/apply-worldbank-seed.mjs
-          node scripts/indicators/build-registry.mjs
-          node scripts/sprint1/build-native.mjs indicators
-          node scripts/indicators/apply-placeholder-taxonomy.mjs
-          node scripts/indicators/apply-worldbank-registry-metadata.mjs
-          node scripts/indicators/build-cross-level-eligibility.mjs
+          npm run build:data
 
       - name: Syntax checks
         run: |
@@ -81,39 +76,23 @@ jobs:
           node --check scripts/indicators/validate-worldbank-integration.mjs
 
       - name: Registry and release gates
-        run: |
-          node scripts/indicators/validate-registry.mjs
-          node scripts/indicators/validate-placeholder-taxonomy.mjs
-          node scripts/indicators/validate-worldbank-integration.mjs
-          node scripts/indicators/validate-native-api.mjs
-          node scripts/indicators/validate-sprint1.mjs
-          node scripts/indicators/validate-sprint2-release.mjs
+        run: npm test
 
-      - name: Commit generated integration state
+      - name: Package reviewed-refresh candidate (no direct publication)
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
-            index.html \
-            db/schema/indicators.sql \
-            scripts/indicators/validate-registry.mjs \
-            data/catalogue/seed/agencies.json \
-            data/catalogue/seed/sources.json \
-            data/catalogue/seed/datasets.json \
-            data/catalogue/registry \
-            data/indicators/seed/units.json \
-            data/indicators/seed/indicators.json \
-            data/indicators/seed/series.json \
-            data/indicators/seed/observations.json \
-            data/indicators/seed/derived/area-computed.json \
-            data/indicators/seed/derived/worldbank-latest.json \
-            data/indicators/registry
-          if git diff --cached --quiet; then
-            echo "No generated World Bank integration changes."
-          else
-            git commit -m "data(worldbank): publish national WDI integration"
-            branch="${GITHUB_REF_NAME}"
-            git pull --rebase origin "$branch"
-            git push origin "HEAD:$branch"
-          fi
+          set -euo pipefail
+          mkdir -p artifacts
+          git add -N -- data
+          git diff --binary -- data > artifacts/worldbank-refresh.patch
+          git diff --stat -- data > artifacts/worldbank-refresh-summary.txt
+          git rev-parse HEAD > artifacts/base-sha.txt
+          echo 'World Bank refresh validated as a candidate; review patch in a PR before publication.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload refresh candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: worldbank-refresh-candidate
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30

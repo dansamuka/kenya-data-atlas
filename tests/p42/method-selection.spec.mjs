@@ -104,3 +104,10 @@ test('historical IND-POP-2009 does not inherit the IND-POPULATION modelling exce
   assert.equal(r.feasibility_class, 'E');
   assert.equal(r.method_class, null);
 });
+
+test('fully modelled population is never described as official S0/S1 coverage', () => {
+  const r = selectMethod({barrierClassification:'already_modelled',treatmentClass:'census_or_household_crosswalk',allowedStates:[...SURVEY_ALLOWED],indicatorId:'IND-POPULATION'});
+  assert.equal(r.method_class,'spatial_derivation');
+  assert.equal(r.feasibility_class,'C');
+  assert.match(r.rationale,/not an official observation/);
+});

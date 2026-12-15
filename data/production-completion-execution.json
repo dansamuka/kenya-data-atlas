@@ -1,0 +1,982 @@
+{
+  "spec_id": "KDA-SPEC-P43-P60",
+  "spec_version": "1.4-draft",
+  "status": "proposed_not_executed",
+  "source_spec_sha256": "d516b4289766dae573f6ebb052bdc1426a0221fbe9b44e9e8a1f0d255e5704ab",
+  "ticket_count": 174,
+  "core_session_count": 25,
+  "conditional_session_count": 6,
+  "status_authority": "Canonical P43–P60 candidate execution register, pending integration of PR 284; historical P00–P42 authorities unchanged. Session status is distinct from technical check results.",
+  "sessions": [
+    {
+      "id": "S01",
+      "tier": 0,
+      "conditional": false,
+      "primary_tickets": [
+        "P43-01",
+        "P43-02",
+        "P43-03",
+        "P43-04",
+        "P43-05",
+        "P43-06",
+        "P43-07",
+        "P43-08",
+        "P43-09"
+      ],
+      "requires_sessions": [],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P43-07",
+          "requirement": "Draft scope and source inventory; confirm demand-driven scope at S04."
+        },
+        {
+          "ticket": "P43-09",
+          "requirement": "Owner-approved deferral of nomination and all independent human review to S25/P60; no intermediate reviewer blocker."
+        }
+      ],
+      "output": "Baseline report, issue register, commands and artifacts",
+      "acceptance": "Clean checkout captured; all scripts attempted with actual exit codes; deployment relation confirmed or blocker recorded; historical gates unchanged. Failing baseline tests are findings, not a green release. S01 baseline may pass as evidence capture with documented red tests; it does not certify the product. Actual interviews and final scope follow in S04.",
+      "status": "PASS",
+      "evidence": [
+        {
+          "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
+          "path": "docs/production/S01-BASELINE.md",
+          "status": "PASS",
+          "scope": "candidate test evidence capture",
+          "runs": [
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104873",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104802",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104765"
+          ]
+        },
+        {
+          "status": "BLOCKED",
+          "scope": "original clean main baseline, deployment fingerprint or recorded limitation and applicable integration review",
+          "next": "Capture remaining baseline receipts; reviewer nomination and consolidated review deferred to S25/P60. Independent preparatory S03 work permitted."
+        },
+        {
+          "date": "2026-12-15",
+          "path": "docs/production/S01-BASELINE.md#s01-closure-evidence--2026-12-15",
+          "status": "PASS",
+          "scope": "original-SHA reproduction (43/49, root causes), geometry audit cause, deployment relation VERIFIED_RUNTIME, P45-07/P45-11 live reproductions, audit advisory resolved, P59-08 verified",
+          "browser_run": "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675746"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "tier": 0,
+      "conditional": false,
+      "primary_tickets": [
+        "P45-18"
+      ],
+      "requires_sessions": [
+        "S01"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P46-05",
+          "requirement": "Repair existing manifest generator only; canonical redesign belongs to S07."
+        }
+      ],
+      "output": "Deterministic rebuild, regenerated checksums and full validator runner",
+      "acceptance": "Every validator executes; clean full suite green; deliberate checksum corruption fails; no validators disabled.",
+      "status": "PASS",
+      "evidence": [
+        {
+          "sha": "50a2fae826386bf79abd7a97de4b9fe59d9d3bcf",
+          "status": "PASS",
+          "scope": "technical acceptance on candidate: 49/49 validators, zero build drift, checksum mutation exits 0/1/0, historical hashes verified",
+          "url": "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49060104873"
+        },
+        {
+          "status": "BLOCKED",
+          "scope": "formal closure requires S01 and reviewed integration; no production claim"
+        },
+        {
+          "date": "2026-12-15",
+          "path": "docs/production/S01-BASELINE.md#s02-completion--2026-12-15",
+          "status": "PASS",
+          "scope": "rebuilt outputs committed; byte-stable rebuild; full data/ drift check; raw 49/49 validators; mutation 0/1/0"
+        },
+        {
+          "date": "2026-12-15",
+          "sha": "b8d013ed",
+          "status": "PASS",
+          "scope": "14/14 PR workflows; full data drift check; 49/49 validators; tool audit 0",
+          "runs": [
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675654",
+            "https://github.com/dansamuka/kenya-data-atlas/actions/runs/49489675706"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "tier": 0,
+      "conditional": false,
+      "primary_tickets": [
+        "P45-07",
+        "P45-11",
+        "P45-12",
+        "P45-13",
+        "P45-14",
+        "P45-15",
+        "P45-16",
+        "P45-17"
+      ],
+      "requires_sessions": [
+        "S02"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P44-13",
+          "requirement": "Normalize petrol reference periods before fixing P45-13; full series normalization S08."
+        },
+        {
+          "ticket": "P45-05",
+          "requirement": "Implement typed error for P45-17 before removal of synthetic fallback; full error taxonomy S06."
+        },
+        {
+          "ticket": "P54-03",
+          "requirement": "Withhold unsupported snapshot/composite if still exposed; no new index."
+        },
+        {
+          "ticket": "P49-07",
+          "requirement": "Apply minimal existing ranking safety to withheld Narok and other unsafe cases."
+        }
+      ],
+      "output": "Hotfix regression suite and candidate builds",
+      "acceptance": "Malformed link recovers; county/constituency/ward URLs survive reload; withheld Narok not ranked as zero; matched petrol period; correct precision/units; tooltip closes, one toggle; 208 template statements checked as applicable; no synthetic fallback. Each issue reproduced or proved already fixed. If a previously reported count changes, recompute rather than hardcoding 208. Unsupported composite withheld; source-period and typed-error prerequisites precede fixes.",
+      "status": "IN_PROGRESS",
+      "evidence": []
+    },
+    {
+      "id": "S04",
+      "tier": 0,
+      "conditional": false,
+      "primary_tickets": [
+        "P43-10",
+        "P59-08"
+      ],
+      "requires_sessions": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P56-01",
+          "requirement": "Check existing opportunity surface; remove active stale claims."
+        },
+        {
+          "ticket": "P56-06",
+          "requirement": "Default-off with explanation; preserve historical URL and access to archival evidence."
+        },
+        {
+          "ticket": "P43-07",
+          "requirement": "Ratify scope using actual user evidence; unresolved scope stays open."
+        }
+      ],
+      "output": "Actual demand report, workflow/alert evidence, stabilization status; default-off opportunity notice and scope decision",
+      "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved and smoke-tested on authorized staging/candidate; public deployment requiring independent review deferred to S25; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S05",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P58-01",
+        "P58-02",
+        "P58-03",
+        "P58-04",
+        "P58-05"
+      ],
+      "requires_sessions": [
+        "S04"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P59-09",
+          "requirement": "Measure current published tree and projected partitions before generating new products."
+        },
+        {
+          "ticket": "P58-08",
+          "requirement": "Privacy review before any telemetry."
+        },
+        {
+          "ticket": "P58-06",
+          "requirement": "Apply minimum security containment for existing routes; full scoped work S20."
+        },
+        {
+          "ticket": "P58-09",
+          "requirement": "Contain any release-blocking third-party dependency issue; full decoupling S20."
+        }
+      ],
+      "output": "Threat model, scans, fixtures, permissions inventory, storage/transfer budget",
+      "acceptance": "No release-blocking issues; malicious HTML/CSV, restricted data and corrupt imports rejected; build output measured against hosting limits; rights and permissions recorded. Critical current dependency/security defects contained before Tier 1. No telemetry before privacy approval.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S06",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P45-01",
+        "P45-02",
+        "P45-03",
+        "P45-04",
+        "P45-05",
+        "P45-09",
+        "P45-10"
+      ],
+      "requires_sessions": [
+        "S05"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Safe loader/cache and error-state regression pack",
+      "acceptance": "Offline JSON never HTML; sibling caches survive; optional/required retry semantics preserved; mixed releases rejected; rankings not silently mutated; 404/500/invalid JSON/rapid navigation recover.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S07",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P46-01",
+        "P46-02",
+        "P46-03",
+        "P46-04",
+        "P46-05",
+        "P46-06"
+      ],
+      "requires_sessions": [
+        "S06"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Canonical registry/schema, raw/staged/validated boundaries, release manifest",
+      "acceptance": "Unique IDs, valid references, zero/null/suppression distinction, revision history; two clean builds match apart from approved nondeterministic metadata; corrupt checksum and stronger-evidence replacement rejected.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S08",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P44-01",
+        "P44-04",
+        "P44-05",
+        "P44-06",
+        "P44-07",
+        "P44-09",
+        "P44-13"
+      ],
+      "requires_sessions": [
+        "S07"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Source registry, adapters, quarantine, freshness scheduler and normalized periods",
+      "acceptance": "Every active dataset maps to a source; malformed, duplicate, incomplete or changed-unit fixtures quarantined; totals reconciled; valid historical and overdue checks distinguished; discovery cannot auto-promote.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S09",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P44-02",
+        "P44-03",
+        "P44-10",
+        "P44-11",
+        "P44-12"
+      ],
+      "requires_sessions": [
+        "S08"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P44-14",
+          "requirement": "Generate freshness metadata; public display and full verification S16."
+        },
+        {
+          "ticket": "P47-03",
+          "requirement": "Stage candidate source evidence only; no unsupported promotion before S10–S12."
+        }
+      ],
+      "output": "Reviewed acquisition batches, source receipts, freshness report",
+      "acceptance": "Verify actual latest at publisher; hash/page/table/reference/release date/rights retained; compare extracted totals and representative rows independently; re-test unreachable sources on unrestricted network; freshness metadata complete and overdue visible. No guessed source values.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S10",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P48-01",
+        "P48-02",
+        "P48-03",
+        "P48-04",
+        "P48-05",
+        "P48-08"
+      ],
+      "requires_sessions": [
+        "S07",
+        "S09"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P48-06",
+          "requirement": "Validate any spatial method needed for Tier 1 before S13; full map-oriented scope S21."
+        }
+      ],
+      "output": "Registry/crosswalk/topology and geography exports",
+      "acceptance": "Independent GEOS or equivalent topology and projection checks; codes and vintages match; ten withheld joins resolved authoritatively or remain held; no force match; licensed downloads valid.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S11",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P49-01",
+        "P49-02",
+        "P49-03",
+        "P49-04",
+        "P49-06",
+        "P49-09"
+      ],
+      "requires_sessions": [
+        "S07",
+        "S10"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P49-07",
+          "requirement": "Minimum independent ranking gate for retained Tier 1 rankings; withhold unsafe outputs."
+        },
+        {
+          "ticket": "P54-08",
+          "requirement": "Minimum ranking parity/eligibility checks for retained results."
+        },
+        {
+          "ticket": "P49-05",
+          "requirement": "Apply original model-specific gates to existing published estimates; do not invent retrospective thresholds; independent review or withhold."
+        },
+        {
+          "ticket": "P54-03",
+          "requirement": "Confirm unsupported composites withheld."
+        }
+      ],
+      "output": "Independent statistical golden fixtures and mutation tests",
+      "acceptance": "Reference implementation does not import production calculation; zero/negative/missing cases, percentage points, rates, comparability and uncertainty pass; corrupted public result detected; unsafe rankings withheld. Existing published models must pass their original independent gates or be quarantined/withheld; new model work is not authorized here.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S12",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P47-01",
+        "P47-02",
+        "P47-03",
+        "P47-04",
+        "P47-05",
+        "P47-09",
+        "P47-12"
+      ],
+      "requires_sessions": [
+        "S08",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P47-12",
+          "requirement": "Evaluate P41/P42 under original criteria; re-evaluate after evidence promotions at S17/S18."
+        }
+      ],
+      "output": "Local-54 reconciliation, P41/P42 evidence and candidate review",
+      "acceptance": "Exactly 96,498 cells and 93,960 child cells; zero unclassified; independent checks of 1,740 WorldPop and 15 SAE candidates (reconfirm current scope); no county inheritance/proxy/forced matches; P41/P42 original gates intact.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S13",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P47-06",
+        "P47-10",
+        "P47-11"
+      ],
+      "requires_sessions": [
+        "S12"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P49-09",
+          "requirement": "Test new evidence against independent canonical calculations; repeat all consumer parity after S15/S16."
+        },
+        {
+          "ticket": "P47-11",
+          "requirement": "Test retained consumers now; final parity evidence at S16; repeat after Tier 2."
+        }
+      ],
+      "output": "Verified local evidence batches and electoral data products, yield report",
+      "acceptance": "Duplicate/vintage/operational-status checks; source and rights verified; before/after yield by level and tier; no fixed coverage target; available official electoral data verified; future result ingestion fixture only. Map/profile/export parity; repeat per source as needed. Evaluate high-feasibility pathways, retain evidence for blocked paths; do not require a positive yield from an unavailable source. Full promotion-to-consumer parity is a required S16 checkpoint.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S14",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P54-04",
+        "P54-05"
+      ],
+      "requires_sessions": [
+        "S09",
+        "S11",
+        "S13"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Fiscal dataset, county source evidence and eligibility report",
+      "acceptance": "Fiscal periods/entities/denominators checked against official tables; missing Narok input withholds score; relative scale labelled; unsupported composite disabled; no rank/causal claim from missing inputs.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S15",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P46-07",
+        "P46-10",
+        "P46-11",
+        "P57-01",
+        "P57-02",
+        "P57-07"
+      ],
+      "requires_sessions": [
+        "S07",
+        "S10",
+        "S11",
+        "S13",
+        "S14"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P59-09",
+          "requirement": "Recheck full generated footprint before publication; block if insufficient."
+        },
+        {
+          "ticket": "P49-09",
+          "requirement": "Re-run distribution parity for every generated record."
+        }
+      ],
+      "output": "Per-place/indicator JSON, static API, versioned archives, CSV/NDJSON, schemas",
+      "acceptance": "Every advertised endpoint returns schema-valid 200 on candidate host; full canonical equivalence; each latest place file ≤100 KB compressed excluding geometry; no formula execution in exports; website consumes partitioned data; host-size gate. Verify version pinning and immutable archives. Measure actual served bytes; if limits fail, stop publication and propose an approved architecture change.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S16",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P44-14",
+        "P55-01",
+        "P55-02",
+        "P55-05",
+        "P57-04",
+        "P57-05",
+        "P57-06",
+        "P57-08"
+      ],
+      "requires_sessions": [
+        "S15"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P47-11",
+          "requirement": "Verify published surfaces and downloads for promoted data."
+        },
+        {
+          "ticket": "P49-09",
+          "requirement": "Final Tier 1 consumer parity; deliberate corruption detected."
+        }
+      ],
+      "output": "Crawlable place/method pages, catalogue, OpenAPI, llms.txt, citation URLs",
+      "acceptance": "Direct HTTP HTML/JSON fetch works without SPA JS; source/period/release/licence/evidence on every record; link crawl and sitemap clean; independent AI retrieval exercises cite exact source/value, abstain for gaps, pin versions. llms.txt alone is not discovery proof. Use held-out real questions, exact expected values and citations, changed-release and unavailable-data tests; distinguish direct retrieval from unsolicited discovery. A complete release test must cover all published paths; sampled AI tests do not prove all assistants index KDA.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S17",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P58-07",
+        "P58-08",
+        "P59-01",
+        "P59-02",
+        "P59-03",
+        "P59-04",
+        "P59-05",
+        "P59-06",
+        "P59-07",
+        "P59-09",
+        "P59-10",
+        "P59-11"
+      ],
+      "requires_sessions": [
+        "S05",
+        "S08",
+        "S16"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P56-01",
+          "requirement": "Recheck default-off containment; no active unverified records."
+        },
+        {
+          "ticket": "P56-06",
+          "requirement": "Confirm notice, archived evidence and future ownership condition."
+        },
+        {
+          "ticket": "P47-12",
+          "requirement": "Recheck historical P41/P42 gates after source work."
+        },
+        {
+          "ticket": "P58-01",
+          "requirement": "Refresh threat model against final distribution."
+        }
+      ],
+      "output": "Monitoring, runbooks, backup, rollback, privacy review, usage plan, known limitations",
+      "acceptance": "Simulated failure triggers actual alert; fresh-environment restore and rollback pass; exact release probe; maintenance owner and budget; no stale opportunity active; approved minimal telemetry or explicit unresolved blocker; schedule quarterly review. Recheck P41/P42 gates and final threat model; quarterly review is scheduled, not falsely claimed before due.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S18",
+      "tier": 1,
+      "conditional": false,
+      "primary_tickets": [
+        "P60-01",
+        "P60-02",
+        "P60-03",
+        "P60-04",
+        "P60-05",
+        "P60-06",
+        "P60-07",
+        "P60-08"
+      ],
+      "requires_sessions": [
+        "S17"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P49-09",
+          "requirement": "Re-execute independent parity against exact candidate."
+        },
+        {
+          "ticket": "P43-07",
+          "requirement": "Verify approved Tier 1 scope and unresolved limitations."
+        }
+      ],
+      "output": "Technical Tier 1 release-readiness evidence pack and candidate manifest",
+      "acceptance": "All applicable Tier 1 technical gates pass: ≤5% P0-family series overdue; zero missing required freshness fields under ratified semantics; 100% provenance, zero unexplained drift; advertised API paths pass; retained public functions safe. Independent human review and certified deployment deferred to S25. S19 may proceed on verified technical evidence; no interim certified release.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S19",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P50-01",
+        "P50-02",
+        "P50-04",
+        "P50-05",
+        "P50-07",
+        "P45-06",
+        "P45-08"
+      ],
+      "requires_sessions": [
+        "S18"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Lean shell/router, shared formatter and hardened parser",
+      "acceptance": "Route ownership documented; existing approved journeys preserved; CSV quoted multiline/BOM/CRLF roundtrip; legacy links redirect; back/forward, request races and error recovery pass.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S20",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P51-02",
+        "P51-03",
+        "P51-04",
+        "P51-05",
+        "P58-06",
+        "P58-09"
+      ],
+      "requires_sessions": [
+        "S19"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Accessible controls and responsive layouts, dependency hardening",
+      "acceptance": "All scoped routes: zero serious/critical axe findings; manual keyboard/screen reader; 320–1440 px layout checks; external D3 failure does not break non-map features; CSP/hosting limitations recorded.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S21",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P48-06",
+        "P48-07"
+      ],
+      "requires_sessions": [
+        "S10",
+        "S19",
+        "S20"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Reproducible spatial methods and multi-resolution geometry bundles",
+      "acceptance": "Independent point/raster/network fixtures, edge and duplicate policies; ward geometry only on drill-down; correct boundaries; transfer benchmarks.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S22",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P52-01",
+        "P52-02",
+        "P52-03",
+        "P52-04",
+        "P52-06",
+        "P52-08",
+        "P52-09"
+      ],
+      "requires_sessions": [
+        "S20",
+        "S21"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P49-09",
+          "requirement": "Retest map and chart parity against canonical release."
+        }
+      ],
+      "output": "Map and basic series visualization suite",
+      "acceptance": "National→county→constituency→ward drill-down; selected place/legend/unit/source correct; zero vs missing vs estimate distinct; keyboard/table alternative; all scoped route transfers ≤1 MB compressed under agreed budget, no heavy-data exemption.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S23",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P53-01",
+        "P53-02",
+        "P53-03",
+        "P53-04",
+        "P53-06",
+        "P53-07",
+        "P53-09"
+      ],
+      "requires_sessions": [
+        "S22"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Home, profiles, search, series and state sharing",
+      "acceptance": "Enumerate all geography IDs, aliases and profiles; ambiguous names resolve with parent/level; search ≤150 ms agreed device; period/gap/revision accuracy, stable URL state, actual user acceptance. Preserve safe existing Compare links, defer enhancements.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S24",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P54-01",
+        "P54-08",
+        "P49-07"
+      ],
+      "requires_sessions": [
+        "S11",
+        "S23"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P47-11",
+          "requirement": "Recheck all promoted values on final Tier 2 surfaces."
+        },
+        {
+          "ticket": "P49-09",
+          "requirement": "Repeat full consumer parity."
+        }
+      ],
+      "output": "CountyIQ 47 profiles, reproducible ranking engine",
+      "acceptance": "47/47 profiles, independent golden ranks/ties/eligibility/uncertainty; withheld cases never scored as zero; data/export parity; unsupported snapshot withheld.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S25",
+      "tier": 2,
+      "conditional": false,
+      "primary_tickets": [
+        "P60-01",
+        "P60-02",
+        "P60-03",
+        "P60-04",
+        "P60-05",
+        "P60-06",
+        "P60-07",
+        "P60-08"
+      ],
+      "requires_sessions": [
+        "S24"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P59-09",
+          "requirement": "Recheck hosting and transfer budgets."
+        },
+        {
+          "ticket": "P58-01",
+          "requirement": "Review threat model for changed public surface."
+        }
+      ],
+      "output": "Independent UI release evidence, approved tag/deploy",
+      "acceptance": "All core journeys pass Chromium/Firefox/WebKit and documented device checks; zero unhandled errors; accessibility assessment and performance budgets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at field p75 or ratified lab proxy; mobile Lighthouse ≥90; first paint ≤500 KB and route ≤1 MB compressed); Tier 1 gates remain green; independent review and verified deployment.",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "S26",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P47-07",
+        "P47-08",
+        "P49-05"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P49-05",
+          "requirement": "Pre-register and approve model gates before P47-08 fitting; separate fitting and independent review."
+        }
+      ],
+      "output": "Authorized survey access, model cards and candidate packages",
+      "acceptance": "Pre-registered promotion thresholds; leakage/spatial holdouts/uncertainty; independent review; failed candidates rejected, no restricted data published. Gate approval precedes fitting, with independent human review of promotion.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P49-08",
+        "P49-10",
+        "P53-05",
+        "P54-02",
+        "P54-03",
+        "P54-06",
+        "P54-07",
+        "P54-09"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Approved comparisons/composites or forecasting",
+      "acceptance": "Demand approved; matched periods, construct validity, sensitivity, no personal causality, forecasting beats approved baseline with out-of-sample evidence; otherwise withhold.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P55-03",
+        "P55-04",
+        "P55-06",
+        "P55-07",
+        "P55-08"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Evidence-bound editorial/reporting workflows",
+      "acceptance": "Every numeric claim traces to approved observations; adversarial hallucination tests; human review; checked translations and rights.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P56-01",
+        "P56-02",
+        "P56-03",
+        "P56-04",
+        "P56-05",
+        "P56-06",
+        "P53-08"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [
+        {
+          "ticket": "P56-06",
+          "requirement": "Approve ownership, rights and refresh before enabling any optional surface."
+        }
+      ],
+      "output": "Optional project/opportunity integration and exploratory tool",
+      "acceptance": "Verified active records/expiry/owner; stable IDs, no duplicate conflicting records, privacy rights; no causal predictions or unverified personal eligibility.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P44-08",
+        "P46-08",
+        "P46-09",
+        "P50-03",
+        "P50-06",
+        "P51-01",
+        "P51-06",
+        "P51-07",
+        "P52-05",
+        "P52-07",
+        "P57-03"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Demand-backed historical backfill, tooling, visual refinements, export formats",
+      "acceptance": "Measured benefit, compatibility, regression and rights gates; no needless framework migration; split by approved extension. Visual regression checks can start earlier as QA, even if full P51-07 is deferred.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "tier": 3,
+      "conditional": true,
+      "primary_tickets": [
+        "P60-01",
+        "P60-02",
+        "P60-03",
+        "P60-04",
+        "P60-05",
+        "P60-06",
+        "P60-07",
+        "P60-08"
+      ],
+      "requires_sessions": [
+        "S25"
+      ],
+      "prerequisite_and_retest_slices": [],
+      "output": "Certified extension release or approved deferral",
+      "acceptance": "All approved extension-specific and prior core gates pass; independent sign-off, exact deployment and rollback; no demand means defer, not complete. Requires every approved extension session included in the candidate to pass; no need to implement unapproved extensions.",
+      "status": "deferred",
+      "evidence": [
+        {
+          "status": "NOT_APPLICABLE",
+          "scope": "conditional extension not approved"
+        }
+      ]
+    }
+  ],
+  "gate_ids": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+  ],
+  "release_sessions": [
+    "S25",
+    "S31"
+  ],
+  "conditional_release_rule": "S31 additionally depends on every approved extension included in its candidate; record cross-extension dependencies before approval.",
+  "validation": {
+    "ticket_set_exact": true,
+    "primary_assignment_unique_except_recurring_P60": true,
+    "prerequisites_acyclic": true,
+    "original_ticket_priorities_preserved": true
+  },
+  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly.",
+  "technical_release_readiness_sessions": [
+    "S18"
+  ],
+  "owner_review_scheduling": {
+    "effective_date": "2026-12-14",
+    "final_core_review_session": "S25",
+    "policy": "Owner decision 2026-12-14: consolidate independent human reviewer nomination, independent human review of all accumulated core evidence and final sign-off at S25/P60, after S01–S24 technical implementation. S18 is a technical Tier 1 readiness checkpoint, not a certified or public release. S19–S24 may proceed on a technically passing S18 candidate without independent human sign-off. Preserve independent reference calculations, separate-context automated QA, negative tests, source verification, required PR protections and other accountable maintainer approvals at their existing gates. Do not promote or publish any model/data that requires an outstanding independent human approval; stage it or withhold it until the final review. Use non-public staging for early deployment smoke checks where public release would require deferred review; record public deployment NOT_RUN, not PASS. At S25 obtain reviewer nomination, review and sign-off over all accumulated evidence, repeat all applicable P60 gates on the exact final candidate, then authorized deployment and verification. S26–S31 remain deferred; if separately approved, their original approval and release gates remain applicable."
+  },
+  "owner_execution_amendment": {
+    "effective_date": "2026-12-15",
+    "policy": "Remove all timelines; allow immediate implementation whenever capacity is available. Session numbers are work-package identifiers, not a schedule. All acceptance gates, evidence standards and final P60 certification unchanged. Maintainer-approved hotfixes deploy publicly. S26-S31 remain deferred."
+  }
+}
