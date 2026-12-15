@@ -23,13 +23,15 @@
     const i=url.indexOf('#');if(i<0)return url;
     return url.slice(0,i)+canonicalHash(url.slice(i));
   }
+  // P45-07: a malformed percent-escape must not throw; keep the raw segment instead.
+  function safeDecode(segment){try{return decodeURIComponent(segment);}catch(_){return segment;}}
   function parse(hash=location.hash){
     const canonical=canonicalHash(hash);
     const raw=canonical.replace(/^#\//,'');
     const q=raw.indexOf('?');
     const path=(q>=0?raw.slice(0,q):raw).replace(/^\/+|\/+$/g,'');
     const query=q>=0?raw.slice(q+1):'';
-    const parts=path?path.split('/').map(decodeURIComponent):[];
+    const parts=path?path.split('/').map(safeDecode):[];
     const view=VIEW_IDS.has(parts[0])?parts[0]:'home';
     const rest=parts.slice(1).join('/');
     return{view,rest,parts,params:new URLSearchParams(query),hash:canonical};
@@ -40,9 +42,12 @@
   function render(options={}){
     if(rendering)return current;
     rendering=true;
+    let next,previous;
+    // P45-07: always release the render lock, even if a step below throws.
+    try{
     const canonical=canonicalHash(location.hash);
     if(canonical!==location.hash)rawReplace(null,'',canonical);
-    const next=parse(canonical),previous=current?.view;
+    next=parse(canonical);previous=current?.view;
     document.querySelectorAll('main [data-view]').forEach(el=>{el.hidden=el.dataset.view!==next.view;});
     document.querySelectorAll('[data-view-link]').forEach(link=>{
       const active=link.dataset.viewLink===next.view;
@@ -52,7 +57,8 @@
     document.body.hidden=false;
     document.body.dataset.view=next.view;
     if(document.title!==TITLES[next.view])document.title=TITLES[next.view];
-    current=next;rendering=false;
+    current=next;
+    }finally{rendering=false;}
     if(options.scroll!==false&&previous&&previous!==next.view)window.scrollTo({top:0,left:0,behavior:'auto'});
     dispatch(next);
     if(next.view==='rankings')loadRankingsVisualV2();
