@@ -10,7 +10,7 @@
   if(!KDA||!R)return;
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const finite=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v)); // P45-12: null is withheld, not 0
+  const finite=v=>Number.isFinite(Number(v));
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const route=()=>R.current?.()||R.parse?.()||{view:'home',rest:'',params:new URLSearchParams()};
   const idle=fn=>(window.requestIdleCallback?requestIdleCallback(fn,{timeout:1200}):setTimeout(fn,60));
