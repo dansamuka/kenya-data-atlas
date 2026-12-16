@@ -1,7 +1,9 @@
 name: Deploy site to GitHub Pages
 
 # Separates "merged" from "published" (spec v1.4, G8; owner decision 2026-12-15).
-# Activation, once, in repository settings:
+# Activation at S25/P60 only, after independent review and explicit owner release authorization:
+# Owner decision 2026-12-16: required human reviewers are configured at final certification,
+# not during S01-S24. Until then no production publication is authorized.
 #   1. Settings -> Environments -> github-pages -> Required reviewers: the accountable maintainer.
 #   2. Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 # Until step 2 is done, Pages keeps deploying from the main branch and this workflow only
