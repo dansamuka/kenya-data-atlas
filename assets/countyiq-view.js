@@ -97,13 +97,17 @@
   function renderPerformanceIndexPanel(row){const c=row.county;const pi=c?.performanceIndex;if(!pi)return'';
     const snap=pi.snapshot,decision=pi.release_decision;
     if(!snap)return'';
+    // S03 P54-03 / R-09: name the inputs and their equal-domain weights instead of calling this "development".
+    const used=pi.indicators_used||[],domainCount=new Map();
+    for(const code of used){const d=metric(c,code)?.domain||'other';domainCount.set(d,(domainCount.get(d)||0)+1);}
+    const inputs=used.map(code=>{const m=metric(c,code),d=m?.domain||'other';return `${esc(m?.label||m?.name||code)} (${esc((100/domainCount.size/domainCount.get(d)).toFixed(1))}%)`;}).join('; ');
     const plausible=decision?.snapshot_release?.plausible_weighting_scenarios||[];
     const diagnostics=plausible.map(id=>{const x=pi.scenarios?.[id];return x?`<tr><td>${esc(id.replace(/_/g,' '))}</td><td>${esc(Number(x.score).toFixed(1))}</td><td>#${esc(x.rank)} <small>diagnostic</small></td></tr>`:'';}).join('');
     const stress=decision?.extreme_stress_test?.scenario,stressRow=stress&&pi.scenarios?.[stress]?`<tr><td>${esc(stress.replace(/_/g,' '))} · stress test</td><td>${esc(Number(pi.scenarios[stress].score).toFixed(1))}</td><td>#${esc(pi.scenarios[stress].rank)} <small>diagnostic</small></td></tr>`:'';
     const longitudinal=decision?.longitudinal_release;
-    return `<section class="ciq-p05-group ciq-index-panel"><header><h3>County development snapshot <span class="ciq-beta-pill ciq-pill-published">Published snapshot</span></h3><span>P09 · latest cross-section only</span></header>
+    return `<section class="ciq-p05-group ciq-index-panel"><header><h3>Budget execution &amp; living-conditions snapshot <span class="ciq-beta-pill ciq-pill-published">Published snapshot</span></h3><span>P09 · latest cross-section only</span></header>
       <div class="ciq-fiscal"><div><small>Snapshot score</small><strong>${esc(Number(snap.score).toFixed(1))}</strong><span>0–100 · equal-domain weighting</span></div><div><small>Relative position</small><strong>${esc(snap.relative_position_label)}</strong><span>Band ${esc(snap.relative_position_band)} of 5</span></div><div><small>Weighting robustness</small><strong>${esc(snap.robustness.replace(/_/g,' '))}</strong><span>plausible rank range #${esc(snap.plausible_weighting_rank_range.min_rank)}–#${esc(snap.plausible_weighting_rank_range.max_rank)}</span></div></div>
-      <p class="ciq-peer-note"><strong>What is published:</strong> the current 0–100 snapshot and broad relative-position band. Exact ranks below are sensitivity diagnostics, not a league-table headline. The snapshot uses ${esc(pi.indicators_used.length)} currently eligible indicators and is not a comprehensive measure of every aspect of county development.</p>
+      <p class="ciq-peer-note"><strong>What is published:</strong> the current 0–100 snapshot and broad relative-position band. Exact ranks below are sensitivity diagnostics, not a league-table headline. Inputs and equal-domain weights: ${inputs}. It is not a comprehensive development index.</p>
       <table class="ciq-index-table"><thead><tr><th>Specification</th><th>Score</th><th>Exact rank status</th></tr></thead><tbody>${diagnostics}${stressRow}</tbody></table>
       <p class="ciq-peer-note"><strong>P09 snapshot gate: ${esc(decision?.snapshot_release?.decision?.toUpperCase()||'—')}.</strong> ${esc(Math.round((decision?.snapshot_release?.same_or_adjacent_share||0)*100))}% of counties remain in the same or an adjacent broad band across the two plausible full-composite weightings.</p>
       <p class="ciq-peer-note"><strong>Longitudinal composite: ${esc(longitudinal?.decision?.toUpperCase()||'—')} / withheld.</strong> ${esc(longitudinal?.reasons_if_no_go?.join(' ')||'Historical composite movement is not published.')}</p>
