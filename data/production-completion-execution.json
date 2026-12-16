@@ -148,8 +148,30 @@
       ],
       "output": "Hotfix regression suite and candidate builds",
       "acceptance": "Malformed link recovers; county/constituency/ward URLs survive reload; withheld Narok not ranked as zero; matched petrol period; correct precision/units; tooltip closes, one toggle; 208 template statements checked as applicable; no synthetic fallback. Each issue reproduced or proved already fixed. If a previously reported count changes, recompute rather than hardcoding 208. Unsupported composite withheld; source-period and typed-error prerequisites precede fixes.",
-      "status": "IN_PROGRESS",
-      "evidence": []
+      "status": "PASS",
+      "evidence": [
+        {
+          "date": "2026-12-16",
+          "sha": "256df871",
+          "status": "PASS",
+          "scope": "P45-07 #286, P45-11 #285, P45-12 #288, P45-13 #294 (P44-13 period slice), P45-14 #293, P45-15 #292, P45-16 #291 (208 statements recounted, 0 raw keys), P45-02 #287; each with a regression test failing before and passing after; main pipeline green incl. Chromium/Firefox/WebKit browser audit"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS",
+          "scope": "P45-17 with P45-05 typed-error slice #298; P54-03 snapshot renamed to what it measures with inputs, weights and minimum coverage #299 (owner decision: rename, not withhold); P49-07 withheld values never plotted as zero #300; regression tests fail on main and pass on each branch"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS",
+          "scope": "live smoke on https://dansamuka.github.io/kenya-data-atlas/: malformed #/data/%E0%A4%A recovers to Data; #/explore/KEN-C001-CON001 keeps Changamwe Constituency across reload; Narok fiscal score and rank null; scoped service-worker cache; formatting and tooltip fixes served",
+          "path": "docs/production/S03-EVIDENCE.md#closure--2026-12-16"
+        },
+        {
+          "status": "NOTE",
+          "scope": "Firefox-only rankings flake path removed with the duplicate test in #297; possible Firefox tab-visibility bug after pinning remains untested and is carried to S06"
+        }
+      ]
     },
     {
       "id": "S04",

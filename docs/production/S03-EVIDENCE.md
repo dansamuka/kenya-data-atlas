@@ -1,19 +1,21 @@
 # S03 evidence — hotfix suite (2026-12-16)
 
-S03 stays IN_PROGRESS. Each hotfix is its own PR with a regression test that fails before the fix and
+S03 is PASS once #298, #299 and #300 are merged (this closure PR merges last). Each hotfix is its own PR with a regression test that fails before the fix and
 passes after. Merging deploys to the public site, so every PR below waits for maintainer approval.
 
 | Item | PR | Status |
 |---|---|---|
-| P45-07 malformed URL recovers | #286 | Open, CI green |
-| P45-11 Explore deep links survive reload | #285 | Open, CI green |
+| P45-07 malformed URL recovers | #286 | Merged, verified live |
+| P45-11 Explore deep links survive reload | #285 | Merged, verified live |
 | P45-12 withheld score is null, not 0 | #288 | Merged (`a0a844d4`) |
-| P45-13 Nairobi/Mombasa petrol on the shared EPRA cycle; proxies never ranked | #294 | Open |
-| P45-14 percentage, pp and KES formatting | #293 | Open |
-| P45-15 tooltip hides on route change; one contrast toggle | #292 | Open |
-| P45-16 benchmark label instead of raw source key | #291 | Open |
-| P45-17 synthetic CountyIQ fallback | — | Not live; see below |
-| P45-02 service-worker scope | #287 | Open, CI green |
+| P45-13 Nairobi/Mombasa petrol on the shared EPRA cycle; proxies never ranked | #294 | Merged |
+| P45-14 percentage, pp and KES formatting | #293 | Merged, served live |
+| P45-15 tooltip hides on route change; one contrast toggle | #292 | Merged, served live |
+| P45-16 benchmark label instead of raw source key | #291 | Merged |
+| P45-17 + P45-05 slice: typed CountyIQ error, synthetic files retired | #298 | Ready to merge |
+| P45-02 service-worker scope | #287 | Merged, verified live |
+| P54-03 snapshot named for what it measures, inputs and weights shown | #299 | Ready to merge |
+| P49-07 withheld values never plotted as zero | #300 | Ready to merge |
 
 ## P45-17 is not reachable on the live site
 
@@ -41,3 +43,28 @@ not available in the working environment and the CI trace artifact could not be 
 the next step is to open the trace from the failing P16 run (artifact `p16-release-audit`) and check
 whether the tab click was swallowed by the hover card or the panel was hidden again after the click.
 Until then, a Firefox failure on this one test alone is treated as known flake and rerun once.
+
+## Closure — 2026-12-16
+
+Live smoke on https://dansamuka.github.io/kenya-data-atlas/ at `256df871`:
+- `#/data/%E0%A4%A` recovers to the Data view (P45-07).
+- `#/explore/KEN-C001-CON001?indicator=IND-POPULATION` shows Changamwe Constituency before and after
+  reload (P45-11).
+- Narok's fiscal score and rank are both null in `data/results/county-results.json` (P45-12).
+- `sw.js` uses `CACHE_PREFIX='kenya-data-atlas-'` and `v3-20261215-scoped` (P45-02).
+- `formatDelta` and the `.kda-v2-tooltip[hidden]` rule are served (P45-14, P45-15).
+
+Remaining S03 items, each with a regression test that fails on main and passes on its branch:
+- **P45-17 / P45-05 (#298):** a mart failure shows a typed error (offline, http, invalid, incomplete,
+  unavailable) with a retry, and no bundled counties are ranked; `assets/countyiq.js`,
+  `assets/countyiq-sample.js` and `assets/countyiq.css` are deleted.
+- **P54-03 (#299):** owner decision on 2026-12-16 to rename rather than withhold. The snapshot is published as the
+  "Budget execution & living-conditions snapshot", with its five inputs, equal-domain weights (12.5% per
+  absorption measure, 25% for each of the other three), direction and a minimum-coverage rule that
+  requires every input. Scores, bands and ranks are unchanged.
+- **P49-07 (#300):** the chart scripts no longer treat null as 0, so a withheld county is never drawn at
+  score, rank or percentile 0. Published data has no ranked row without a value (checked across fiscal,
+  indicator, snapshot and recognition tables).
+
+Carried forward: the Firefox-only rankings tab issue (see above) goes to S06 with the rest of the
+error-state and navigation work. The P17 publisher fix (#295) is confirmed on its next run.
