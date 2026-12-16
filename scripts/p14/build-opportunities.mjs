@@ -58,6 +58,7 @@ const output={
     phase:'P14',release_label:'v1.1 Beta',verification_date:seed.verification_date,
     programme_count:programmes.length,live_count:programmes.filter(p=>p.status==='live').length,
     freshness_policy:seed.freshness_policy,
+    offering:seed.offering,
     matching_policy:{
       version:'P14-match-v1',
       gap_match:'A programme with relevance.mode=gap is relevant when the selected county has an unfavourable P07 gap whose indicator_code appears in trigger_indicators.',

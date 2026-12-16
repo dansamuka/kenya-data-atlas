@@ -40,7 +40,7 @@
       for(const s of ss)if(countryIds.has(s.geography_id)){const i=indicatorById.get(s.indicator_id),g=geoById.get(s.geography_id);rows.push({kind:'series',label:i?.name||s.series_code,sub:`Series · ${g?.name||'Kenya'} · ${s.series_code}`,route:`#/series/${encodeURIComponent(s.series_code)}`,code:s.series_code,keywords:`${i?.short_name||''} ${i?.topic||''} ${s.series_code}`});}
       for(const d of sets)if(['approved','published'].includes(d.publication_status))rows.push({kind:'dataset',label:d.title,sub:`Dataset · ${d.topic||'Data'} · ${d.dataset_code||''}`,route:'#/data',code:d.dataset_code,keywords:`${d.topic||''} ${(d.geographic_coverage||[]).join(' ')} ${d.publisher||''} ${d.known_limitations||''}`});
       for(const county of evidence?.counties||[])for(const d of county.documents||[])rows.push({kind:'evidence',label:d.title,sub:`Official evidence · ${county.county_name} · ${d.publisher||''}`,route:'#/countyiq',countyCode:county.geo_code,searchText:d.title,keywords:`${d.family||''} ${d.period||''} ${d.publisher||''} ${county.county_name||''}`});
-      for(const p of opps?.programmes||[])rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
+      for(const p of (opps?.meta?.offering?.offered===false?[]:opps?.programmes||[]))rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
       return rows;
     })().catch(error=>{console.warn('Unified Atlas search:',error?.message||error);return pages;});
     return indexPromise;
