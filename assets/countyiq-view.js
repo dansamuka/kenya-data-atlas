@@ -13,7 +13,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const MART='data/countyiq/county-summary.json';
   const CODES={gcp:'IND-GCP-CURRENT',budget:'IND-COUNTY-BUDGET-TOTAL',expenditure:'IND-COUNTY-EXPENDITURE-TOTAL',absorption:'IND-COUNTY-BUDGET-ABSORPTION',development:'IND-COUNTY-DEVELOPMENT-ABSORPTION',voters:'IND-REGISTERED-VOTERS',poverty:'IND-POVERTY-RATE',stunting:'IND-STUNTING-RATE',immunisation:'IND-IMMUNIZATION-RATE',maternal:'IND-MATERNAL-HEALTH',facilities:'IND-HEALTH-FACILITY-COUNT',primarySchools:'IND-PUBLIC-PRIMARY-SCHOOLS',primaryTeachers:'IND-PRIMARY-CLASSROOM-TEACHERS',secondarySchools:'IND-PUBLIC-SECONDARY-SCHOOLS',secondaryTeachers:'IND-SECONDARY-TEACHERS',agriGva:'IND-AGRICULTURE-GVA',manufacturingGva:'IND-MANUFACTURING-GVA',agriShare:'IND-AGRICULTURE-GCP-SHARE',manufacturingShare:'IND-MANUFACTURING-GCP-SHARE',maizeArea:'IND-MAIZE-AREA',maizeProduction:'IND-MAIZE-PRODUCTION',maizeYield:'IND-MAIZE-YIELD',internet:'IND-INTERNET-USE',computer:'IND-COMPUTER-USE',mainGrid:'IND-MAIN-GRID-ELECTRICITY'};
-  let bootPromise=null,rows=[],mode='loading',currentCode='KEN-C032',martMeta=null;
+  let bootPromise=null,rows=[],mode='loading',currentCode='KEN-C032',martMeta=null,attempt=0;
 
   const n=value=>{const x=Number(value);return Number.isFinite(x)?x:null;};
   const formatInt=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('en-KE',{maximumFractionDigits:0}):'—';
@@ -218,7 +218,7 @@
   }
   // Retry clears the cached mart, marks the view as loading at once (no stale error kind) and reloads.
   function retry(){
-    KDA?.clear?.(MART);bootPromise=null;mode='loading';
+    KDA?.clear?.(MART);bootPromise=null;mode='loading';attempt+=1;
     const root=$('#countyiq-view');if(root){root.dataset.countyiqState='loading';delete root.dataset.countyiqError;}
     const metrics=$('#ciq-metrics');if(metrics)metrics.innerHTML='<div class="source-note" role="status" style="padding:1.5rem;grid-column:1/-1">Retrying county indicators…</div>';
     boot();
@@ -229,7 +229,8 @@
     bootPromise=(async()=>{
       try{
         if(!KDA)throw Object.assign(new Error('Shared Atlas loader is unavailable.'),{kind:'unavailable'});
-        const mart=await KDA.fetchJson(MART,{required:true});
+        // A retry asks for a distinct URL so no intermediate cache can answer with the earlier failure.
+        const mart=attempt?await KDA.fetchJson(`${MART}?retry=${attempt}`,{required:true}):await KDA.fetchJson(MART,{required:true});
         rows=martRows(mart);
         if(rows.length!==47)throw Object.assign(new Error(`Expected 47 county rows; received ${rows.length}.`),{kind:'incomplete'});
         mode='production';

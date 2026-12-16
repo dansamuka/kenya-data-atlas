@@ -18,6 +18,12 @@ test('P56-06: the finder is paused with archive access, and search lists no prog
   expect(await finder.locator('.opportunity-card').count()).toBe(0);
   expect(await finder.locator('.opportunity-apply').count()).toBe(0);
   await expect(finder.locator('[data-opportunity-archive]')).toHaveAttribute('href', 'data/opportunities/opportunity-registry.json');
+  // Changing county (countyiq-ux.js re-renders the finder) must not bring programme cards back.
+  await page.locator('#ciq-county-select').selectOption('KEN-C041');
+  await expect(page.locator('#ciq-county-title')).toHaveText('Siaya');
+  await page.waitForTimeout(1500);
+  await expect(finder.locator('.opportunity-paused')).toBeVisible();
+  expect(await finder.locator('.opportunity-card').count()).toBe(0);
 
   await page.evaluate(() => { location.hash = '#/'; });
   await page.locator('#atlas-search').fill('Uwezo');
