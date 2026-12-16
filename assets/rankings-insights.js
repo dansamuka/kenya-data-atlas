@@ -53,6 +53,15 @@
       <td>#${esc(r.plausible_min_rank??'—')}–#${esc(r.plausible_max_rank??'—')}</td>
     </tr>`).join('');
     $('#ri-development-count').textContent=`${(d.development_snapshot||[]).length} counties`;
+    renderSnapshotMethod(d.development_snapshot_method);
+  }
+
+  // S03 P54-03 / R-09: show exactly what the snapshot measures, its inputs and its primary weights.
+  function renderSnapshotMethod(m){
+    const root=$('#ri-snapshot-method');if(!root)return;
+    if(!m||!Array.isArray(m.inputs)||!m.inputs.length){root.innerHTML='';return;}
+    const items=m.inputs.map(i=>`<li data-indicator-code="${esc(i.indicator_code)}"><strong>${esc(i.name)}</strong><span>${esc(i.domain_label)} · ${nfmt(i.weight*100,1)}% weight · ${i.higher_is_better?'higher scores higher':'lower scores higher'}</span></li>`).join('');
+    root.innerHTML=`<p><strong>What this measures.</strong> ${esc(m.measures)}</p><ul class="ri-snapshot-inputs">${items}</ul><p class="ri-note">${esc(m.weighting_note)} ${esc(m.minimum_rule)}</p>`;
   }
 
   function renderFiscal(d){

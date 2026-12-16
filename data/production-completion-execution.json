@@ -1,8 +1,8 @@
 {
   "spec_id": "KDA-SPEC-P43-P60",
-  "spec_version": "1.4-draft",
+  "spec_version": "1.6-draft",
   "status": "proposed_not_executed",
-  "source_spec_sha256": "d516b4289766dae573f6ebb052bdc1426a0221fbe9b44e9e8a1f0d255e5704ab",
+  "source_spec_sha256": "0ba96c8a484f79c11b367f35a6aaac79c92d8f6480caab451075383e51c3fe25",
   "ticket_count": 174,
   "core_session_count": 25,
   "conditional_session_count": 6,
@@ -148,8 +148,35 @@
       ],
       "output": "Hotfix regression suite and candidate builds",
       "acceptance": "Malformed link recovers; county/constituency/ward URLs survive reload; withheld Narok not ranked as zero; matched petrol period; correct precision/units; tooltip closes, one toggle; 208 template statements checked as applicable; no synthetic fallback. Each issue reproduced or proved already fixed. If a previously reported count changes, recompute rather than hardcoding 208. Unsupported composite withheld; source-period and typed-error prerequisites precede fixes.",
-      "status": "IN_PROGRESS",
-      "evidence": []
+      "status": "PASS_PENDING_FINAL_GATE",
+      "evidence": [
+        {
+          "date": "2026-12-16",
+          "sha": "256df871",
+          "status": "PASS",
+          "scope": "P45-07 #286, P45-11 #285, P45-12 #288, P45-13 #294 (P44-13 period slice), P45-14 #293, P45-15 #292, P45-16 #291 (208 statements recounted, 0 raw keys), P45-02 #287; each with a regression test failing before and passing after; main pipeline green incl. Chromium/Firefox/WebKit browser audit"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS",
+          "scope": "P45-17 with P45-05 typed-error slice #298; P54-03 snapshot renamed to what it measures with inputs, weights and minimum coverage #299 (owner decision: rename, not withhold); P49-07 withheld values never plotted as zero #300; regression tests fail on main and pass on each branch"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS",
+          "scope": "live smoke on https://dansamuka.github.io/kenya-data-atlas/: malformed #/data/%E0%A4%A recovers to Data; #/explore/KEN-C001-CON001 keeps Changamwe Constituency across reload; Narok fiscal score and rank null; scoped service-worker cache; formatting and tooltip fixes served",
+          "path": "docs/production/S03-EVIDENCE.md#closure--2026-12-16"
+        },
+        {
+          "status": "NOTE",
+          "scope": "Firefox-only rankings flake path removed with the duplicate test in #297; possible Firefox tab-visibility bug after pinning remains untested and is carried to S06"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS_PENDING_FINAL_GATE",
+          "scope": "All automated acceptance criteria pass; human review deferred to the Final Human Gate (FHG-003 snapshot rename review, FHG-005 S03 hotfix review) under spec v1.6"
+        }
+      ]
     },
     {
       "id": "S04",
@@ -179,7 +206,7 @@
         }
       ],
       "output": "Actual demand report, workflow/alert evidence, stabilization status; default-off opportunity notice and scope decision",
-      "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved and smoke-tested on authorized staging/candidate; public deployment requiring independent review deferred to S25; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
+      "acceptance": "Scheduled run and alert delivery verified; hotfixes deployed on applicable automated gates and smoke-tested; npm test green on main. Demand interviews (at least five named real users across required groups, ten questions) and scope ratification remain pending in the Final Human Gate (FHG-001, FHG-002) until S25; nothing invented; approved Tier 0–2 scope applies. No stale active opportunity claims. Public deployment requiring independent review remains deferred to S25; no dependent release where operational evidence is missing.",
       "status": "IN_PROGRESS",
       "evidence": [
         {
@@ -789,7 +816,7 @@
         }
       ],
       "output": "Independent UI release evidence, approved tag/deploy",
-      "acceptance": "All core journeys pass Chromium/Firefox/WebKit and documented device checks; zero unhandled errors; accessibility assessment and performance budgets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at field p75 or ratified lab proxy; mobile Lighthouse ≥90; first paint ≤500 KB and route ≤1 MB compressed); Tier 1 gates remain green; independent review and verified deployment.",
+      "acceptance": "All core journeys pass Chromium/Firefox/WebKit and documented device checks; zero unhandled errors; accessibility assessment and performance budgets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at field p75 or ratified lab proxy; mobile Lighthouse ≥90; first paint ≤500 KB and route ≤1 MB compressed); Tier 1 gates remain green; independent review and verified deployment. Owner decision 2026-12-16: complete full staged public artifact cross-browser and Lighthouse certification on the exact release candidate; configure required independent human reviewers at S25 only. Retain existing mandatory CI and scoped regression tests during S01–S24.",
       "status": "planned",
       "evidence": []
     },
@@ -987,7 +1014,7 @@
     "prerequisites_acyclic": true,
     "original_ticket_priorities_preserved": true
   },
-  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly.",
+  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly. Amendment 2026-12-16: PASS_PENDING_FINAL_GATE satisfies dependencies; human decisions are deferred to the Final Human Gate register at S25. Routine R-39 integration does not activate a new Pages deployment configuration; staged artifact and S25 certification safeguards remain.",
   "technical_release_readiness_sessions": [
     "S18"
   ],
@@ -999,5 +1026,11 @@
   "owner_execution_amendment": {
     "effective_date": "2026-12-15",
     "policy": "Remove all timelines; allow immediate implementation whenever capacity is available. Session numbers are work-package identifiers, not a schedule. All acceptance gates, evidence standards and final P60 certification unchanged. Maintainer-approved hotfixes deploy publicly. S26-S31 remain deferred."
+  },
+  "autonomous_execution_amendment": {
+    "effective_date": "2026-12-16",
+    "policy": "No interim human intervention. S01-S24 integrate on automated gates plus independent-context QA-agent review; every human decision is deferred to the Final Human Gate register and resolved at S25/P60, with conservative defaults applied meanwhile.",
+    "register": "data/final-human-gate.json",
+    "new_status": "PASS_PENDING_FINAL_GATE"
   }
 }
