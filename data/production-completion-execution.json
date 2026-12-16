@@ -194,13 +194,13 @@
         },
         {
           "date": "2026-12-16",
-          "status": "PENDING",
-          "scope": "P43-10 demand report: 0 of 5 required interviews recorded; nothing invented",
+          "status": "DEFERRED_TO_FINAL_GATE",
+          "scope": "P43-10 demand report: 0 of 5 required interviews recorded; nothing invented; deferred to FHG-001 under spec v1.6, default: approved Tier 0-2 scope, Tier 3 deferred",
           "path": "docs/production/S04-DEMAND-REPORT.md"
         },
         {
-          "status": "PENDING",
-          "scope": "P43-07 scope ratification waits for the demand report; hotfix staging smoke and npm test green on main to be recorded at S04 closure"
+          "status": "DEFERRED_TO_FINAL_GATE",
+          "scope": "P43-07 scope ratification deferred to FHG-002; npm test green on main and hotfix smoke recorded at S04 closure"
         }
       ]
     },

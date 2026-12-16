@@ -1,7 +1,6 @@
 # S04 demand report — P43-10 (R-23)
 
-**Status: PENDING — no interviews recorded yet.** Nothing below is invented. S04 cannot pass, and Tier 2
-scope cannot be fixed, until at least five named real users across the required groups are recorded here.
+**Status: PENDING — no interviews recorded yet; deferred to the Final Human Gate (FHG-001, FHG-002) under spec v1.6.** Nothing below is invented. Until S25, work proceeds on the approved Tier 0–2 scope and Tier 3 stays deferred.
 
 ## Requirement
 
