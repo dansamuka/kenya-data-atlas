@@ -16,7 +16,9 @@ Milestone choices follow the existing 31-session execution register. A milestone
 ## Scheduling rules
 
 - Full deterministic validation stays on main and PRs, including all P38/P39 checks; the new diagnostic runner executes all top-level test scripts instead of stopping at the first red script. No original npm test constituent is removed. Nested scripts still retain their own existing fail-fast semantics.
-- Full browser/Lighthouse audit stays on main, manual release candidates and substantive PRs; documentation-only PRs run static checks.
+- Browser/Lighthouse audit: pull requests run Chromium only; main and manual release candidates run Chromium, Firefox and WebKit (`KDA_BROWSERS`, set by `release-audit.yml`). Documentation-only PRs run static checks.
+- Checkouts are shallow; workflows that need history fetch only the commits they read.
+- Jobs that depend on external sites (IEBC Form 34B downloads) run only when their own scripts or contracts change, on push or by hand, never on every data PR.
 - Historical v1.0 terminal rehearsal runs for release orchestration/metadata changes and manual release candidates. It must run before certification.
 - Historical P23 Cycle 2 audits run for affected evidence, scripts, geography, registries, completeness or package changes and manual dispatch; unrelated PRs record explicit deferral. The 109-packet and 55+54 cohort workflows retain every original assertion, but run deterministic packet checks in bounded jobs, not one VM per packet. These checks are not independent human source review.
 - P22 source/eligibility, Pulse history, completion governance and scheduled monitoring remain intact.
@@ -24,7 +26,7 @@ Milestone choices follow the existing 31-session execution register. A milestone
 - World Bank refresh is a reviewed data candidate, not a direct production write.
 - External link availability is advisory, not proof of source correctness. Source rights, dates and hashes still gate publication.
 - Any deferred check is NOT_RUN or NOT_APPLICABLE with a reason; it never implies PASS for that check.
-- Keep current workflow/job identities wherever possible. Required-check settings could not be inspected; do not merge until applicable required checks, PR protections, independent-context QA and applicable approvals are confirmed. Under the owner governance amendment of 2026-12-13, independent human reviewer nomination and review are not S01 or intermediate session completion gates; independent human certification remains mandatory at P60 (including applicable L4 certification milestones). Model-specific publication approvals and all other release gates remain unchanged.
+- Keep current workflow/job identities wherever possible. Required-check settings could not be inspected; merge once applicable required checks and independent-context QA pass (spec 1.6: no interim human approval; human decisions go to the Final Human Gate register, `docs/production/FINAL-HUMAN-GATE.md`, resolved at S25/P60). Under the owner governance amendment of 2026-12-13, independent human reviewer nomination and review are not S01 or intermediate session completion gates; independent human certification remains mandatory at P60 (including applicable L4 certification milestones). Model-specific publication approvals and all other release gates remain unchanged.
 
 ## Consolidation roadmap
 
@@ -39,3 +41,8 @@ S18 retains full applicable technical Tier 1 readiness tests but is not a certif
 
 ## Owner execution amendment — 2026-12-15
 No timelines apply. Any level of testing may run whenever capacity is available; milestone levels describe evidence scope, not dates. The validation drift check covers all of `data/`, and `npm run build:data` must be byte-stable. Hotfixes that pass L2 deploy publicly on maintainer approval.
+
+## Test retention rule (2026-12-16)
+
+Keep a test only if it guards a behaviour no other test or validator already covers. Each hotfix keeps one regression test that fails before the fix and passes after; when a case is fully covered elsewhere, drop the duplicate (e.g. the browser copy of the P45-02 cache test). Prefer a fast Node or validator check over a browser test when the behaviour is not visual.
+
