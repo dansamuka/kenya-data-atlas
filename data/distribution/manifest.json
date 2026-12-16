@@ -75,18 +75,18 @@
       "formats": {
         "json": {
           "path": "data/indicators/registry/series.json",
-          "bytes": 12150284,
-          "sha256": "faaf43bf1f50ec1fa1bb9efbeff3c6c6d4246ddb6b42d6dbc53fd6c33e52d119"
+          "bytes": 12149805,
+          "sha256": "99deea996355dab58f90b472f1420a03799bf348d2f7d7276819f5b47f5e1a3f"
         },
         "csv": {
           "path": "data/indicators/registry/series.csv",
-          "bytes": 6110034,
-          "sha256": "7686b7a8b794381375ebff8cbddf5e012f1b0629a21f8a5f2da6da7e089fa5ad"
+          "bytes": 6109555,
+          "sha256": "4567cdebcd878fe2003575eb74f032f0cb7819ce049dae9d40c09e0a9db82790"
         },
         "ndjson": {
           "path": "data/distribution/ndjson/series.ndjson",
-          "bytes": 10474061,
-          "sha256": "af7d2e1cf92b400a2d0cbca897f21eed5926f15d9257cba563d37cd3c6bb2c52"
+          "bytes": 10473582,
+          "sha256": "b3640db15a9efe0e8a20069e8ee350e8f10c63547fc0f01be55aa45807bf77ec"
         }
       }
     },
@@ -98,18 +98,18 @@
       "formats": {
         "json": {
           "path": "data/indicators/registry/observations.json",
-          "bytes": 20745355,
-          "sha256": "9b3e1dc232496692e81450d6b162f3348011497966502d67c6d7f570f3e7bfdf"
+          "bytes": 20745771,
+          "sha256": "a3e5a7363846a472cf068dc636f8c45585a0b75cdc0f0b67ce175aeb685741c6"
         },
         "csv": {
           "path": "data/indicators/registry/observations.csv",
-          "bytes": 10985016,
-          "sha256": "6c6a58619ef8be33ef371f41118e9bff74ee3fc97fe772cd91351b161118d338"
+          "bytes": 10985432,
+          "sha256": "355dfe86295b65c9ad8bc409534e9ee225229c3e8a1f813e52283e5ff60cbe8a"
         },
         "ndjson": {
           "path": "data/distribution/ndjson/observations.ndjson",
-          "bytes": 18001582,
-          "sha256": "095ccc6b96ca32085b9cda608d12b055a3d24b95301d9e7a8a63a09831881a09"
+          "bytes": 18001998,
+          "sha256": "439ca3750d3ddaea3cc9297eea39b68fb40a3899e01b3a35568cd2936e0c8fea"
         }
       }
     },
@@ -236,8 +236,8 @@
       "formats": {
         "json": {
           "path": "data/results/county-results.json",
-          "bytes": 1424468,
-          "sha256": "ecf7365f5fe570175e85133bff13b45239a07df89878551d5a0701a9ba5c8095"
+          "bytes": 1424398,
+          "sha256": "b26442e3035845e98f796aaa865b34e0cefd2b748cf6763d77937e7dc94d6176"
         },
         "csv": {
           "path": "data/distribution/csv/county-results.csv",
@@ -246,8 +246,8 @@
         },
         "ndjson": {
           "path": "data/distribution/ndjson/county-results.ndjson",
-          "bytes": 541558,
-          "sha256": "5fe58137eb1707d61608b04c86d8644632b0ccecd393c373761a2ea95d81ff95"
+          "bytes": 541488,
+          "sha256": "66fe2fd8c4f84b089b2cce3a3301055471fdac17ced7ac8a9d6775c7c3b95c63"
         }
       }
     },
