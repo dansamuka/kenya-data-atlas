@@ -13,7 +13,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const MART='data/countyiq/county-summary.json';
   const CODES={gcp:'IND-GCP-CURRENT',budget:'IND-COUNTY-BUDGET-TOTAL',expenditure:'IND-COUNTY-EXPENDITURE-TOTAL',absorption:'IND-COUNTY-BUDGET-ABSORPTION',development:'IND-COUNTY-DEVELOPMENT-ABSORPTION',voters:'IND-REGISTERED-VOTERS',poverty:'IND-POVERTY-RATE',stunting:'IND-STUNTING-RATE',immunisation:'IND-IMMUNIZATION-RATE',maternal:'IND-MATERNAL-HEALTH',facilities:'IND-HEALTH-FACILITY-COUNT',primarySchools:'IND-PUBLIC-PRIMARY-SCHOOLS',primaryTeachers:'IND-PRIMARY-CLASSROOM-TEACHERS',secondarySchools:'IND-PUBLIC-SECONDARY-SCHOOLS',secondaryTeachers:'IND-SECONDARY-TEACHERS',agriGva:'IND-AGRICULTURE-GVA',manufacturingGva:'IND-MANUFACTURING-GVA',agriShare:'IND-AGRICULTURE-GCP-SHARE',manufacturingShare:'IND-MANUFACTURING-GCP-SHARE',maizeArea:'IND-MAIZE-AREA',maizeProduction:'IND-MAIZE-PRODUCTION',maizeYield:'IND-MAIZE-YIELD',internet:'IND-INTERNET-USE',computer:'IND-COMPUTER-USE',mainGrid:'IND-MAIN-GRID-ELECTRICITY'};
-  let bootPromise=null,rows=[],mode='loading',currentCode='KEN-C032',martMeta=null;
+  let bootPromise=null,rows=[],mode='loading',currentCode='KEN-C032',martMeta=null,attempt=0;
 
   const n=value=>{const x=Number(value);return Number.isFinite(x)?x:null;};
   const formatInt=value=>Number.isFinite(Number(value))?Number(value).toLocaleString('en-KE',{maximumFractionDigits:0}):'—';
@@ -201,19 +201,28 @@
     if(error?.kind&&FAILURE[error.kind])return error.kind;
     if(typeof navigator!=='undefined'&&navigator.onLine===false)return 'offline';
     if(/\(\d{3}\)/.test(msg))return 'http';
-    if(error instanceof SyntaxError||/JSON|Unexpected token|parse/i.test(msg))return 'invalid';
+    // Safari/WebKit reports bad JSON as a DOMException named SyntaxError ("did not match the expected pattern").
+    if(error instanceof SyntaxError||error?.name==='SyntaxError'||/JSON|Unexpected token|parse|expected pattern/i.test(msg))return 'invalid';
     if(/47 count/i.test(msg))return 'incomplete';
     if(/loader/i.test(msg))return 'unavailable';
     return error instanceof TypeError?'offline':'http';
   }
   function renderFailure(error){
     const kind=classifyFailure(error);mode='error';rows=[];
-    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='error';root.dataset.countyiqError=kind;}
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='error';root.dataset.countyiqError=kind;root.dataset.countyiqErrorDetail=String(error?.name||'')+': '+String(error?.message||error||'').slice(0,160);}
     const state=$('#ciq-mode');if(state){state.className='ciq-mode error';state.innerHTML='<i></i><span>CountyIQ data unavailable</span>';}
     const metrics=$('#ciq-metrics');if(metrics){
       metrics.innerHTML=`<div class="ciq-error" role="alert" data-error-kind="${esc(kind)}" style="grid-column:1/-1"><strong>CountyIQ could not load.</strong><br>${esc(FAILURE[kind])} No county figures or rankings are shown. The rest of Kenya Data Atlas remains available.<br><button type="button" class="ciq-retry" data-ciq-retry>Try again</button></div>`;
-      metrics.querySelector('[data-ciq-retry]')?.addEventListener('click',()=>{KDA?.clear?.(MART);bootPromise=null;mode='loading';boot();},{once:true});
+      // One delegated handler, attached once, so a re-rendered button always works (WebKit, P45-17).
+      if(!metrics.dataset.ciqRetryBound){metrics.dataset.ciqRetryBound='1';metrics.addEventListener('click',event=>{if(event.target.closest('[data-ciq-retry]'))retry();});}
     }
+  }
+  // Retry clears the cached mart, marks the view as loading at once (no stale error kind) and reloads.
+  function retry(){
+    KDA?.clear?.(MART);bootPromise=null;mode='loading';attempt+=1;
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='loading';delete root.dataset.countyiqError;delete root.dataset.countyiqErrorDetail;}
+    const metrics=$('#ciq-metrics');if(metrics)metrics.innerHTML='<div class="source-note" role="status" style="padding:1.5rem;grid-column:1/-1">Retrying county indicators…</div>';
+    boot();
   }
 
   async function boot(){
@@ -221,7 +230,8 @@
     bootPromise=(async()=>{
       try{
         if(!KDA)throw Object.assign(new Error('Shared Atlas loader is unavailable.'),{kind:'unavailable'});
-        const mart=await KDA.fetchJson(MART,{required:true});
+        // A retry asks for a distinct URL so no intermediate cache can answer with the earlier failure.
+        const mart=attempt?await KDA.fetchJson(`${MART}?retry=${attempt}`,{required:true}):await KDA.fetchJson(MART,{required:true});
         rows=martRows(mart);
         if(rows.length!==47)throw Object.assign(new Error(`Expected 47 county rows; received ${rows.length}.`),{kind:'incomplete'});
         mode='production';

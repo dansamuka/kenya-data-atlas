@@ -151,6 +151,8 @@ test('county profile uses published successor indicators and one coherent topic 
   await page.goto('/#/explore/KEN-C032?indicator=IND-POPULATION',{waitUntil:'domcontentloaded'});
   const profile=page.locator('#profile');
   await expect(profile).toContainText('Nakuru County',{timeout:15000});
+  // Explore re-renders the profile when it finishes loading; clicking tabs before that loses the selection.
+  await expect(page.locator('#geo-explorer')).toHaveAttribute('data-geo-state',/^(ready|error)$/,{timeout:30000});
   await expect(profile.locator('.place-sector-panel')).toHaveCount(0);
   await expect(profile.getByRole('tab',{name:'Education'})).toBeVisible();
 
