@@ -1,9 +1,9 @@
 {
   "schema_version": "kda.p38.workflow-inventory.v1",
   "as_of": "2026-09-21",
-  "total_workflows": 99,
+  "total_workflows": 100,
   "by_classification": {
-    "permanent_gate": 12,
+    "permanent_gate": 13,
     "historical_one_off": 50,
     "shared_gate": 36,
     "reusable_manual_tool": 1
@@ -1505,6 +1505,16 @@
         "scripts/p42/validate-numeric-maximisation-matrix.mjs",
         "tests/p42/method-selection.spec.mjs",
         "data/p42/numeric-maximisation-matrix.json"
+      ]
+    },
+    {
+      "file": "pages-deploy.yml",
+      "workflow_name": "Deploy site to GitHub Pages",
+      "classification": "permanent_gate",
+      "reason": "has an unconditional push/pull_request trigger with no path filter -- runs on every future mainline change",
+      "triggers": [
+        "push",
+        "workflow_dispatch"
       ]
     },
     {
