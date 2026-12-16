@@ -169,9 +169,10 @@
 
   function enhanceMapAccessibility(){
     const panel=$('#geo-explorer .geo-map-panel'),legend=$('#geo-legend');if(!panel||!legend||panel.querySelector('.viz-map-tools'))return;
-    const tools=document.createElement('div');tools.className='viz-map-tools';const stored=localStorage.getItem('kda-map-contrast')==='true';if(stored)panel.classList.add('viz-map-contrast');
-    tools.innerHTML=`<button type="button" class="viz-map-contrast-toggle" aria-pressed="${stored?'true':'false'}">High-contrast map</button><span>Ranking and labels remain available so colour is never the only cue.</span>`;legend.insertAdjacentElement('afterend',tools);
-    $('.viz-map-contrast-toggle',tools)?.addEventListener('click',e=>{const on=panel.classList.toggle('viz-map-contrast');e.currentTarget.setAttribute('aria-pressed',String(on));localStorage.setItem('kda-map-contrast',String(on));});
+    // P45-15 (S03): the single map contrast control lives in site-v2-route.js (URL state ?highContrast=1),
+    // which also applies .viz-map-contrast; this module only adds the accessibility note.
+    const tools=document.createElement('div');tools.className='viz-map-tools';
+    tools.innerHTML='<span>Ranking and labels remain available so colour is never the only cue.</span>';legend.insertAdjacentElement('afterend',tools);
     $('#geo-svg')?.setAttribute('aria-describedby','geo-source-note');
   }
 
