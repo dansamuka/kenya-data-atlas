@@ -201,7 +201,8 @@
     if(error?.kind&&FAILURE[error.kind])return error.kind;
     if(typeof navigator!=='undefined'&&navigator.onLine===false)return 'offline';
     if(/\(\d{3}\)/.test(msg))return 'http';
-    if(error instanceof SyntaxError||/JSON|Unexpected token|parse/i.test(msg))return 'invalid';
+    // Safari/WebKit reports bad JSON as a DOMException named SyntaxError ("did not match the expected pattern").
+    if(error instanceof SyntaxError||error?.name==='SyntaxError'||/JSON|Unexpected token|parse|expected pattern/i.test(msg))return 'invalid';
     if(/47 count/i.test(msg))return 'incomplete';
     if(/loader/i.test(msg))return 'unavailable';
     return error instanceof TypeError?'offline':'http';
