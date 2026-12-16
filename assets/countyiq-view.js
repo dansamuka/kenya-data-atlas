@@ -212,8 +212,16 @@
     const state=$('#ciq-mode');if(state){state.className='ciq-mode error';state.innerHTML='<i></i><span>CountyIQ data unavailable</span>';}
     const metrics=$('#ciq-metrics');if(metrics){
       metrics.innerHTML=`<div class="ciq-error" role="alert" data-error-kind="${esc(kind)}" style="grid-column:1/-1"><strong>CountyIQ could not load.</strong><br>${esc(FAILURE[kind])} No county figures or rankings are shown. The rest of Kenya Data Atlas remains available.<br><button type="button" class="ciq-retry" data-ciq-retry>Try again</button></div>`;
-      metrics.querySelector('[data-ciq-retry]')?.addEventListener('click',()=>{KDA?.clear?.(MART);bootPromise=null;mode='loading';boot();},{once:true});
+      // One delegated handler, attached once, so a re-rendered button always works (WebKit, P45-17).
+      if(!metrics.dataset.ciqRetryBound){metrics.dataset.ciqRetryBound='1';metrics.addEventListener('click',event=>{if(event.target.closest('[data-ciq-retry]'))retry();});}
     }
+  }
+  // Retry clears the cached mart, marks the view as loading at once (no stale error kind) and reloads.
+  function retry(){
+    KDA?.clear?.(MART);bootPromise=null;mode='loading';
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='loading';delete root.dataset.countyiqError;}
+    const metrics=$('#ciq-metrics');if(metrics)metrics.innerHTML='<div class="source-note" role="status" style="padding:1.5rem;grid-column:1/-1">Retrying county indicators…</div>';
+    boot();
   }
 
   async function boot(){
