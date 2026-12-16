@@ -208,7 +208,7 @@
   }
   function renderFailure(error){
     const kind=classifyFailure(error);mode='error';rows=[];
-    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='error';root.dataset.countyiqError=kind;}
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='error';root.dataset.countyiqError=kind;root.dataset.countyiqErrorDetail=String(error?.name||'')+': '+String(error?.message||error||'').slice(0,160);}
     const state=$('#ciq-mode');if(state){state.className='ciq-mode error';state.innerHTML='<i></i><span>CountyIQ data unavailable</span>';}
     const metrics=$('#ciq-metrics');if(metrics){
       metrics.innerHTML=`<div class="ciq-error" role="alert" data-error-kind="${esc(kind)}" style="grid-column:1/-1"><strong>CountyIQ could not load.</strong><br>${esc(FAILURE[kind])} No county figures or rankings are shown. The rest of Kenya Data Atlas remains available.<br><button type="button" class="ciq-retry" data-ciq-retry>Try again</button></div>`;
@@ -219,7 +219,7 @@
   // Retry clears the cached mart, marks the view as loading at once (no stale error kind) and reloads.
   function retry(){
     KDA?.clear?.(MART);bootPromise=null;mode='loading';attempt+=1;
-    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='loading';delete root.dataset.countyiqError;}
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='loading';delete root.dataset.countyiqError;delete root.dataset.countyiqErrorDetail;}
     const metrics=$('#ciq-metrics');if(metrics)metrics.innerHTML='<div class="source-note" role="status" style="padding:1.5rem;grid-column:1/-1">Retrying county indicators…</div>';
     boot();
   }

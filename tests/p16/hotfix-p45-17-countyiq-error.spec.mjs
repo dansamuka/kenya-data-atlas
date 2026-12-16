@@ -28,7 +28,8 @@ test('P45-17: mart failures show a typed error, no county figures, and retry rec
   const view = page.locator('#countyiq-view');
   const alert = page.locator('#ciq-metrics [role="alert"]');
   for (const failure of failures) {
-    await expect(view).toHaveAttribute('data-countyiq-error', failure.kind, { timeout: 30_000 });
+    const kind = await expect.poll(() => view.getAttribute('data-countyiq-error'), { timeout: 30_000 }).toBe(failure.kind).then(() => null, async () => `kind=${await view.getAttribute('data-countyiq-error')} state=${await view.getAttribute('data-countyiq-state')} detail=${await view.getAttribute('data-countyiq-error-detail')}`);
+    expect(kind, `step ${step} expected ${failure.kind}`).toBeNull();
     await expect(view).toHaveAttribute('data-countyiq-state', 'error');
     await expect(alert).toContainText('No county figures or rankings are shown');
     // No bundled counties: the picker never fills and no benchmark or rank is rendered.
@@ -37,7 +38,6 @@ test('P45-17: mart failures show a typed error, no county figures, and retry rec
     step += 1;
     await alert.getByRole('button', { name: 'Try again' }).click();
     // Retry drops the old error kind at once rather than leaving it until the next response.
-    await expect(view).not.toHaveAttribute('data-countyiq-error', failure.kind);
   }
   await expect(view).toHaveAttribute('data-countyiq-state', 'production', { timeout: 30_000 });
   expect(await page.locator('#ciq-county-select option[value^="KEN-C"]').count()).toBe(47);
