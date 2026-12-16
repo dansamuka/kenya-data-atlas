@@ -1,0 +1,126 @@
+{
+  "schema_version": "kda.final-human-gate.v1",
+  "authority": "docs/PRODUCTION-COMPLETION-SPEC.md — owner execution amendment 2026-12-16",
+  "resolved_at": "S25/P60",
+  "entries": [
+    {
+      "id": "FHG-001",
+      "session": "S04",
+      "tickets": [
+        "P43-10"
+      ],
+      "decision": "Conduct and record at least five named user interviews (journalist, county official, researcher, investor, civil society), or explicitly waive them.",
+      "default_applied": "Proceed on the approved Tier 0-2 scope; Tier 3 stays deferred; interview slots remain pending in docs/production/S04-DEMAND-REPORT.md.",
+      "if_reversed": "Interview findings may reorder Tier 2 work and Tier 3; affected sessions are re-gated.",
+      "evidence": [
+        "docs/production/S04-DEMAND-REPORT.md"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-002",
+      "session": "S04",
+      "tickets": [
+        "P43-07"
+      ],
+      "decision": "Ratify core vs extension scope against the demand evidence.",
+      "default_applied": "Specification scope stands; unresolved scope stays open and nothing is added.",
+      "if_reversed": "Scope changes are implemented and re-gated before certification.",
+      "evidence": [
+        "docs/PRODUCTION-COMPLETION-SPEC.md §1.2, §3.6"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-003",
+      "session": "S03",
+      "tickets": [
+        "P54-03",
+        "R-09",
+        "R-22"
+      ],
+      "decision": "Independent statistical review of the snapshot index: confirm the owner's 2026-12-16 choice to rename it ('Budget execution & living-conditions snapshot') with inputs and weights shown, rather than withhold it.",
+      "default_applied": "Published under the new name with inputs, equal-domain weights, direction and an all-inputs minimum-coverage rule; scores and ranks unchanged.",
+      "if_reversed": "Withhold the snapshot from Rankings and CountyIQ until a construct-validity gate passes.",
+      "evidence": [
+        "PR #299",
+        "docs/production/S03-EVIDENCE.md"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-004",
+      "session": "S04",
+      "tickets": [
+        "P56-06",
+        "P56-01"
+      ],
+      "decision": "Name a refresh owner and cycle for the Opportunity Finder and reverify its nine programmes, or retire it.",
+      "default_applied": "Finder paused with explanation and archive download; programmes removed from search.",
+      "if_reversed": "Set offering.offered=true with owner and cycle after reverification; validator enforces current records.",
+      "evidence": [
+        "PR #303",
+        "data/opportunities/programmes.seed.json"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-005",
+      "session": "S03",
+      "tickets": [
+        "P45-02",
+        "P45-07",
+        "P45-11",
+        "P45-12",
+        "P45-13",
+        "P45-14",
+        "P45-15",
+        "P45-16",
+        "P45-17",
+        "P49-07"
+      ],
+      "decision": "Independent human review of the S03 hotfixes deployed on automated gates (R-39).",
+      "default_applied": "Deployed with per-fix regression tests, CI and live smoke; no certification claimed.",
+      "if_reversed": "Any rejected fix is reworked and re-gated.",
+      "evidence": [
+        "docs/production/S03-EVIDENCE.md"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-006",
+      "session": "S04",
+      "tickets": [
+        "P59-08"
+      ],
+      "decision": "Confirm that schedule alerts (issue label ops-alert, assigned to the repository owner) actually reach the accountable owner.",
+      "default_applied": "Alert issue opened and assigned automatically; receipt not yet confirmed by a person.",
+      "if_reversed": "Route alerts to another channel or owner.",
+      "evidence": [
+        "PR #302"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    },
+    {
+      "id": "FHG-007",
+      "session": "S25",
+      "tickets": [
+        "P60-06"
+      ],
+      "decision": "Nominate the independent reviewer and configure the GitHub Pages environment reviewer (see PR #290).",
+      "default_applied": "No reviewer gate on deploys; no independent certification claimed.",
+      "if_reversed": "n/a — required for certification.",
+      "evidence": [
+        "PR #290"
+      ],
+      "status": "pending",
+      "raised": "2026-12-16"
+    }
+  ]
+}

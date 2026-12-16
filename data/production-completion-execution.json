@@ -1,8 +1,8 @@
 {
   "spec_id": "KDA-SPEC-P43-P60",
-  "spec_version": "1.4-draft",
+  "spec_version": "1.6-draft",
   "status": "proposed_not_executed",
-  "source_spec_sha256": "d516b4289766dae573f6ebb052bdc1426a0221fbe9b44e9e8a1f0d255e5704ab",
+  "source_spec_sha256": "77b0255c55ecf231584e0b46d9832f514a4ad0ad53492dbc601a08d51e8cd9c6",
   "ticket_count": 174,
   "core_session_count": 25,
   "conditional_session_count": 6,
@@ -1014,7 +1014,7 @@
     "prerequisites_acyclic": true,
     "original_ticket_priorities_preserved": true
   },
-  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly.",
+  "dependency_semantics": "No timelines apply (owner decision 2026-12-15). Any session may start immediately when capacity is available and run in parallel. requires_sessions lists technical integration dependencies, not start conditions: a change that consumes an unfinished prerequisite's output stays staged until that output passes its gates; everything else integrates on its own passing gates. A documented READY_FOR_NEXT checkpoint permits integration using a verified intermediate artifact only when a named later cross-consumer test remains; parent stays open until final verification. S01 is evidence capture, not a green product release. Deferred independent human review is not an intermediate blocker; final core review and certification occur at S25/P60. No review-dependent public promotion before approval. Maintainer-approved hotfixes deploy publicly. Amendment 2026-12-16: PASS_PENDING_FINAL_GATE satisfies dependencies; human decisions are deferred to the Final Human Gate register at S25.",
   "technical_release_readiness_sessions": [
     "S18"
   ],
@@ -1026,5 +1026,11 @@
   "owner_execution_amendment": {
     "effective_date": "2026-12-15",
     "policy": "Remove all timelines; allow immediate implementation whenever capacity is available. Session numbers are work-package identifiers, not a schedule. All acceptance gates, evidence standards and final P60 certification unchanged. Maintainer-approved hotfixes deploy publicly. S26-S31 remain deferred."
+  },
+  "autonomous_execution_amendment": {
+    "effective_date": "2026-12-16",
+    "policy": "No interim human intervention. S01-S24 integrate on automated gates plus independent-context QA-agent review; every human decision is deferred to the Final Human Gate register and resolved at S25/P60, with conservative defaults applied meanwhile.",
+    "register": "data/final-human-gate.json",
+    "new_status": "PASS_PENDING_FINAL_GATE"
   }
 }
