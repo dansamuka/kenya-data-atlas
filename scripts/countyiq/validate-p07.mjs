@@ -10,12 +10,16 @@ const ui=read('assets/countyiq-view.js');
 try{
   assert(mart.counties.length===47,'expected 47 counties');
   let gapCount=0,moneyGapCount=0,workingWellCount=0,needsAttentionCount=0,changedCount=0;
+  // P45-16 (S03): public narrative text must use readable benchmark labels, never raw source keys.
+  const rawKey=/\b(?:than|within) the [a-z]+_[a-z_]+ /;
+  for(const c of mart.counties)for(const s of [...(c.narrative?.working_well||[]),...(c.narrative?.needs_attention||[]),...(c.narrative?.what_changed||[])])
+    assert(!rawKey.test(typeof s==='string'?s:JSON.stringify(s)),`${c.geography.geo_code}: narrative exposes a raw source key: ${typeof s==='string'?s:JSON.stringify(s)}`);
   for(const c of mart.counties){
     assert(c.gaps?.methodology_version==='P07-v1',`${c.geography.geo_code}: gaps.methodology_version must be P07-v1`);
     assert(Array.isArray(c.gaps.items),`${c.geography.geo_code}: gaps.items must be an array`);
     for(const g of c.gaps.items){
       gapCount++;
-      for(const field of ['formula','benchmark_source','benchmark_selection_rule','period','source_url'])
+      for(const field of ['formula','benchmark_source','benchmark_label','benchmark_selection_rule','period','source_url'])
         assert(g[field],`${c.geography.geo_code}/${g.indicator_code}: gap missing ${field}`);
       assert('denominator' in g,`${c.geography.geo_code}/${g.indicator_code}: gap missing denominator field`);
       assert(Number.isFinite(g.gap),`${c.geography.geo_code}/${g.indicator_code}: gap value not numeric`);
