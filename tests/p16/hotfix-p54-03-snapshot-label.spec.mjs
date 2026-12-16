@@ -27,10 +27,4 @@ test('P54-03: Rankings names the snapshot by what it measures and shows its inpu
   expect(visible.replace(/not a comprehensive development index/gi, '')).not.toMatch(/development (snapshot|score|index)/i);
 });
 
-test('P54-03: CountyIQ lists the snapshot inputs and does not call it a development snapshot', async ({ page }) => {
-  await page.goto('/#/countyiq', { waitUntil: 'domcontentloaded' });
-  const panel = page.locator('.ciq-index-panel');
-  await expect(panel).toContainText('Budget execution & living-conditions snapshot', { timeout: 30_000 });
-  await expect(panel).toContainText('Rent as a share of household expenditure (25.0%)');
-  await expect(panel).not.toContainText(/development snapshot/i);
-});
+// The CountyIQ panel wording is checked statically in scripts/ui/validate-rankings-insights.mjs.

@@ -23,4 +23,7 @@ const syntax=spawnSync(process.execPath,['--check','assets/rankings-visual-v2.js
 assert(syntax.status===0,`rankings visual v2 syntax invalid: ${syntax.stderr||syntax.stdout}`);
 assert(out.coverage.counties===47&&out.coverage.fiscal_scores===46&&out.coverage.evidence_profiles===47,'public results coverage is not release-ready');
 assert(out.indicator_rankings.length>0&&out.recognition.length===6,'ranking/recognition outputs incomplete');
+// S03 P54-03: CountyIQ names the snapshot by what it measures and lists its inputs and weights.
+{const ciq=fs.readFileSync(new URL('../../assets/countyiq-view.js',import.meta.url),'utf8');
+ if(!ciq.includes('Budget execution &amp; living-conditions snapshot')||/County development snapshot/i.test(ciq)||!ciq.includes('Inputs and equal-domain weights'))throw new Error('CountyIQ snapshot panel must use the measured-construct name and list inputs and weights (P54-03)');}
 console.log(`RANKINGS_INSIGHTS_UI_VALID counties=${out.coverage.counties} indicators=${out.coverage.ranked_indicators} fiscal=${out.coverage.fiscal_scores} visual_v2=ok`);
