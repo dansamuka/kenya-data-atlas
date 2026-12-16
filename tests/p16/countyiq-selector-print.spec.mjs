@@ -17,14 +17,14 @@ test('CountyIQ county selector updates county-bound surfaces, persists state and
   await expect(page).toHaveURL(/county=KEN-C041/);
   await expect(page.locator('#ciq-place-facts')).toContainText('Siaya at a glance',{timeout:10000});
   await expect(page.locator('#ciq-evidence-note')).toContainText('Siaya',{timeout:10000});
-  await expect(page.locator('#opportunity-list')).toContainText('Siaya',{timeout:10000});
+  // The Opportunity Finder is paused (S04 P56-06), so it no longer lists county programmes.
+  await expect(page.locator('#opportunity-list')).toContainText('The Opportunity Finder is paused.',{timeout:10000});
 
   await picker.selectOption('KEN-C042');
   await expect(page.locator('#ciq-county-title')).toHaveText('Kisumu');
   await expect(page).toHaveURL(/county=KEN-C042/);
   await expect(page.locator('#ciq-place-facts')).toContainText('Kisumu at a glance',{timeout:10000});
   await expect(page.locator('#ciq-evidence-note')).toContainText('Kisumu',{timeout:10000});
-  await expect(page.locator('#opportunity-list')).toContainText('Kisumu',{timeout:10000});
 
   await page.reload({waitUntil:'domcontentloaded'});
   await expect(page.locator('#ciq-county-title')).toHaveText('Kisumu',{timeout:15000});
