@@ -706,7 +706,7 @@
       "seasonal_adjustment": "none",
       "transformation": "level",
       "geographic_method": "proxy",
-      "comparability_group": "EPRA-SUPER-PETROL-PRICING-TOWN-AUG2026",
+      "comparability_group": "EPRA-SUPER-PETROL-PRICING-TOWN",
       "dataset_id": "de65c220-8c76-5ba3-85b6-09144ec0bb2b",
       "agency_id": "717dc367-8e4a-5b1c-93a3-a0e1e92fc6da",
       "methodology_url": "data/sprint1/README.md",

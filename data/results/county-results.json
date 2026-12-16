@@ -41784,7 +41784,7 @@
           "domain": "infrastructure",
           "latest": {
             "value": 214.03,
-            "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+            "period_label": "15 Aug–14 Sep 2026",
             "unit_code": "kes_per_litre",
             "source_url": "https://www.epra.go.ke/pump-price-formulae"
           },
@@ -41797,8 +41797,8 @@
             "one_period_change": 33.36,
             "medium_term_change": 27.72,
             "medium_term_years": 1,
-            "national_matched_change": 31.78,
-            "peer_matched_change": 31.78,
+            "national_matched_change": 33.99,
+            "peer_matched_change": 33.03,
             "break_in_series": true
           }
         },
@@ -42072,7 +42072,7 @@
         "what_changed": [
           "County budget absorption rate improved by 1.83 percentage points as of FY 2024/25 (was 75.17%, now 77%).",
           "Development budget absorption rate worsened by 9.7 percentage points as of FY 2024/25 (was 38.7%, now 29%).",
-          "Super Petrol pump price worsened by 33.36 kes_per_litre as of Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026 (was 180.67 kes_per_litre, now 214.03 kes_per_litre)."
+          "Super Petrol pump price worsened by 33.36 kes_per_litre as of 15 Aug–14 Sep 2026 (was 180.67 kes_per_litre, now 214.03 kes_per_litre)."
         ]
       },
       "recognition": [],

@@ -198158,14 +198158,14 @@
     "notes": "Published full-year own-source revenue target attainment, including FIF/AiA, retained at the whole-percentage precision in the 2025 BROP. The source document identifies Controller of Budget data; no interpolation or county substitution is used."
   },
   {
-    "observation_id": "16c10eee-1355-560b-8caf-f13cc99aa4ba",
+    "observation_id": "05766150-084c-541b-babd-daa7ad2ca349",
     "series_id": "69e39047-0de9-59f9-98c1-c6b0467809ba",
     "geography_id": "d4d620d7-8602-55a8-8c78-774bc9148a70",
     "boundary_version": "2012-01",
-    "period_start": "2026-08-14",
-    "period_end": "2026-08-14",
-    "period_type": "point_in_time",
-    "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+    "period_start": "2026-08-15",
+    "period_end": "2026-09-14",
+    "period_type": "period",
+    "period_label": "15 Aug–14 Sep 2026",
     "value": 210.87,
     "geographic_method": "direct",
     "statistical_status": "final",
@@ -198178,9 +198178,9 @@
     "source_page": "",
     "source_row_label": "",
     "source_url": "https://www.epra.go.ke/pump-price-formulae",
-    "published_at": "2026-08-14",
+    "published_at": "",
     "ingested_at": "2026-08-26T00:00:00.000Z",
-    "vintage_id": "235bd762-83df-57cc-b08f-b35864cef313",
+    "vintage_id": "c1f1b1b3-bcb4-5371-891a-f889f6fd7334",
     "supersedes_observation_id": "",
     "lower_bound": null,
     "upper_bound": null,
@@ -198189,7 +198189,7 @@
     "sample_size": null,
     "suppression_reason": "",
     "crosswalk_id": "",
-    "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+    "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
   },
   {
     "observation_id": "52da223c-0ac1-5d26-8646-678f6707f8d9",
@@ -459483,14 +459483,14 @@
     "notes": "Nairobi EPRA pricing-town maximum retail Super Petrol price; not a Nairobi County average."
   },
   {
-    "observation_id": "b35b7fcf-8660-5822-9732-98b69435d42b",
+    "observation_id": "bf52367e-2f9e-570d-9337-06f8845c2fd5",
     "series_id": "fa49f061-ceeb-55d6-a7b2-6e407fa2c376",
     "geography_id": "bf6864bc-9f15-5e5f-819e-b6c30c83e8e8",
     "boundary_version": "2012-01",
-    "period_start": "2026-08-14",
-    "period_end": "2026-08-14",
-    "period_type": "point_in_time",
-    "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+    "period_start": "2026-08-15",
+    "period_end": "2026-09-14",
+    "period_type": "period",
+    "period_label": "15 Aug–14 Sep 2026",
     "value": 214.03,
     "geographic_method": "direct",
     "statistical_status": "final",
@@ -459503,9 +459503,9 @@
     "source_page": "",
     "source_row_label": "",
     "source_url": "https://www.epra.go.ke/pump-price-formulae",
-    "published_at": "2026-08-14",
+    "published_at": "",
     "ingested_at": "2026-08-26T00:00:00.000Z",
-    "vintage_id": "cacce59b-8dec-5f2f-a71d-dba71c580cd1",
+    "vintage_id": "78d18c85-e9c3-50fd-9121-4d7b030b879f",
     "supersedes_observation_id": "",
     "lower_bound": null,
     "upper_bound": null,
@@ -459514,7 +459514,7 @@
     "sample_size": null,
     "suppression_reason": "",
     "crosswalk_id": "",
-    "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+    "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
   },
   {
     "observation_id": "799db159-dc8e-5e80-9899-e909715ff72b",

@@ -90,6 +90,9 @@ function rankingDecision(indicator, metricCode, latestByCounty){
   if(!reason&&rows.length!==47||!reason&&validValues.length!==47) reason='Current comparable value is not available for all 47 counties.';
   else if(!reason&&periods.size!==1) reason='Latest county observations do not share one comparable period.';
   else if(!reason&&[...badges].some(b=>!['A','B','C'].includes(b))) reason='Ranking is limited to A/B/C provenance in P02.';
+  // P45-13 (S03): a reference-town proxy is not a county statistic (spec: never manufacture geographic
+  // precision), so an indicator whose county values include proxies is shown but never ranked.
+  else if(!reason&&rows.some(x=>x.latest?.geographic_method==='proxy')) reason='Some county values are reference-town proxies, not county statistics; proxies are not ranked.';
   else if(!reason&&staticPolicy.requires_sampling_uncertainty&&rows.some(x=>!x.latest?.uncertainty)) reason='Required sampling uncertainty is not available for every county.';
   return {eligible:!reason,reason,period_key:periods.size===1?[...periods][0]:null,coverage_pct:Number(((rows.length/47)*100).toFixed(1)),policy_version:INDICATOR_POLICY_VERSION};
 }

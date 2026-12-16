@@ -4,8 +4,8 @@
   "definition": "Every numeric (published) local-54 cell with its as_of period and a recheck rule derived from its series frequency metadata. recheck_status is \"no_computable_schedule\" wherever the series frequency (irregular/periodic/one_off) does not imply a defensible interval -- this records that the schedule is unknown, not that the cell is stale.",
   "cell_count": 7762,
   "by_recheck_status": {
-    "current": 4505,
-    "due_for_recheck": 421,
+    "current": 4503,
+    "due_for_recheck": 423,
     "no_computable_schedule": 2836
   },
   "rows": [
@@ -1736,13 +1736,13 @@
       "geo_code": "KEN-C001",
       "level": "county",
       "indicator_code": "IND-FUEL-PETROL",
-      "as_of": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+      "as_of": "15 Aug–14 Sep 2026",
       "frequency": "monthly",
       "interval_days": 31,
-      "period_end": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
-      "days_since_period_end": null,
+      "period_end": "15 Aug–14 Sep 2026",
+      "days_since_period_end": 4388,
       "next_expected_release": null,
-      "recheck_status": "current",
+      "recheck_status": "due_for_recheck",
       "refresh_trigger": null
     },
     {
@@ -108136,13 +108136,13 @@
       "geo_code": "KEN-C047",
       "level": "county",
       "indicator_code": "IND-FUEL-PETROL",
-      "as_of": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+      "as_of": "15 Aug–14 Sep 2026",
       "frequency": "monthly",
       "interval_days": 31,
-      "period_end": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
-      "days_since_period_end": null,
+      "period_end": "15 Aug–14 Sep 2026",
+      "days_since_period_end": 4388,
       "next_expected_release": null,
-      "recheck_status": "current",
+      "recheck_status": "due_for_recheck",
       "refresh_trigger": null
     },
     {

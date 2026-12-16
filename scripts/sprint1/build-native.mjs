@@ -221,7 +221,7 @@ async function buildIndicators() {
   for (const r of fuel) {
     const geo = geoByCode.get(r.geo_code); if (!geo) throw new Error(`fuel: unknown ${r.geo_code}`);
     if (existingFuelGeo.has(geo.geography_id)) continue;
-    const s = addSeries({ code:`KDA-FUEL-PETROL-${r.geo_code}`, indicator:fuelInd, geo, unitCode:'kes_per_litre', dataset:ds.fuel, frequency:'monthly', periodType:'period', method:'proxy', group:'EPRA-SUPER-PETROL-PRICING-TOWN-AUG2026' });
+    const s = addSeries({ code:`KDA-FUEL-PETROL-${r.geo_code}`, indicator:fuelInd, geo, unitCode:'kes_per_litre', dataset:ds.fuel, frequency:'monthly', periodType:'period', method:'proxy', group:'EPRA-SUPER-PETROL-PRICING-TOWN' /* P44-13: one cycle-agnostic group for every pricing-town price */ });
     addObs({ seriesRow:s, key:`fuel:${r.geo_code}`, start:'2026-08-15', end:'2026-09-14', periodType:'period', label:'15 Aug–14 Sep 2026', value:r.super_petrol_kes_per_litre, method:'proxy', release:rel.fuel, dataset:ds.fuel, rowLabel:r.pricing_town, url:sources.fuel_aug_sep_2026.url, published:'', sourceClass:'official', notes:`Official EPRA maximum retail Super Petrol price for pricing town ${r.pricing_town}, mapped to ${geo.name} as a county reference-town proxy. This is not a county average.${r.geo_code === 'KEN-C018' ? ' Nyandarua uses nearest published pricing town Nyahururu, outside the county, and is explicitly a geographic proxy.' : ''}` });
   }
 

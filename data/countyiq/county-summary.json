@@ -4928,12 +4928,12 @@
           "domain": "infrastructure",
           "status": "active",
           "latest": {
-            "observation_id": "16c10eee-1355-560b-8caf-f13cc99aa4ba",
+            "observation_id": "05766150-084c-541b-babd-daa7ad2ca349",
             "series_id": "69e39047-0de9-59f9-98c1-c6b0467809ba",
             "value": 210.87,
-            "period_start": "2026-08-14",
-            "period_end": "2026-08-14",
-            "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+            "period_start": "2026-08-15",
+            "period_end": "2026-09-14",
+            "period_label": "15 Aug–14 Sep 2026",
             "unit": "c378415c-0864-5d65-9772-35dda6b0fb78",
             "unit_code": "kes_per_litre",
             "unit_name": "Kenya Shillings per litre",
@@ -4955,19 +4955,19 @@
               "methodology_url": "https://www.epra.go.ke/pump-price-formulae",
               "published_at": "2026-08-14",
               "ingested_at": "2026-08-26T00:00:00.000Z",
-              "vintage_id": "235bd762-83df-57cc-b08f-b35864cef313"
+              "vintage_id": "c1f1b1b3-bcb4-5371-891a-f889f6fd7334"
             },
             "uncertainty": null,
-            "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+            "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
           },
           "history": [
             {
-              "observation_id": "16c10eee-1355-560b-8caf-f13cc99aa4ba",
+              "observation_id": "05766150-084c-541b-babd-daa7ad2ca349",
               "series_id": "69e39047-0de9-59f9-98c1-c6b0467809ba",
               "value": 210.87,
-              "period_start": "2026-08-14",
-              "period_end": "2026-08-14",
-              "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+              "period_start": "2026-08-15",
+              "period_end": "2026-09-14",
+              "period_label": "15 Aug–14 Sep 2026",
               "unit": "c378415c-0864-5d65-9772-35dda6b0fb78",
               "unit_code": "kes_per_litre",
               "unit_name": "Kenya Shillings per litre",
@@ -4989,10 +4989,10 @@
                 "methodology_url": "https://www.epra.go.ke/pump-price-formulae",
                 "published_at": "2026-08-14",
                 "ingested_at": "2026-08-26T00:00:00.000Z",
-                "vintage_id": "235bd762-83df-57cc-b08f-b35864cef313"
+                "vintage_id": "c1f1b1b3-bcb4-5371-891a-f889f6fd7334"
               },
               "uncertainty": null,
-              "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+              "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
             }
           ],
           "ranking": {
@@ -5002,7 +5002,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -5026,7 +5026,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -14993,7 +14993,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -15017,7 +15017,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -24988,7 +24988,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -25012,7 +25012,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -34973,7 +34973,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -34997,7 +34997,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -44958,7 +44958,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -44982,7 +44982,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -54943,7 +54943,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -54967,7 +54967,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -64937,7 +64937,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -64961,7 +64961,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -74926,7 +74926,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -74950,7 +74950,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -84922,7 +84922,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -84946,7 +84946,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -94917,7 +94917,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -94941,7 +94941,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -104912,7 +104912,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -104936,7 +104936,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -114904,7 +114904,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -114928,7 +114928,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -124898,7 +124898,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -124922,7 +124922,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -134887,7 +134887,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -134911,7 +134911,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -144879,7 +144879,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -144903,7 +144903,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -154868,7 +154868,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -154892,7 +154892,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -164857,7 +164857,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -164881,7 +164881,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -174848,7 +174848,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -174872,7 +174872,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -184837,7 +184837,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -184861,7 +184861,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -194829,7 +194829,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -194853,7 +194853,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -204821,7 +204821,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -204845,7 +204845,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -214817,7 +214817,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -214841,7 +214841,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -224813,7 +224813,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -224837,7 +224837,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -234806,7 +234806,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -234830,7 +234830,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -244799,7 +244799,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -244823,7 +244823,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -254797,7 +254797,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -254821,7 +254821,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -264795,7 +264795,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -264819,7 +264819,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -274784,7 +274784,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -274808,7 +274808,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -284780,7 +284780,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -284804,7 +284804,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -294778,7 +294778,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -294802,7 +294802,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -304767,7 +304767,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -304791,7 +304791,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -314760,7 +314760,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -314784,7 +314784,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -324749,7 +324749,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -324773,7 +324773,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -334637,7 +334637,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -334661,7 +334661,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -344635,7 +344635,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -344659,7 +344659,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -354624,7 +354624,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -354648,7 +354648,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -364617,7 +364617,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -364641,7 +364641,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -374611,7 +374611,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -374635,7 +374635,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -384607,7 +384607,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -384631,7 +384631,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -394600,7 +394600,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -394624,7 +394624,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -404596,7 +404596,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -404620,7 +404620,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -414591,7 +414591,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -414615,7 +414615,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -424585,7 +424585,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -424609,7 +424609,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -434578,7 +434578,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -434602,7 +434602,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -444567,7 +444567,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -444591,7 +444591,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -454560,7 +454560,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -454584,7 +454584,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -464484,12 +464484,12 @@
           "domain": "infrastructure",
           "status": "active",
           "latest": {
-            "observation_id": "b35b7fcf-8660-5822-9732-98b69435d42b",
+            "observation_id": "bf52367e-2f9e-570d-9337-06f8845c2fd5",
             "series_id": "fa49f061-ceeb-55d6-a7b2-6e407fa2c376",
             "value": 214.03,
-            "period_start": "2026-08-14",
-            "period_end": "2026-08-14",
-            "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+            "period_start": "2026-08-15",
+            "period_end": "2026-09-14",
+            "period_label": "15 Aug–14 Sep 2026",
             "unit": "c378415c-0864-5d65-9772-35dda6b0fb78",
             "unit_code": "kes_per_litre",
             "unit_name": "Kenya Shillings per litre",
@@ -464511,10 +464511,10 @@
               "methodology_url": "https://www.epra.go.ke/pump-price-formulae",
               "published_at": "2026-08-14",
               "ingested_at": "2026-08-26T00:00:00.000Z",
-              "vintage_id": "cacce59b-8dec-5f2f-a71d-dba71c580cd1"
+              "vintage_id": "78d18c85-e9c3-50fd-9121-4d7b030b879f"
             },
             "uncertainty": null,
-            "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+            "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
           },
           "history": [
             {
@@ -464716,12 +464716,12 @@
               "notes": "Nairobi EPRA pricing-town maximum retail Super Petrol price; not a Nairobi County average."
             },
             {
-              "observation_id": "b35b7fcf-8660-5822-9732-98b69435d42b",
+              "observation_id": "bf52367e-2f9e-570d-9337-06f8845c2fd5",
               "series_id": "fa49f061-ceeb-55d6-a7b2-6e407fa2c376",
               "value": 214.03,
-              "period_start": "2026-08-14",
-              "period_end": "2026-08-14",
-              "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+              "period_start": "2026-08-15",
+              "period_end": "2026-09-14",
+              "period_label": "15 Aug–14 Sep 2026",
               "unit": "c378415c-0864-5d65-9772-35dda6b0fb78",
               "unit_code": "kes_per_litre",
               "unit_name": "Kenya Shillings per litre",
@@ -464743,10 +464743,10 @@
                 "methodology_url": "https://www.epra.go.ke/pump-price-formulae",
                 "published_at": "2026-08-14",
                 "ingested_at": "2026-08-26T00:00:00.000Z",
-                "vintage_id": "cacce59b-8dec-5f2f-a71d-dba71c580cd1"
+                "vintage_id": "78d18c85-e9c3-50fd-9121-4d7b030b879f"
               },
               "uncertainty": null,
-              "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+              "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
             }
           ],
           "ranking": {
@@ -464756,7 +464756,7 @@
             "percentile": null,
             "national_median": null,
             "distance_from_median": null,
-            "period_key": null,
+            "period_key": "15 Aug–14 Sep 2026",
             "coverage_pct": 100
           },
           "trend": {
@@ -464764,8 +464764,8 @@
             "one_period_change": 33.36,
             "medium_term_change": 27.72,
             "medium_term_years": 1,
-            "national_matched_change": 31.78,
-            "peer_matched_change": 31.78,
+            "national_matched_change": 33.99,
+            "peer_matched_change": 33.03,
             "direction": "worsening",
             "volatility": 12.8954,
             "break_in_series": true
@@ -464780,7 +464780,7 @@
             "publication_status": "published",
             "parent_value_inheritance_allowed": false,
             "policy_version": "P12-policy-v1",
-            "reason_not_eligible": "Latest county observations do not share one comparable period."
+            "reason_not_eligible": "Some county values are reference-town proxies, not county statistics; proxies are not ranked."
           }
         },
         "IND-GCP-CURRENT": {
@@ -472243,7 +472243,7 @@
         "what_changed": [
           "County budget absorption rate improved by 1.83 percentage points as of FY 2024/25 (was 75.17%, now 77%).",
           "Development budget absorption rate worsened by 9.7 percentage points as of FY 2024/25 (was 38.7%, now 29%).",
-          "Super Petrol pump price worsened by 33.36 kes_per_litre as of Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026 (was 180.67 kes_per_litre, now 214.03 kes_per_litre)."
+          "Super Petrol pump price worsened by 33.36 kes_per_litre as of 15 Aug–14 Sep 2026 (was 180.67 kes_per_litre, now 214.03 kes_per_litre)."
         ]
       },
       "performanceIndex": {
