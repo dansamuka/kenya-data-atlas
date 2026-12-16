@@ -18,6 +18,18 @@ export function allowed(p, products=new Set()) {
  if (!/^[A-Za-z0-9_.\/-]+$/.test(p) || p.split('/').some(x=>!x||x==='..'||x==='.'||x.startsWith('.')&&x!=='.nojekyll')) return false;
  return exact.has(p)||products.has(p)||/^assets\/[A-Za-z0-9_-]+\.(js|css|svg|png|webp|jpg|ico|woff2)$/.test(p);
 }
+export function footprint(files) {
+ const byType=Object.create(null);
+ let bytes=0,largest=null;
+ for(const {name,size} of files){
+  assert(Number.isSafeInteger(size)&&size>=0,'Invalid byte count');
+  const type=path.extname(name).slice(1)||'other';
+  byType[type]=(byType[type]||0)+size;
+  bytes+=size;
+  if(!largest||largest.bytes<size)largest={path:name,bytes:size};
+ }
+ return {files:files.length,bytes,byType,largest};
+}
 export function build(root,out) {
  const tracked=execFileSync('git',['ls-files','-z'],{cwd:root,maxBuffer:64*1024*1024}).toString().split('\0').filter(Boolean);
  const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -37,6 +49,8 @@ export function build(root,out) {
   assert(fs.lstatSync(src).isFile()&&fs.realpathSync(src)===src,'Nonregular or linked file: '+p);
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(src,dest,fs.constants.COPYFILE_EXCL);
  }
+ const report=footprint(selected.map(name=>({name,size:fs.statSync(path.join(out,name)).size})));
+ console.log('PUBLIC_ARTIFACT_FOOTPRINT '+JSON.stringify(report));
  console.log('PUBLIC_ARTIFACT_OK files='+selected.length);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
@@ -44,6 +58,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   for(const p of ['.git/config','.github/workflows/a.yml','data/raw/a.json','data/staged/a.json','data/p42/sae-pilot.json','docs/production/a.md','scripts/a.js','assets/../secret.js','assets/.env','assets/a.js.map'])assert(!allowed(p),p);
   for(const p of ['index.html','assets/app.js','data/ui/initial-pulse.json'])assert(allowed(p),p);
   assert(allowed('data/distribution/ndjson/units.ndjson',new Set(['data/distribution/ndjson/units.ndjson'])));
+  const sample=footprint([{name:'a.json',size:11},{name:'b.json',size:13},{name:'index.html',size:7}]);
+  assert.equal(sample.bytes,31);assert.equal(sample.byType.json,24);
+  assert.deepEqual(sample.largest,{path:'b.json',bytes:13});
+  assert.equal(footprint([]).largest,null);
+  assert.throws(()=>footprint([{name:'bad',size:-1}]));
   console.log('PUBLIC_ALLOWLIST_SELF_TEST_OK');
  }else build(fs.realpathSync(process.cwd()),path.resolve(process.argv[2]));
 }
