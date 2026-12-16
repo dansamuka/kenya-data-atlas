@@ -93,13 +93,17 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Test and stage public artifact
+        run: |
+          node scripts/p17/build-public-artifact.mjs --self-test
+          node scripts/p17/build-public-artifact.mjs "$RUNNER_TEMP/kda-public"
       - name: Record release fingerprint (P43-02 / P46-06)
         run: |
           set -euo pipefail
-          printf '{"commit":"%s","deployed_by":"pages-deploy.yml","run_id":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > release-fingerprint.json
+          printf '{"commit":"%s","deployed_by":"pages-deploy.yml","run_id":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/kda-public/release-fingerprint.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/kda-public
       - id: deployment
         uses: actions/deploy-pages@v4
