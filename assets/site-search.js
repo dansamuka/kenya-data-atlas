@@ -51,7 +51,7 @@
         KDA.fetchJson('data/opportunities/opportunity-registry.json',{required:false})
       ]);
       for(const county of evidence?.counties||[])for(const d of county.documents||[])rows.push({kind:'evidence',label:d.title,sub:`Official evidence · ${county.county_name} · ${d.publisher||''}`,route:'#/countyiq',countyCode:county.geo_code,searchText:d.title,keywords:`${d.family||''} ${d.period||''} ${d.publisher||''} ${county.county_name||''}`});
-      for(const p of opps?.programmes||[])rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
+      for(const p of (opps?.meta?.offering?.offered===false?[]:opps?.programmes||[]))rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
       return rows;
     })().catch(error=>{console.warn('Atlas search index:',error?.message||error);return pages;});
     return indexPromise;
