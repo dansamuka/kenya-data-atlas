@@ -2,7 +2,7 @@
 // S04 P59-08 / R-14: prove scheduled workflows actually run, and say so loudly when they do not.
 //
 // For every workflow under .github/workflows that declares `schedule:`, reads its state and its most
-// recent scheduled run from the GitHub API and raises an alert when the workflow is disabled, has no
+// recent completed scheduled run from the GitHub API and raises an alert when the workflow is disabled, has no
 // scheduled run on record, is overdue for its cadence, or its latest scheduled run failed.
 // Runs inside kda-status, which also fires on every push to main, so a schedule that has silently
 // stopped is still caught.
@@ -50,8 +50,9 @@ export function assess(wf, state, lastRun, at = now) {
   if (!lastRun) problems.push('no scheduled run on record');
   else {
     const age = at - new Date(lastRun.created_at);
+    if (!Number.isFinite(age) || age < 0) problems.push('invalid scheduled run timestamp');
     if (age > limit) problems.push(`last scheduled run ${lastRun.created_at.slice(0, 10)} is ${Math.round(age / DAY)} days old (allowed ${Math.round(limit / DAY * 10) / 10})`);
-    if (lastRun.conclusion && !['success', 'skipped', 'neutral'].includes(lastRun.conclusion)) problems.push(`last scheduled run ${lastRun.created_at.slice(0, 10)} ended ${lastRun.conclusion}`);
+    if (lastRun.conclusion !== 'success') problems.push(`last scheduled run ${lastRun.created_at.slice(0, 10)} ended ${lastRun.conclusion}`);
   }
   return problems;
 }
@@ -69,7 +70,7 @@ async function main() {
   const results = [];
   for (const wf of scheduledWorkflows()) {
     const meta = await api(`/actions/workflows/${wf.file}`);
-    const runs = await api(`/actions/workflows/${wf.file}/runs?event=schedule&per_page=1`);
+    const runs = await api(`/actions/workflows/${wf.file}/runs?event=schedule&status=completed&per_page=1`);
     const last = runs.workflow_runs?.[0] || null;
     const problems = assess(wf, meta.state, last);
     results.push({ workflow: wf.file, name: meta.name, crons: wf.crons, state: meta.state, last_scheduled_run: last ? { created_at: last.created_at, conclusion: last.conclusion, url: last.html_url } : null, problems });
