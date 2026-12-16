@@ -24,7 +24,7 @@
     const n=Number(value),dp=unit?.decimal_places??1,code=unit?.code||'';
     if(code==='percent')return`${n.toLocaleString('en-KE',{minimumFractionDigits:dp,maximumFractionDigits:dp})}%`;
     if(code==='persons'||code==='count')return n.toLocaleString('en-KE',{maximumFractionDigits:0});
-    if(code==='kes_million')return`KES ${n.toLocaleString('en-KE',{maximumFractionDigits:1})} mn`;
+    if(code==='kes_million')return n>=1000?`KES ${(n/1000).toLocaleString('en-KE',{maximumFractionDigits:1})}bn`:`KES ${n.toLocaleString('en-KE',{maximumFractionDigits:1})}mn`; // P45-14
     if(code==='km2')return`${n.toLocaleString('en-KE',{maximumFractionDigits:1})} km²`;
     return`${n.toLocaleString('en-KE',{maximumFractionDigits:dp})}${unit?.symbol?` ${unit.symbol}`:''}`;
   }

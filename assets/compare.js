@@ -74,7 +74,7 @@
         if(value===null||value===undefined||Number.isNaN(Number(value)))return '—';
         const n=Number(value),dp=unit?.decimal_places??1;
         if(unit?.code==='persons'||unit?.code==='count')return new Intl.NumberFormat('en-KE',{notation:Math.abs(n)>=100000?'compact':'standard',maximumFractionDigits:Math.abs(n)>=100000?2:0}).format(n);
-        if(unit?.code==='kes_million')return `KSh ${new Intl.NumberFormat('en-KE',{maximumFractionDigits:1}).format(n)} mn`;
+        if(unit?.code==='kes_million')return n>=1000?`KES ${(n/1000).toLocaleString('en-KE',{maximumFractionDigits:1})}bn`:`KES ${n.toLocaleString('en-KE',{maximumFractionDigits:1})}mn`; // P45-14: same GCP convention as CountyIQ
         if(unit?.code==='kes_per_litre')return `KSh ${n.toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2})}/L`;
         if(unit?.code==='percent')return `${n.toLocaleString('en-KE',{minimumFractionDigits:dp,maximumFractionDigits:dp})}%`;
         if(unit?.code==='km2')return `${n.toLocaleString('en-KE',{maximumFractionDigits:1})} km²`;

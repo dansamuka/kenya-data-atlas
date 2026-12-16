@@ -21,7 +21,7 @@
     root.dataset.accent=card.accent||'green';root.classList.remove('pulse-changing');void root.offsetWidth;root.classList.add('pulse-changing');
     root.querySelector('.metric-label').textContent=card.label;
     root.querySelector('.feature-value').textContent=fmt(latest.value,card.unit_code);
-    const trend=root.querySelector('.trend');trend.innerHTML=previous?`<span>${latest.value>=previous.value?'↑':'↓'} ${esc(fmt(Math.abs(latest.value-previous.value),card.unit_code))}</span> from ${esc(previous.period_label)}`:'<span>Latest published observation</span>';
+    const trend=root.querySelector('.trend');trend.innerHTML=previous?`<span>${latest.value>previous.value?'↑':latest.value<previous.value?'↓':'→'} ${esc(card.unit_code==='percent'?`${Math.abs(latest.value-previous.value).toLocaleString('en-KE',{maximumFractionDigits:2})} pp`:fmt(Math.abs(latest.value-previous.value),card.unit_code))}</span> from ${esc(previous.period_label)}`:'<span>Latest published observation</span>';
     root.querySelector('.sparkline').innerHTML=chart(history,card.label,card.unit_code);
     root.querySelector('.sparkline').setAttribute('aria-label',`${card.label}: ${history.length} observations in the latest five-year window`);
     root.querySelector('dl').innerHTML=`<div><dt>Reference period</dt><dd>${esc(latest.period_label)}</dd></div><div><dt>Source</dt><dd>${esc(card.source)} · ${esc(card.badge)}</dd></div>`;

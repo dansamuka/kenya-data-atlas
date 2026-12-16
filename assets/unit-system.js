@@ -138,11 +138,13 @@
     const label=$(labelSelector,card);
     if(!label) return;
     const value=$('strong,.feature-value',card);
-    if(value&&/^\s*[—-]\s*$/.test(value.textContent||'')) return;
-    if(/per person/i.test(label.textContent||'')) return;
+    // P45-14: the Pulse hero reuses one card for every series, so remove a chip left by the previous series.
+    const dropChip=()=>$('.unit-chip.metric-unit',card)?.remove();
+    if(value&&/^\s*[—-]\s*$/.test(value.textContent||'')) return dropChip();
+    if(/per person/i.test(label.textContent||'')) return dropChip();
     const ind=bestIndicatorForLabel(label.textContent);
     const unit=unitForIndicator(ind);
-    if(!unit) return;
+    if(!unit) return dropChip();
     let chip=$('.unit-chip.metric-unit',card);
     if(!chip){chip=makeChip(unit,'metric-unit');label.insertAdjacentElement('afterend',chip);}
     updateChip(chip,unit);
