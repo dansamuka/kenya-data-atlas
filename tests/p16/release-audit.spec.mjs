@@ -204,16 +204,9 @@ test('CountyIQ is compact, navigable and progressively discloses long detail', a
   await expect(history).toHaveAttribute('open','');
   await expect(history.locator('.ciq-fiscal-table')).toBeVisible();
 
-  const opportunityCards=page.locator('#opportunity-list .opportunity-card');
-  await expect(opportunityCards.first()).toBeVisible({timeout:15000});
-  const total=await opportunityCards.count();
-  expect(total).toBeGreaterThan(4);
-  await expect(opportunityCards.nth(4)).toBeHidden();
-  const showAll=page.locator('#opportunity-list + .ciq-disclosure-actions .ciq-disclosure-button');
-  await expect(showAll).toBeVisible();
-  await showAll.click();
-  await expect(opportunityCards.nth(4)).toBeVisible();
-  await expect(showAll).toHaveAttribute('aria-expanded','true');
+  // The Opportunity Finder is paused until it has a refresh owner (S04 P56-06, R-22): a notice, no cards.
+  await expect(page.locator('#opportunity-list .opportunity-paused')).toBeVisible({timeout:15000});
+  expect(await page.locator('#opportunity-list .opportunity-card').count()).toBe(0);
 
   const evidenceCards=page.locator('#ciq-evidence-list .evidence-item');
   await expect(evidenceCards.first()).toBeVisible({timeout:15000});

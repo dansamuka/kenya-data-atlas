@@ -17,7 +17,7 @@ Purpose: make the gap between the current CountyIQ and the intended final produc
   - EXPECT: `COUNTYIQ_WEBSITE_SCAFFOLD_OK`
 
 - [ ] **CQ-S0-G4 — CountyIQ JavaScript remains syntactically valid.**
-  - CHECK: `node --check assets/countyiq.js && node --check assets/countyiq-roadmap.js && echo COUNTYIQ_JS_OK`
+  - CHECK: `node --check assets/countyiq-view.js && node --check assets/countyiq-roadmap.js && echo COUNTYIQ_JS_OK` (the synthetic `countyiq.js` preview and its sample bundle were retired in S03)
   - EXPECT: `COUNTYIQ_JS_OK`
 
 - [ ] **CQ-S0-G5 — CountyIQ scaffold validation is part of the repository test command.**

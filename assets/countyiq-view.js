@@ -3,7 +3,8 @@
  * P05: production CountyIQ is backed by one generated canonical analytical
  * mart. The mart itself is derived from Atlas registries; this browser module
  * does not join Sprint CSVs or maintain a parallel production data store.
- * A small source-backed fallback remains available only for static resilience.
+ * If the mart cannot be loaded the view shows a typed error with a retry and
+ * renders no county rows or rankings (S03 P45-05/P45-17: no bundled fallback).
  */
 (function(){
   'use strict';
@@ -12,14 +13,6 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const MART='data/countyiq/county-summary.json';
   const CODES={gcp:'IND-GCP-CURRENT',budget:'IND-COUNTY-BUDGET-TOTAL',expenditure:'IND-COUNTY-EXPENDITURE-TOTAL',absorption:'IND-COUNTY-BUDGET-ABSORPTION',development:'IND-COUNTY-DEVELOPMENT-ABSORPTION',voters:'IND-REGISTERED-VOTERS',poverty:'IND-POVERTY-RATE',stunting:'IND-STUNTING-RATE',immunisation:'IND-IMMUNIZATION-RATE',maternal:'IND-MATERNAL-HEALTH',facilities:'IND-HEALTH-FACILITY-COUNT',primarySchools:'IND-PUBLIC-PRIMARY-SCHOOLS',primaryTeachers:'IND-PRIMARY-CLASSROOM-TEACHERS',secondarySchools:'IND-PUBLIC-SECONDARY-SCHOOLS',secondaryTeachers:'IND-SECONDARY-TEACHERS',agriGva:'IND-AGRICULTURE-GVA',manufacturingGva:'IND-MANUFACTURING-GVA',agriShare:'IND-AGRICULTURE-GCP-SHARE',manufacturingShare:'IND-MANUFACTURING-GCP-SHARE',maizeArea:'IND-MAIZE-AREA',maizeProduction:'IND-MAIZE-PRODUCTION',maizeYield:'IND-MAIZE-YIELD',internet:'IND-INTERNET-USE',computer:'IND-COMPUTER-USE',mainGrid:'IND-MAIN-GRID-ELECTRICITY'};
-  const FALLBACK=[
-    {geo_code:'KEN-C001',name:'Mombasa',gcp:[469299,528840,605258,670023,711088],budget:17360,expenditure:13316.23,devAbsorption:62,absorption:77,voters:641913},
-    {geo_code:'KEN-C004',name:'Tana River',gcp:[29469,35516,37693,43484,51145],budget:9177.72,expenditure:6705.90,devAbsorption:56,absorption:73,voters:141096},
-    {geo_code:'KEN-C022',name:'Kiambu',gcp:[555593,618360,695551,760998,819834],budget:23480.38,expenditure:16495.58,devAbsorption:37,absorption:70,voters:1275008},
-    {geo_code:'KEN-C023',name:'Turkana',gcp:[107455,111946,133309,155744,178441],budget:17213.59,expenditure:13548.66,devAbsorption:65,absorption:79,voters:238528},
-    {geo_code:'KEN-C032',name:'Nakuru',gcp:[479851,565879,633411,755946,771775],budget:23980.40,expenditure:15965.37,devAbsorption:42,absorption:67,voters:1054856},
-    {geo_code:'KEN-C047',name:'Nairobi City',gcp:[2685707,3001449,3453792,3834171,4105576],budget:43564.27,expenditure:33523.47,devAbsorption:29,absorption:77,voters:2415310}
-  ];
   let bootPromise=null,rows=[],mode='loading',currentCode='KEN-C032',martMeta=null;
 
   const n=value=>{const x=Number(value);return Number.isFinite(x)?x:null;};
@@ -36,7 +29,7 @@
   function rankingAllowed(m){return m?.eligibility?.ranking_allowed!==false;}
 
   function martRows(mart){
-    if(mart?.meta?.county_count!==47||!Array.isArray(mart.counties)||mart.counties.length!==47)throw new Error('Canonical CountyIQ mart does not contain exactly 47 counties.');
+    if(mart?.meta?.county_count!==47||!Array.isArray(mart.counties)||mart.counties.length!==47)throw Object.assign(new Error('Canonical CountyIQ mart does not contain exactly 47 counties.'),{kind:'incomplete'});
     martMeta=mart.meta;
     return mart.counties.map(c=>{
       const gcp=metric(c,CODES.gcp),history=(gcp?.history||[]).filter(o=>Number.isFinite(Number(o.value))).sort((a,b)=>String(a.period_start||a.period_label).localeCompare(String(b.period_start||b.period_label)));
@@ -45,7 +38,6 @@
         budget:latestValue(c,CODES.budget),expenditure:latestValue(c,CODES.expenditure),devAbsorption:latestValue(c,CODES.development),absorption:latestValue(c,CODES.absorption),voters:latestValue(c,CODES.voters)};
     }).filter(r=>r.geo_code&&r.name).sort((a,b)=>a.name.localeCompare(b.name));
   }
-  function fallbackRows(){return FALLBACK.map(r=>({...r,gcpHistory:r.gcp.map((value,i)=>({year:String(2020+i),value,observation:null}))}));}
   function latestGcp(row){return row?.gcpHistory?.at(-1)?.value??null;}
   function metricCard(label,value,context,m,badgeFallback='A'){
     // A missing observation must never be dressed up as a real one: no fake
@@ -105,13 +97,17 @@
   function renderPerformanceIndexPanel(row){const c=row.county;const pi=c?.performanceIndex;if(!pi)return'';
     const snap=pi.snapshot,decision=pi.release_decision;
     if(!snap)return'';
+    // S03 P54-03 / R-09: name the inputs and their equal-domain weights instead of calling this "development".
+    const used=pi.indicators_used||[],domainCount=new Map();
+    for(const code of used){const d=metric(c,code)?.domain||'other';domainCount.set(d,(domainCount.get(d)||0)+1);}
+    const inputs=used.map(code=>{const m=metric(c,code),d=m?.domain||'other';return `${esc(m?.label||m?.name||code)} (${esc((100/domainCount.size/domainCount.get(d)).toFixed(1))}%)`;}).join('; ');
     const plausible=decision?.snapshot_release?.plausible_weighting_scenarios||[];
     const diagnostics=plausible.map(id=>{const x=pi.scenarios?.[id];return x?`<tr><td>${esc(id.replace(/_/g,' '))}</td><td>${esc(Number(x.score).toFixed(1))}</td><td>#${esc(x.rank)} <small>diagnostic</small></td></tr>`:'';}).join('');
     const stress=decision?.extreme_stress_test?.scenario,stressRow=stress&&pi.scenarios?.[stress]?`<tr><td>${esc(stress.replace(/_/g,' '))} · stress test</td><td>${esc(Number(pi.scenarios[stress].score).toFixed(1))}</td><td>#${esc(pi.scenarios[stress].rank)} <small>diagnostic</small></td></tr>`:'';
     const longitudinal=decision?.longitudinal_release;
-    return `<section class="ciq-p05-group ciq-index-panel"><header><h3>County development snapshot <span class="ciq-beta-pill ciq-pill-published">Published snapshot</span></h3><span>P09 · latest cross-section only</span></header>
+    return `<section class="ciq-p05-group ciq-index-panel"><header><h3>Budget execution &amp; living-conditions snapshot <span class="ciq-beta-pill ciq-pill-published">Published snapshot</span></h3><span>P09 · latest cross-section only</span></header>
       <div class="ciq-fiscal"><div><small>Snapshot score</small><strong>${esc(Number(snap.score).toFixed(1))}</strong><span>0–100 · equal-domain weighting</span></div><div><small>Relative position</small><strong>${esc(snap.relative_position_label)}</strong><span>Band ${esc(snap.relative_position_band)} of 5</span></div><div><small>Weighting robustness</small><strong>${esc(snap.robustness.replace(/_/g,' '))}</strong><span>plausible rank range #${esc(snap.plausible_weighting_rank_range.min_rank)}–#${esc(snap.plausible_weighting_rank_range.max_rank)}</span></div></div>
-      <p class="ciq-peer-note"><strong>What is published:</strong> the current 0–100 snapshot and broad relative-position band. Exact ranks below are sensitivity diagnostics, not a league-table headline. The snapshot uses ${esc(pi.indicators_used.length)} currently eligible indicators and is not a comprehensive measure of every aspect of county development.</p>
+      <p class="ciq-peer-note"><strong>What is published:</strong> the current 0–100 snapshot and broad relative-position band. Exact ranks below are sensitivity diagnostics, not a league-table headline. Inputs and equal-domain weights: ${inputs}. It is not a comprehensive development index.</p>
       <table class="ciq-index-table"><thead><tr><th>Specification</th><th>Score</th><th>Exact rank status</th></tr></thead><tbody>${diagnostics}${stressRow}</tbody></table>
       <p class="ciq-peer-note"><strong>P09 snapshot gate: ${esc(decision?.snapshot_release?.decision?.toUpperCase()||'—')}.</strong> ${esc(Math.round((decision?.snapshot_release?.same_or_adjacent_share||0)*100))}% of counties remain in the same or an adjacent broad band across the two plausible full-composite weightings.</p>
       <p class="ciq-peer-note"><strong>Longitudinal composite: ${esc(longitudinal?.decision?.toUpperCase()||'—')} / withheld.</strong> ${esc(longitudinal?.reasons_if_no_go?.join(' ')||'Historical composite movement is not published.')}</p>
@@ -155,7 +151,7 @@
     if(!rows.length)return;let row=rows.find(r=>r.geo_code===code)||rows.find(r=>r.name==='Nakuru')||rows[0];currentCode=row.geo_code;
     const picker=$('#ciq-county-select');if(picker&&picker.value!==row.geo_code)picker.value=row.geo_code;
     const title=$('#ciq-county-title');if(title)title.textContent=row.name;
-    const state=$('#ciq-mode');if(state){state.className=`ciq-mode ${mode==='sample'?'sample':''}`;state.innerHTML=`<i></i><span>${mode==='production'?`Canonical CountyIQ mart · ${rows.length}-county coverage`:'Bundled source-backed fallback · reduced coverage'}</span>`;}
+    const state=$('#ciq-mode');if(state){state.className='ciq-mode';state.innerHTML=`<i></i><span>Canonical CountyIQ mart · ${rows.length}-county coverage</span>`;}
 
     const allGcp=rows.map(latestGcp),allExp=rows.map(r=>r.expenditure),allAbs=rows.map(r=>r.absorption),allDev=rows.map(r=>r.devAbsorption),allVoters=rows.map(r=>r.voters);
     const g=latestGcp(row);
@@ -180,11 +176,11 @@
     const chart=$('#ciq-trend');if(chart)chart.innerHTML=trendSvg(row)+`<p class="ciq-trend-note">Current-price GCP history from the canonical Atlas series. Economic size is context, not a performance score.</p>`;
     const c=row.county||null;
     const bench=$('#ciq-benchmarks');if(bench)bench.innerHTML=[
-      benchmark('Economic size',g,allGcp,formatKesMn,mode!=='production'||rankingAllowed(metric(c,CODES.gcp))),
-      benchmark('County expenditure',row.expenditure,allExp,formatKesMn,mode!=='production'||rankingAllowed(metric(c,CODES.expenditure))),
-      benchmark('Overall absorption',row.absorption,allAbs,formatPct,mode!=='production'||rankingAllowed(metric(c,CODES.absorption))),
-      benchmark('Development absorption',row.devAbsorption,allDev,formatPct,mode!=='production'||rankingAllowed(metric(c,CODES.development))),
-      benchmark('Registered voters',row.voters,allVoters,formatInt,mode!=='production'||rankingAllowed(metric(c,CODES.voters)))
+      benchmark('Economic size',g,allGcp,formatKesMn,rankingAllowed(metric(c,CODES.gcp))),
+      benchmark('County expenditure',row.expenditure,allExp,formatKesMn,rankingAllowed(metric(c,CODES.expenditure))),
+      benchmark('Overall absorption',row.absorption,allAbs,formatPct,rankingAllowed(metric(c,CODES.absorption))),
+      benchmark('Development absorption',row.devAbsorption,allDev,formatPct,rankingAllowed(metric(c,CODES.development))),
+      benchmark('Registered voters',row.voters,allVoters,formatInt,rankingAllowed(metric(c,CODES.voters)))
     ].join('');
     const fiscal=$('#ciq-fiscal'),fiscalInsights=$('#ciq-fiscal-insights'),fiscalHistory=$('#ciq-fiscal-history'),denominator=$('#ciq-denominator');if(mode==='production'&&row.fiscal){const latest=row.fiscal.history?.at(-1);if(fiscal)fiscal.innerHTML=`<div><small>${esc(latest?.fiscal_year||'Latest')} budget</small><strong>${esc(formatKesMn(latest?.budget?.value))}</strong></div><div><small>${esc(latest?.fiscal_year||'Latest')} expenditure</small><strong>${esc(formatKesMn(latest?.expenditure?.value))}</strong></div><div><small>Overall absorption</small><strong>${esc(formatPct(latest?.overall_absorption?.value))}</strong></div><div><small>Development absorption</small><strong>${esc(formatPct(latest?.development_absorption?.value))}</strong></div>`;if(fiscalInsights)fiscalInsights.innerHTML=renderFiscalInsights(row.fiscal);if(fiscalHistory)fiscalHistory.innerHTML=renderFiscalHistory(row);if(denominator)denominator.innerHTML=renderDenominator(row.fiscal);}else{if(fiscal)fiscal.innerHTML=`<div><small>FY2024/25 budget</small><strong>${esc(formatKesMn(row.budget))}</strong></div><div><small>FY2024/25 expenditure</small><strong>${esc(formatKesMn(row.expenditure))}</strong></div><div><small>Overall absorption</small><strong>${esc(formatPct(row.absorption))}</strong></div><div><small>Development absorption</small><strong>${esc(formatPct(row.devAbsorption))}</strong></div>`;if(fiscalInsights)fiscalInsights.innerHTML='';if(fiscalHistory)fiscalHistory.innerHTML='<div class="source-note">Twelve-year fiscal history requires the canonical CountyIQ mart.</div>';if(denominator)denominator.innerHTML='<strong>Per-capita measures unavailable in fallback mode.</strong>'; }
     const socialRoot=$('#ciq-social');if(socialRoot) socialRoot.innerHTML=mode==='production'?renderSocial(row):'<div class="source-note">Health and living-standards outcomes require the canonical CountyIQ mart.</div>';
@@ -192,28 +188,50 @@
   }
 
   function wirePicker(){const picker=$('#ciq-county-select');if(!picker)return;picker.innerHTML=rows.map(r=>`<option value="${esc(r.geo_code)}">${esc(r.name)}</option>`).join('');picker.onchange=()=>render(picker.value);}
-  function renderFailure(message){
+  // Typed load failure (minimal P45-05 slice; the shared error taxonomy is S06).
+  const FAILURE={
+    offline:'You appear to be offline. CountyIQ needs its county data file to load.',
+    http:'The county data file could not be fetched from the server.',
+    invalid:'The county data file was received but could not be read.',
+    incomplete:'The county data file is incomplete, so no county figures or rankings are shown.',
+    unavailable:'The Atlas data loader did not start.'
+  };
+  function classifyFailure(error){
+    const msg=String(error?.message||error||'');
+    if(error?.kind&&FAILURE[error.kind])return error.kind;
+    if(typeof navigator!=='undefined'&&navigator.onLine===false)return 'offline';
+    if(/\(\d{3}\)/.test(msg))return 'http';
+    if(error instanceof SyntaxError||/JSON|Unexpected token|parse/i.test(msg))return 'invalid';
+    if(/47 count/i.test(msg))return 'incomplete';
+    if(/loader/i.test(msg))return 'unavailable';
+    return error instanceof TypeError?'offline':'http';
+  }
+  function renderFailure(error){
+    const kind=classifyFailure(error);mode='error';rows=[];
+    const root=$('#countyiq-view');if(root){root.dataset.countyiqState='error';root.dataset.countyiqError=kind;}
     const state=$('#ciq-mode');if(state){state.className='ciq-mode error';state.innerHTML='<i></i><span>CountyIQ data unavailable</span>';}
-    const metrics=$('#ciq-metrics');if(metrics)metrics.innerHTML=`<div class="ciq-error" style="grid-column:1/-1"><strong>CountyIQ could not initialize.</strong><br>${esc(message)} The rest of Kenya Data Atlas remains available.</div>`;
+    const metrics=$('#ciq-metrics');if(metrics){
+      metrics.innerHTML=`<div class="ciq-error" role="alert" data-error-kind="${esc(kind)}" style="grid-column:1/-1"><strong>CountyIQ could not load.</strong><br>${esc(FAILURE[kind])} No county figures or rankings are shown. The rest of Kenya Data Atlas remains available.<br><button type="button" class="ciq-retry" data-ciq-retry>Try again</button></div>`;
+      metrics.querySelector('[data-ciq-retry]')?.addEventListener('click',()=>{KDA?.clear?.(MART);bootPromise=null;mode='loading';boot();},{once:true});
+    }
   }
 
   async function boot(){
     if(bootPromise)return bootPromise;
     bootPromise=(async()=>{
       try{
-        if(!KDA)throw new Error('Shared Atlas loader is unavailable.');
+        if(!KDA)throw Object.assign(new Error('Shared Atlas loader is unavailable.'),{kind:'unavailable'});
         const mart=await KDA.fetchJson(MART,{required:true});
         rows=martRows(mart);
-        if(rows.length!==47)throw new Error(`Expected 47 county rows; received ${rows.length}.`);
+        if(rows.length!==47)throw Object.assign(new Error(`Expected 47 county rows; received ${rows.length}.`),{kind:'incomplete'});
         mode='production';
       }catch(error){
         console.warn('CountyIQ integrated view:',error?.message||error);
-        rows=fallbackRows();mode='sample';martMeta=null;
+        martMeta=null;renderFailure(error);return null;
       }
-      if(!rows.length){renderFailure('No county rows are available.');return null;}
       wirePicker();render(currentCode);const root=$('#countyiq-view');if(root)root.dataset.countyiqState=mode;
       return window.KDACountyIQ;
-    })().catch(error=>{renderFailure(error?.message||String(error));return null;});
+    })().catch(error=>{renderFailure(error);return null;});
     return bootPromise;
   }
 
