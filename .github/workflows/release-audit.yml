@@ -18,20 +18,18 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Determine browser audit scope
         id: scope
         shell: bash
         env:
           EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           full=true
           if [[ "$EVENT" == pull_request ]]; then
-            git diff --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/kda-audit-paths"
+            git diff --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/kda-audit-paths"
             full=false
             while IFS= read -r -d '' file; do
               case "$file" in
@@ -41,6 +39,9 @@ jobs:
             done < "$RUNNER_TEMP/kda-audit-paths"
           fi
           echo "full=$full" >> "$GITHUB_OUTPUT"
+          # Pull requests run Chromium only; main and manual release candidates run Chromium, Firefox and WebKit.
+          browsers="chromium firefox webkit"; [[ "$EVENT" == pull_request ]] && browsers="chromium"
+          echo "browsers=$browsers" >> "$GITHUB_OUTPUT"
           if [[ "$full" == false ]]; then
             echo 'Browser and Lighthouse checks deferred: documentation-only PR; full audit required on main or manual release candidate.' >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -84,21 +85,23 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ubuntu-24.04-${{ runner.arch }}-p16-${{ hashFiles('tools/p16-audit/package-lock.json') }}
+          key: ubuntu-24.04-${{ runner.arch }}-p16-${{ steps.scope.outputs.browsers }}-${{ hashFiles('tools/p16-audit/package-lock.json') }}
 
       - name: Install Playwright system dependencies
         if: steps.scope.outputs.full == 'true'
-        run: npx playwright install-deps chromium firefox webkit
+        run: npx playwright install-deps ${{ steps.scope.outputs.browsers }}
 
       - name: Install Chromium Firefox and WebKit
         if: steps.scope.outputs.full == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install chromium firefox webkit
+        run: npx playwright install ${{ steps.scope.outputs.browsers }}
 
       - name: Deterministic P16 static and internal-link gates
         run: npm run p16:static
 
-      - name: Chromium Firefox WebKit smoke and axe audit
+      - name: Browser smoke and axe audit (Chromium on PRs; all three on main)
         if: steps.scope.outputs.full == 'true'
+        env:
+          KDA_BROWSERS: ${{ steps.scope.outputs.browsers }}
         run: npm run p16:browser
 
       - name: Lighthouse cold-load budgets

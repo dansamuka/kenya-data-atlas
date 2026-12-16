@@ -50,34 +50,8 @@ test('rankings charts default to readable three-letter county labels with intera
   await expect(devPlot.locator('.kda-development-pin')).toContainText('You are here');
   await expect(devPlot.locator('.kda-development-pin')).toContainText(devCounty);
 
-  const indicatorTab=page.locator('[data-ri-tab="indicator"]');
-  await indicatorTab.click();
-  const distribution=page.locator('#v2-indicator-distribution');
-  await expect(distribution).toBeVisible({timeout:10000});
-  await expect.poll(()=>distribution.locator('.ri-indicator-dot.kda-acronym-default').count(),{timeout:10000}).toBeGreaterThanOrEqual(40);
-  const indBox=await distribution.locator('.ri-indicator-plot').boundingBox();
-  expect(indBox?.height||0).toBeGreaterThanOrEqual(220);
-
-  const indDots=distribution.locator('.ri-indicator-dot');
-  const indLabels=distribution.locator('.ri-indicator-dot .ri-indicator-label');
-  const dotCount=await indDots.count();
-  expect(dotCount).toBeGreaterThanOrEqual(40);
-  expect(await indLabels.count()).toBe(dotCount);
-  for(const label of await indLabels.allTextContents())expect(label).toMatch(/^[A-Z]{3}$/);
-  const visibleInd=await indLabels.evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length);
-  expect(visibleInd).toBe(dotCount);
-  expect(await distribution.locator('.ri-indicator-dot > .sr-only').count()).toBe(0);
-
-  const target=distribution.locator('.ri-indicator-dot:not([disabled])').nth(5);
-  const geo=await target.getAttribute('data-ri-indicator-geo');
-  const fullName=(await target.getAttribute('aria-label')||'').split(' · ')[0].split(',')[0].trim();
-  expect(geo).toBeTruthy();expect(fullName).toBeTruthy();
-  await target.hover();
-  await expect(distribution.locator('.kda-rank-hover-card')).toContainText(fullName);
-  await target.click();
-  await expect(page).toHaveURL(new RegExp(`pinned=${String(geo).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`));
-  await expect(distribution.locator('.ri-indicator-pin')).toContainText('You are here');
-  await expect(page.locator(`#ri-indicator-body tr[data-ri-geo="${geo}"]`)).toHaveClass(/ri-indicator-pinned/);
+  // Indicator-distribution labels, hover and pinning are covered once, from a clean page, in
+  // rankings-indicator-context.spec.mjs.
   expect(uncaught,'uncaught runtime errors').toEqual([]);
 });
 

@@ -23,8 +23,6 @@ on:
       - data/p23/form34b-source-index-contract.json
       - data/p23/form34b-extraction-contract.json
       - data/p23/constituency-turnout-readiness-contract.json
-      - data/indicators/registry/series.json
-      - data/indicators/registry/observations.json
   push:
     branches: [main]
     paths:
@@ -48,8 +46,6 @@ on:
       - data/p23/form34b-source-index-contract.json
       - data/p23/form34b-extraction-contract.json
       - data/p23/constituency-turnout-readiness-contract.json
-      - data/indicators/registry/series.json
-      - data/indicators/registry/observations.json
   workflow_dispatch:
 
 permissions:

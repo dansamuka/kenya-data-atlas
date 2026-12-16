@@ -20,20 +20,18 @@ jobs:
       - name: Check out candidate
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Determine terminal rehearsal scope
         id: scope
         shell: bash
         env:
           EVENT: ${{ github.event_name }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           full=true
           if [[ "$EVENT" == pull_request ]]; then
-            git diff --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/kda-rehearsal-paths"
+            git diff --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/kda-rehearsal-paths"
             full=false
             while IFS= read -r -d '' file; do
               case "$file" in

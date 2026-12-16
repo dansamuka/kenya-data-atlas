@@ -7,6 +7,11 @@ on:
       - 'data/p23/**'
       - '.github/workflows/p23-cycle2-109way-promotion-review.yml'
   pull_request:
+    paths:
+      - 'data/p23/**'
+      - 'scripts/p23/**'
+      - 'tests/p23/**'
+      - '.github/workflows/p23-cycle2-109way-promotion-review.yml'
   workflow_dispatch:
 
 jobs:
