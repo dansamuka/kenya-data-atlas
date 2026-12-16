@@ -53,6 +53,7 @@ function gapFor(code, name, metric, unitCode) {
     indicator_name: name,
     formula: `county_value − ${benchmark.source}_median`,
     benchmark_source: benchmark.source,
+    benchmark_label: benchmark.label,
     benchmark_selection_rule: 'peer-group (population-quartile) median preferred; national median used only if no peer median is available',
     period: metric.latest.period_label,
     unit_code: unitCode,
@@ -161,7 +162,7 @@ function strengthSentence(g, ranking) {
   const dir = g.county_value > g.benchmark_value ? 'higher' : g.county_value < g.benchmark_value ? 'lower' : 'equal to';
   const peer = ranking.peer_group ? `peer-group (tier ${ranking.peer_group.tier})` : 'national';
   const pct = ranking.peer_group?.percentile ?? ranking.percentile;
-  return `${g.indicator_name}: ${fmt(g.county_value)}${unitSuffix(g.unit_code)} in ${g.period}, ${ordinal(pct)} percentile within the ${peer} — ${dir} than the ${g.benchmark_source} median of ${fmt(g.benchmark_value)}${unitSuffix(g.unit_code)}.`;
+  return `${g.indicator_name}: ${fmt(g.county_value)}${unitSuffix(g.unit_code)} in ${g.period}, ${ordinal(pct)} percentile within the ${peer} — ${dir} than the ${g.benchmark_label ?? `${g.benchmark_source} median`} of ${fmt(g.benchmark_value)}${unitSuffix(g.unit_code)}.`;
 }
 function changeUnitSuffix(unitCode) {
   if (unitCode === 'percent') return ' percentage points'; // a change in a rate is pp, not %, to avoid relative/absolute ambiguity

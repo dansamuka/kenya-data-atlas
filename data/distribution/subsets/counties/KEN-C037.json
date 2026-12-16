@@ -436,9 +436,9 @@
     },
     "strengths_and_gaps": {
       "working_well": [
-        "County budget absorption rate: 81% in FY 2024/25, 91st percentile within the peer-group (tier 4) — higher than the peer_group median of 75%.",
-        "Development budget absorption rate: 60% in FY 2024/25, 82nd percentile within the peer-group (tier 4) — higher than the peer_group median of 57%.",
-        "Population age 3+ at school or learning institution: 49.7% in 2019 census, 91st percentile within the peer-group (tier 4) — higher than the peer_group median of 43.5%."
+        "County budget absorption rate: 81% in FY 2024/25, 91st percentile within the peer-group (tier 4) — higher than the peer-group (tier 4) median of 75%.",
+        "Development budget absorption rate: 60% in FY 2024/25, 82nd percentile within the peer-group (tier 4) — higher than the peer-group (tier 4) median of 57%.",
+        "Population age 3+ at school or learning institution: 49.7% in 2019 census, 91st percentile within the peer-group (tier 4) — higher than the peer-group (tier 4) median of 43.5%."
       ],
       "needs_attention": [],
       "what_changed": [
