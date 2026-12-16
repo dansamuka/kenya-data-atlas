@@ -16,23 +16,17 @@ async function trackErrors(page) {
   return errors;
 }
 
-test('P45-07: a malformed URL does not wedge navigation', async ({ page }) => {
+// One test covers both paths: opening a malformed URL directly, and hitting one mid-session.
+test('P45-07: a malformed URL renders, recovers and does not wedge navigation', async ({ page }) => {
   const errors = await trackErrors(page);
-  await page.goto('/#/rankings', { waitUntil: 'domcontentloaded' });
+  await page.goto('/#/data/%E0%A4%A', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'data');
+  await page.evaluate(() => { location.hash = '#/rankings'; });
   await expect(page.locator('body')).toHaveAttribute('data-view', 'rankings');
   await page.evaluate(() => { location.hash = '#/data/%E0%A4%A'; });
   await page.waitForTimeout(500);
   await page.evaluate(() => { location.hash = '#/compare'; });
   await expect(page.locator('body')).toHaveAttribute('data-view', 'compare');
   await expect(page.locator('[data-view="compare"]:not([hidden])').first()).toBeVisible();
-  expect(errors.filter(m => /URI malformed|URIError/.test(m))).toEqual([]);
-});
-
-test('P45-07: opening a malformed URL directly still renders and recovers', async ({ page }) => {
-  const errors = await trackErrors(page);
-  await page.goto('/#/data/%E0%A4%A', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('body')).toHaveAttribute('data-view', 'data');
-  await page.evaluate(() => { location.hash = '#/compare'; });
-  await expect(page.locator('body')).toHaveAttribute('data-view', 'compare');
   expect(errors.filter(m => /URI malformed|URIError/.test(m))).toEqual([]);
 });
