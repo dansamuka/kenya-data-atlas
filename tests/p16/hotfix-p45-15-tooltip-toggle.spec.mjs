@@ -13,8 +13,10 @@ test('P45-15: an open tooltip closes when the route changes', async ({ page }) =
   await page.goto('/#/rankings', { waitUntil: 'domcontentloaded' });
   const target = page.locator('main [data-view="rankings"] [data-v2-tooltip]:visible').first();
   await expect(target).toBeVisible({ timeout: 20_000 });
-  // Open it from the keyboard (focus), as a pointer leaving would close it anyway.
-  await target.evaluate(el => { if (!el.hasAttribute('tabindex') && el.tabIndex < 0) el.setAttribute('tabindex', '0'); el.focus(); });
+  // Open it through the focusin handler the keyboard path uses. A bubbling focusin is dispatched directly
+  // because headless Firefox does not deliver focus events from el.focus() to an unfocused window, and a
+  // real hover would let the pointer close the tip and hide the bug.
+  await target.evaluate(el => el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })));
   const tip = page.locator('#kda-v2-tooltip');
   await expect(tip).toBeVisible();
   const staleText = await tip.innerText();
