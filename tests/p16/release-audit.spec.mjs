@@ -22,16 +22,19 @@ async function openRoute(page, route) {
   expect(uncaught, `uncaught runtime errors on ${route.name}`).toEqual([]);
 }
 
-for (const route of routes) {
-  test(`critical route: ${route.name}`, async ({ page }) => {
+// One test, one browser context: each route is still a cold load (about:blank in between), but the
+// suite no longer pays eight context start-ups per browser for the same smoke check.
+test('critical routes load cold without runtime errors', async ({ page }) => {
+  for (const route of routes) {
+    await page.goto('about:blank');
     await openRoute(page, route);
     if (route.view !== 'home') {
-      await expect(page.locator(`[data-view="${route.view}"]:not([hidden])`).first()).toBeVisible();
+      await expect(page.locator(`[data-view="${route.view}"]:not([hidden])`).first(), route.name).toBeVisible();
     } else {
-      await expect(page.locator('.hero:not([hidden])')).toBeVisible();
+      await expect(page.locator('.hero:not([hidden])'), route.name).toBeVisible();
     }
-  });
-}
+  }
+});
 
 test('WCAG 2.2 AA automated critical-impact gate', async ({ page }) => {
   for (const route of [routes[0], routes[3], routes[7]]) {

@@ -13,8 +13,23 @@ test('indicator rankings expose published distribution and pinned-county context
 
   const distribution=page.locator('#v2-indicator-distribution');
   await expect(distribution).toBeVisible({timeout:10000});
+  // Legibility: every county dot carries a visible three-letter label by default, the plot is tall enough
+  // to read, and hovering a dot shows the full county name (moved from rankings-legibility.spec.mjs).
+  await expect.poll(()=>distribution.locator('.ri-indicator-dot.kda-acronym-default').count(),{timeout:10000}).toBeGreaterThanOrEqual(40);
+  expect((await distribution.locator('.ri-indicator-plot').boundingBox())?.height||0).toBeGreaterThanOrEqual(220);
+  const allDots=distribution.locator('.ri-indicator-dot'),labels=distribution.locator('.ri-indicator-dot .ri-indicator-label');
+  const dotCount=await allDots.count();
+  expect(await labels.count()).toBe(dotCount);
+  for(const label of await labels.allTextContents())expect(label).toMatch(/^[A-Z]{3}$/);
+  expect(await labels.evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length)).toBe(dotCount);
+  expect(await distribution.locator('.ri-indicator-dot > .sr-only').count()).toBe(0);
+
   const dots=distribution.locator('.ri-indicator-dot:not([disabled])');
   expect(await dots.count()).toBeGreaterThan(1);
+  const hoverTarget=dots.nth(5),fullName=(await hoverTarget.getAttribute('aria-label')||'').split(' · ')[0].split(',')[0].trim();
+  expect(fullName).toBeTruthy();
+  await hoverTarget.hover();
+  await expect(distribution.locator('.kda-rank-hover-card')).toContainText(fullName);
 
   const first=dots.first();
   const geo=await first.getAttribute('data-ri-indicator-geo');

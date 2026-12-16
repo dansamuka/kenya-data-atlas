@@ -18,7 +18,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+
+      - name: Fetch the pinned commits the frozen-input check reads (not full history)
+        run: git fetch --no-tags --depth=1 origin c1994b049ebdf21444cba942e6f7c633a8cffe1d 6113760142b8e8c69a36551df6ad84a57d8d4e7c
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

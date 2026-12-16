@@ -24,9 +24,10 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 20_000
   },
+  // KDA_BROWSERS=chromium limits a run to Chromium (pull requests); unset runs all three (main, releases).
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
     { name: 'webkit', use: { browserName: 'webkit' } }
-  ]
+  ].filter(p => !process.env.KDA_BROWSERS || process.env.KDA_BROWSERS.split(/[\s,]+/).includes(p.name))
 });

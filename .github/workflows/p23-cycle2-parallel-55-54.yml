@@ -8,6 +8,11 @@ on:
       - '.github/workflows/p23-cycle2-parallel-55-54.yml'
       - 'data/p23/p23-cycle2-parallel-55-54-trigger.txt'
   pull_request:
+    paths:
+      - 'data/p23/**'
+      - 'scripts/p23/**'
+      - 'tests/p23/**'
+      - '.github/workflows/p23-cycle2-parallel-55-54.yml'
   workflow_dispatch:
 
 jobs:
