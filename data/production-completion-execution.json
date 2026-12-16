@@ -207,8 +207,29 @@
       ],
       "output": "Actual demand report, workflow/alert evidence, stabilization status; default-off opportunity notice and scope decision",
       "acceptance": "At least five named real users across required groups, ten questions; scheduled run and alert delivery verified; hotfixes approved and smoke-tested on authorized staging/candidate; public deployment requiring independent review deferred to S25; npm test green on main. Pending interviews remain pending, not invented. No stale active opportunity claims. No dependent release if demand decision or operational evidence is missing; safe hotfixes may proceed under existing approval.",
-      "status": "planned",
-      "evidence": []
+      "status": "IN_PROGRESS",
+      "evidence": [
+        {
+          "date": "2026-12-16",
+          "status": "IN_PROGRESS",
+          "scope": "P59-08: kda-status had no scheduled run since 2026-11-27 (none after re-enable on 2026-12-15); World Bank quarterly last scheduled run 2026-10-01 failed on a since-fixed step, manual run on main started 2026-12-16. Watchdog with owner-assigned alert issue in #302"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "IN_PROGRESS",
+          "scope": "P56-06 / P56-01: Opportunity Finder default-off with explanation and archive access, programmes removed from search, validator requires owner and cycle to re-offer (#303)"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "DEFERRED_TO_FINAL_GATE",
+          "scope": "P43-10 demand report: 0 of 5 required interviews recorded; nothing invented; deferred to FHG-001 under spec v1.6, default: approved Tier 0-2 scope, Tier 3 deferred",
+          "path": "docs/production/S04-DEMAND-REPORT.md"
+        },
+        {
+          "status": "DEFERRED_TO_FINAL_GATE",
+          "scope": "P43-07 scope ratification deferred to FHG-002; npm test green on main and hotfix smoke recorded at S04 closure"
+        }
+      ]
     },
     {
       "id": "S05",
