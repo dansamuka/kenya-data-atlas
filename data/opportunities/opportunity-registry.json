@@ -20,6 +20,13 @@
       "rule": "A programme may be labelled live only when an official primary source currently exposes an application, registration or active product surface. Live records require verified_at and next_review_at. Amounts, fees, rates and deadlines are displayed only when a cited primary source supports the claim.",
       "stale_rule": "If next_review_at is in the past, the public UI must downgrade the record to review_due and must not present it as currently live until re-verified."
     },
+    "offering": {
+      "offered": false,
+      "owner": null,
+      "refresh_cycle_days": null,
+      "decided": "2026-12-16",
+      "reason": "Programme records were last verified on 2026-08-30 and every review fell due on 2026-09-30. Under R-22 the Opportunity Finder is not offered until it has a named refresh owner and refresh cycle; records stay available as an archive."
+    },
     "matching_policy": {
       "version": "P14-match-v1",
       "gap_match": "A programme with relevance.mode=gap is relevant when the selected county has an unfavourable P07 gap whose indicator_code appears in trigger_indicators.",

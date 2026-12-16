@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - 'scripts/status/**'
+      - 'scripts/ops/**'
       - 'package.json'
       - 'data/project-roadmap.json'
       - 'data/data-completion-roadmap.json'
@@ -73,6 +74,46 @@ jobs:
             --json "$RUNNER_TEMP/kda-status/status.json"
           cat "$RUNNER_TEMP/kda-status/status.md" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check scheduled workflows actually run (S04 P59-08)
+        id: schedules
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/ops/validate-check-schedules.mjs
+          node scripts/ops/check-schedules.mjs --json "$RUNNER_TEMP/kda-status/schedules.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Raise or clear the scheduled-workflow alert
+        if: github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          SCHEDULES_JSON: ${{ runner.temp }}/kda-status/schedules.json
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync(process.env.SCHEDULES_JSON, 'utf8'));
+            const title = 'Scheduled workflow alert';
+            const { owner, repo } = context.repo;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: 'ops-alert', per_page: 20 })).data.find(i => i.title === title);
+            const bad = report.results.filter(r => r.problems.length);
+            if (!bad.length) {
+              if (open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `All ${report.checked} scheduled workflows are healthy as of ${report.checked_at}. Closing.` });
+                await github.rest.issues.update({ owner, repo, issue_number: open.number, state: 'closed' });
+              }
+              return;
+            }
+            const body = [
+              `Checked ${report.checked_at} by ${context.workflow} (${context.eventName}). A schedule that is disabled, overdue or failing does not refresh the Atlas.`,
+              '',
+              '| Workflow | State | Last scheduled run | Problem |',
+              '|---|---|---|---|',
+              ...bad.map(r => `| \`${r.workflow}\` | ${r.state} | ${r.last_scheduled_run ? `[${r.last_scheduled_run.created_at.slice(0, 10)}](${r.last_scheduled_run.url}) ${r.last_scheduled_run.conclusion || ''}` : 'none'} | ${r.problems.join('; ')} |`),
+              '',
+              'Re-enable a disabled workflow under Actions, or run it manually, then this issue closes on the next healthy check.'
+            ].join('\n');
+            if (open) await github.rest.issues.update({ owner, repo, issue_number: open.number, body });
+            else await github.rest.issues.create({ owner, repo, title, body, labels: ['ops-alert'], assignees: [owner] });
+
       - name: Upload status artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -80,6 +121,7 @@ jobs:
           path: |
             ${{ runner.temp }}/kda-status/status.md
             ${{ runner.temp }}/kda-status/status.json
+            ${{ runner.temp }}/kda-status/schedules.json
           if-no-files-found: error
           retention-days: 30
 

@@ -14,7 +14,7 @@
     {kind:'page',label:'Compare places',sub:'Compare county indicators side by side',route:'#/compare',keywords:'compare county places metrics life elsewhere'},
     {kind:'page',label:'Series Explorer',sub:'Time series, observations and sources',route:'#/series/KDA-CPI-YOY-KEN',keywords:'series history observations trend time data'},
     {kind:'page',label:'Data & sources',sub:'Dataset catalogue and downloadable registries',route:'#/data',keywords:'data sources catalogue datasets download csv api registry'},
-    {kind:'page',label:'County Rankings & Insights',sub:'Rankings, development snapshot and fiscal delivery',route:'#/rankings',keywords:'rankings insights development fiscal delivery strengths gaps recognition'},
+    {kind:'page',label:'County Rankings & Insights',sub:'Rankings, execution & living-conditions snapshot and fiscal delivery',route:'#/rankings',keywords:'rankings insights development fiscal delivery strengths gaps recognition'},
     {kind:'page',label:'CountyIQ',sub:'County context, evidence, opportunities and fiscal history',route:'#/countyiq',keywords:'countyiq county intelligence evidence documents opportunities fiscal health education agriculture connectivity'}
   ];
 
@@ -51,7 +51,7 @@
         KDA.fetchJson('data/opportunities/opportunity-registry.json',{required:false})
       ]);
       for(const county of evidence?.counties||[])for(const d of county.documents||[])rows.push({kind:'evidence',label:d.title,sub:`Official evidence · ${county.county_name} · ${d.publisher||''}`,route:'#/countyiq',countyCode:county.geo_code,searchText:d.title,keywords:`${d.family||''} ${d.period||''} ${d.publisher||''} ${county.county_name||''}`});
-      for(const p of opps?.programmes||[])rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
+      for(const p of (opps?.meta?.offering?.offered===false?[]:opps?.programmes||[]))rows.push({kind:'opportunity',label:p.name,sub:`Opportunity · ${p.provider||''}`,route:'#/countyiq',keywords:`${p.opportunity_type||''} ${(p.beneficiaries||[]).join(' ')} ${p.terms_note||''} ${p.window_note||''}`});
       return rows;
     })().catch(error=>{console.warn('Atlas search index:',error?.message||error);return pages;});
     return indexPromise;

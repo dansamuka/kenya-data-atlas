@@ -67,6 +67,15 @@ jobs:
       - name: Validate geography, catalogue, indicators and sprint releases
         run: node scripts/ci/run-all-validators.mjs
 
+      - name: Public artifact allowlist regression and staging
+        run: |
+          node scripts/p17/build-public-artifact.mjs --self-test
+          node scripts/p17/build-public-artifact.mjs "$RUNNER_TEMP/kda-public-test"
+          test ! -e "$RUNNER_TEMP/kda-public-test/.git"
+          test ! -e "$RUNNER_TEMP/kda-public-test/scripts"
+          test ! -e "$RUNNER_TEMP/kda-public-test/data/raw"
+          test ! -e "$RUNNER_TEMP/kda-public-test/docs/production"
+
       - name: Checksum mutation regression (S02)
         run: node scripts/ci/checksum-mutation-test.mjs
 

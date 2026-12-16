@@ -18,6 +18,13 @@ try{
   assert(registry.programmes.length>=6,'programme registry too small for Beta');
   assert((mart.counties||[]).length===47,'CountyIQ mart must contain 47 counties');
 
+  const offering=registry.meta?.offering;
+  assert(offering&&typeof offering.offered==='boolean'&&offering.reason,'registry must record whether the Opportunity Finder is offered and why (S04 P56-06)');
+  if(offering.offered){
+    assert(offering.owner&&Number(offering.refresh_cycle_days)>0,'an offered Opportunity Finder needs a refresh owner and cycle (R-22)');
+    const today=new Date().toISOString().slice(0,10);
+    assert(registry.programmes.some(p=>p.status==='live'&&p.next_review_at>=today),'an offered Opportunity Finder needs at least one live record inside its review window');
+  }
   const ids=new Set(),urls=new Set();
   for(const p of registry.programmes){
     assert(!ids.has(p.id),`duplicate id ${p.id}`);ids.add(p.id);

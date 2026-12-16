@@ -1,0 +1,109 @@
+name: Deploy site to GitHub Pages
+
+# Separates "merged" from "published" (spec v1.4, G8; owner decision 2026-12-15).
+# Activation at S25/P60 only, after independent review and explicit owner release authorization:
+# Owner decision 2026-12-16: required human reviewers are configured at final certification,
+# not during S01-S24. Until then no production publication is authorized.
+#   1. Settings -> Environments -> github-pages -> Required reviewers: the accountable maintainer.
+#   2. Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# Until step 2 is done, Pages keeps deploying from the main branch and this workflow only
+# reports that it is inactive, so it never double-deploys.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  mode:
+    runs-on: ubuntu-24.04
+    outputs:
+      actions_source: ${{ steps.mode.outputs.actions_source }}
+    steps:
+      - name: Read the Pages build source
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)"
+          echo "Pages build_type: ${build_type}"
+          if [[ "$build_type" == workflow ]]; then
+            echo "actions_source=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$build_type" == legacy ]]; then
+            echo "actions_source=false" >> "$GITHUB_OUTPUT"
+            echo "Pages still deploys from the branch (build_type=${build_type}); approval-gated deploy inactive. See the header of this workflow to activate it." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::Unrecognized Pages build source: $build_type"
+            exit 1
+          fi
+
+  validate-candidate:
+    needs: mode
+    if: needs.mode.outputs.actions_source == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Require exact main SHA validation and release audit
+        uses: actions/github-script@v7
+        with:
+          script: |
+            if (context.ref !== 'refs/heads/main') throw new Error('Only main may be deployed');
+            const { owner, repo } = context.repo;
+            const sha = context.sha;
+            const required = ['validate.yml', 'release-audit.yml'];
+            for (let attempt = 0; attempt < 400; attempt++) {
+              const states = [];
+              for (const workflow_id of required) {
+                const runs = await github.paginate(github.rest.actions.listWorkflowRuns, {
+                  owner, repo, workflow_id, head_sha: sha, branch: 'main', event: 'push', per_page: 100
+                });
+                const latest = runs.filter(r => r.head_sha === sha && r.head_branch === 'main' && r.event === 'push')
+                  .sort((a, b) => b.id - a.id)[0];
+                states.push(latest);
+                core.info(workflow_id + ': ' + (latest ? latest.status + '/' + latest.conclusion : 'missing'));
+                if (latest?.status === 'completed' && latest.conclusion !== 'success') {
+                  throw new Error(workflow_id + ' did not pass for ' + sha);
+                }
+              }
+              if (states.every(r => r?.status === 'completed' && r.conclusion === 'success')) return;
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            throw new Error('Timed out waiting for exact-SHA gates: ' + sha);
+
+  deploy:
+    needs: [mode, validate-candidate]
+    if: needs.mode.outputs.actions_source == 'true'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Test and stage public artifact
+        run: |
+          node scripts/p17/build-public-artifact.mjs --self-test
+          node scripts/p17/build-public-artifact.mjs "$RUNNER_TEMP/kda-public"
+      - name: Record release fingerprint (P43-02 / P46-06)
+        run: |
+          set -euo pipefail
+          printf '{"commit":"%s","deployed_by":"pages-deploy.yml","run_id":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/kda-public/release-fingerprint.json"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/kda-public
+      - id: deployment
+        uses: actions/deploy-pages@v4

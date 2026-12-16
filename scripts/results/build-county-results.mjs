@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIRECTION_RULES } from '../policy/indicator-policy.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -9,6 +10,31 @@ const mart=read('data/countyiq/county-summary.json');
 const evidence=read('data/evidence/county-documents.json');
 const counties=mart.counties||[];
 if(counties.length!==47)throw new Error(`Results release requires 47 CountyIQ counties, found ${counties.length}`);
+
+// S03 P54-03 / R-09: the P08 snapshot measures budget execution and four household conditions, not
+// "development". Publish it under that name, with its inputs and primary weights, and only for counties
+// with every input (pre-declared minimum coverage; a county below it is withheld, never scored as zero).
+const SNAPSHOT_LABEL='Budget execution & living-conditions snapshot';
+const DOMAIN_LABEL={fiscal:'Budget execution',living:'Living standards',education:'Education',economic:'Economic'};
+const snapshotInputs=(()=>{
+  const ref=counties.find(c=>c.performanceIndex?.indicators_used?.length);if(!ref)return [];
+  const codes=ref.performanceIndex.indicators_used,byDomain=new Map();
+  for(const code of codes){const d=ref.metrics?.[code]?.domain||'other';byDomain.set(d,(byDomain.get(d)||0)+1);}
+  return codes.map(code=>{const m=ref.metrics?.[code]||{},d=m.domain||'other';return{
+    indicator_code:code,name:m.label||m.name||code,domain:d,domain_label:DOMAIN_LABEL[d]||d,
+    weight:Number((1/byDomain.size/byDomain.get(d)).toFixed(4)),higher_is_better:DIRECTION_RULES[code]?.higher_is_better!==false};});
+})();
+const SNAPSHOT_MIN_INPUTS=snapshotInputs.length;
+const snapshotMethod={
+  label:SNAPSHOT_LABEL,
+  measures:'Budget execution (overall and development absorption) plus rent burden, school attendance and labour-force participation. It is not a comprehensive development index.',
+  primary_weighting:'equal_domain',
+  weighting_note:'Each domain counts equally; inputs share their domain\'s weight. Two alternative weightings are published as sensitivity diagnostics.',
+  minimum_inputs:SNAPSHOT_MIN_INPUTS,
+  minimum_rule:`A county is scored only when all ${SNAPSHOT_MIN_INPUTS} inputs are published for it; otherwise it is shown as withheld.`,
+  inputs:snapshotInputs
+};
+const snapshotComplete=c=>snapshotInputs.length>0&&snapshotInputs.every(i=>(c.performanceIndex?.indicators_used||[]).includes(i.indicator_code));
 
 const evidenceRows=Array.isArray(evidence)?evidence:Array.isArray(evidence.records)?evidence.records:Array.isArray(evidence.counties)?evidence.counties.flatMap(c=>c.documents||[]):[];
 const evidenceByCounty=new Map();
@@ -35,7 +61,7 @@ const countyRows=counties.map(c=>{
     }:{eligible:false}
   })).filter(m=>m.ranking.eligible||m.trend.eligible);
 
-  const snap=c.performanceIndex?.snapshot;
+  const snap=snapshotComplete(c)?c.performanceIndex?.snapshot:null;
   const delivery=c.deliveryLayer||{};
   const admin=c.administrationScorecard||{};
   const ev=(evidenceByCounty.get(c.geography?.geo_code)||[]).map(r=>({
@@ -91,6 +117,7 @@ const output={
   generated_from:['data/countyiq/county-summary.json','data/evidence/county-documents.json'],
   generated_at:mart.meta?.generated_at||mart.generated_at||null,
   coverage:{counties:countyRows.length,ranked_indicators:indicatorRankings.length,fiscal_scores:fiscalLeaderboard.filter(x=>Number.isFinite(x.score)).length,evidence_profiles:countyRows.filter(x=>x.evidence.count>0).length},
+  development_snapshot_method:snapshotMethod,
   development_snapshot:developmentLeaderboard,
   fiscal_delivery:fiscalLeaderboard,
   indicator_rankings:indicatorRankings,
