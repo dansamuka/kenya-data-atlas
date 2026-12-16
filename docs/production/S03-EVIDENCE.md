@@ -1,6 +1,6 @@
 # S03 evidence — hotfix suite (2026-12-16)
 
-S03 is PASS once #298, #299 and #300 are merged (this closure PR merges last). Each hotfix is its own PR with a regression test that fails before the fix and
+S03 is PASS_PENDING_FINAL_GATE once #298, #299 and #300 are merged (this closure PR merges last); its human review items are FHG-003 and FHG-005 in the Final Human Gate register (spec v1.6). Each hotfix is its own PR with a regression test that fails before the fix and
 passes after. Merging deploys to the public site, so every PR below waits for maintainer approval.
 
 | Item | PR | Status |

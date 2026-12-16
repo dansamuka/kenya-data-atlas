@@ -148,7 +148,7 @@
       ],
       "output": "Hotfix regression suite and candidate builds",
       "acceptance": "Malformed link recovers; county/constituency/ward URLs survive reload; withheld Narok not ranked as zero; matched petrol period; correct precision/units; tooltip closes, one toggle; 208 template statements checked as applicable; no synthetic fallback. Each issue reproduced or proved already fixed. If a previously reported count changes, recompute rather than hardcoding 208. Unsupported composite withheld; source-period and typed-error prerequisites precede fixes.",
-      "status": "PASS",
+      "status": "PASS_PENDING_FINAL_GATE",
       "evidence": [
         {
           "date": "2026-12-16",
@@ -170,6 +170,11 @@
         {
           "status": "NOTE",
           "scope": "Firefox-only rankings flake path removed with the duplicate test in #297; possible Firefox tab-visibility bug after pinning remains untested and is carried to S06"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "PASS_PENDING_FINAL_GATE",
+          "scope": "All automated acceptance criteria pass; human review deferred to the Final Human Gate (FHG-003 snapshot rename review, FHG-005 S03 hotfix review) under spec v1.6"
         }
       ]
     },
