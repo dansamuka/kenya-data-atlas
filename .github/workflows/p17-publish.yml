@@ -160,8 +160,10 @@ jobs:
           base='https://dansamuka.github.io/kenya-data-atlas'
           curl -fsSL --retry 5 --retry-delay 3 "$base/?release=$RELEASE_SHA" -o /tmp/index.html
           grep -q 'Kenya Data Atlas' /tmp/index.html
-          curl -fsSL --retry 5 --retry-delay 3 "$base/county-dashboard.html?release=$RELEASE_SHA" -o /tmp/county-dashboard.html
-          grep -q 'Kenya Data Atlas' /tmp/county-dashboard.html
+          # county-dashboard.html was retired on 2026-08-30 (5f54867a); CountyIQ is served from index.html
+          # and its published mart. Checking the retired page made every publish since then fail with 404.
+          curl -fsSL --retry 5 --retry-delay 3 "$base/data/countyiq/county-summary.json?release=$RELEASE_SHA" -o /tmp/county-summary.json
+          node -e "const d=JSON.parse(require('fs').readFileSync('/tmp/county-summary.json'));if(!Array.isArray(d.counties)||d.counties.length!==47)process.exit(1);"
           curl -fsSL --retry 5 --retry-delay 3 "$base/data/project-roadmap.json?release=$RELEASE_SHA" -o /tmp/roadmap.json
           curl -fsSL --retry 5 --retry-delay 3 "$base/data/release/v1.0.0.json?release=$RELEASE_SHA" -o /tmp/release.json
           node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('/tmp/roadmap.json'));const p=r.phases.find(x=>x.id==='P17');if(!p||p.status!=='complete')process.exit(1);const m=JSON.parse(fs.readFileSync('/tmp/release.json'));if(m.release_version!=='1.0.0'||m.release_status!=='released')process.exit(1);console.log('P17_LIVE_SMOKE_OK release=1.0.0');"
