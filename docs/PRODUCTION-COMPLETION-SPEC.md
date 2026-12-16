@@ -1,7 +1,7 @@
 # Kenya Data Atlas — Production Completion Specification
 
 **Document ID:** KDA-SPEC-P43-P60  
-**Version:** 1.4-draft — data-first, AI-native execution edition, capacity-driven scheduling (15 December 2026)  
+**Version:** 1.6-draft — data-first, AI-native execution edition, autonomous execution to a single final human gate (16 December 2026)  
 **Prepared:** 12 December 2026  
 **Status:** Revised proposed implementation authority; user-requested planning changes incorporated; repository adoption, release scope and implementation remain subject to governance. Not evidence of completed work.  
 **Repository:** https://github.com/dansamuka/kenya-data-atlas  
@@ -12,6 +12,8 @@
 > **Revision 1.1 note.** Changes from 1.0 are tagged **[R-nn]** inline and listed in the revision log (section 15). They come from the 12 December 2026 status review, which ran `npm test`, each validator, a live-site walkthrough, a headless-browser and axe audit of a local copy of `61b9877`, and deep-link tests with CPU throttling. Findings verified there are classified VERIFIED_CODE or VERIFIED_RUNTIME below. Everything else in 1.0 is unchanged.
 
 > **Revision 1.2 note.** Version 1.2 changes priorities, not standards. It treats the versioned, sourced, current data layer as the primary product, with the website and AI assistants as its two main consumers, and splits the programme into a stabilisation step and three release tiers (section 3.6). Changes are tagged **[R-20]** to **[R-28]** and listed in section 15.2. Every 1.1 ticket is kept; some move between P0, P1 and P2, and five tickets are added.
+
+> **Revision 1.6 note.** Removes every interim human intervention. Sessions S01–S24 run to completion on automated gates and an independent-context QA agent; every decision that needs a person (approvals, merges, interviews, rights, disputed statistics, model promotion, privacy, ownership, reviewer sign-off) is recorded in one Final Human Gate register and resolved once, at S25/P60. Until then each such decision takes its pre-declared conservative default. See the controlling amendment at the end of this document.
 
 > **Revision 1.4 note.** Removes every project timeline, time-box, dated milestone and effort estimate. Work on any session may start immediately when capacity is available; the session order is no longer a schedule. Technical prerequisites still gate only the integration that actually consumes a prerequisite's output, and every acceptance gate is unchanged. Maintainer-approved hotfixes deploy publicly. Changes are tagged **[R-38]** to **[R-40]** and listed in section 15.4.
 
@@ -1089,3 +1091,29 @@ Owner decision 2026-12-15: remove all timelines from this programme and allow im
 ### Owner decision — 2026-12-16: staged public artifact browser certification
 
 Full browser compatibility testing against the staged public artifact is consolidated at S25/P60 final certification. It is not an S01–S24 integration blocker. Retain scoped browser regressions, existing mandatory CI and Lighthouse checks, allowlist exclusion and staging tests, exact-SHA validation, and all applicable non-review approvals. At S25 run the complete applicable cross-browser and Lighthouse certification against the exact staged release candidate before authorized publication. Required independent human reviewer configuration is also deferred to S25. No production deployment is authorized by this amendment.
+
+### Owner execution amendment — 2026-12-16: autonomous execution to a single final human gate (controlling)
+
+Owner decision 2026-12-16: remove all human interventions until the very end. This amendment controls where it conflicts with any earlier section, including §3.5, §3.7, §3.9 (G7) and the 2026-12-15 amendment. No evidence standard is weakened, and nothing that needs a person is invented: every such item is deferred, not skipped.
+
+**1. No interim human step.** Sessions S01–S24 never wait for a person. The implementation agent implements, tests, opens PRs and integrates them once G1–G6 and G8 (where applicable) pass and an independent-context QA agent (§3.9) has reviewed the diff. Maintainer approval of individual merges, hotfix deploys and Pages reviewer configuration is replaced by these automated gates. G7 passes on documented QA-agent review; the human part of G7 moves to S25.
+
+**2. Final Human Gate register.** Every decision §3.9 assigns to the accountable maintainer or independent reviewer is recorded, when it arises, in `data/final-human-gate.json` (and summarised in `docs/production/FINAL-HUMAN-GATE.md`) with: id, session and ticket, the decision needed, the conservative default applied meanwhile, the evidence, and what changes if the human decides otherwise. S25/P60 resolves the whole register at once. No interim public claim of human review, user validation or independent certification is made.
+
+**3. Conservative defaults while a decision is pending.**
+
+| Decision needing a person | Default applied until S25 |
+|---|---|
+| Demand interviews and scope ratification (P43-10, P43-07) | Proceed on the approved Tier 0–2 scope in this specification; Tier 3 (S26–S31) stays deferred; interview slots stay pending, never invented |
+| Source rights or licence uncertainty | Publish only official public or openly licensed sources; anything uncertain is withheld from public outputs and listed |
+| Disputed statistical or methodological choice | Take the more conservative option (withhold, broaden bands, show uncertainty); record the alternative |
+| Model, composite or estimate promotion (P49, P54, P47) | Build, test and stage only; no new public promotion beyond what is already published |
+| Privacy approval (P58-08) | No telemetry |
+| Named owner for a maintained surface (e.g. P56-06 Opportunity Finder) | Surface stays default-off with explanation |
+| Exceptions to an acceptance gate | Not granted; the item stays FAIL or BLOCKED and is listed |
+| Release tagging, certification and independent sign-off (P60) | Not claimed; S25 performs them |
+
+**4. Session status.** A session whose automated acceptance criteria and gates all pass, and whose only open items are Final Human Gate entries, is recorded as `PASS_PENDING_FINAL_GATE` and does not block dependent sessions. It becomes `PASS` only when S25 resolves its entries. A session with any failing automated criterion stays `IN_PROGRESS`, `FAIL` or `BLOCKED`.
+
+**5. Final gate (S25/P60).** S25 adds one step before certification: the accountable maintainer and independent reviewer work through the Final Human Gate register. Each entry is accepted, reversed (with the change implemented and re-gated) or escalated; demand interviews are conducted or explicitly waived by the owner; certification follows only when the register is empty.
+
