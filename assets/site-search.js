@@ -14,7 +14,7 @@
     {kind:'page',label:'Compare places',sub:'Compare county indicators side by side',route:'#/compare',keywords:'compare county places metrics life elsewhere'},
     {kind:'page',label:'Series Explorer',sub:'Time series, observations and sources',route:'#/series/KDA-CPI-YOY-KEN',keywords:'series history observations trend time data'},
     {kind:'page',label:'Data & sources',sub:'Dataset catalogue and downloadable registries',route:'#/data',keywords:'data sources catalogue datasets download csv api registry'},
-    {kind:'page',label:'County Rankings & Insights',sub:'Rankings, development snapshot and fiscal delivery',route:'#/rankings',keywords:'rankings insights development fiscal delivery strengths gaps recognition'},
+    {kind:'page',label:'County Rankings & Insights',sub:'Rankings, execution & living-conditions snapshot and fiscal delivery',route:'#/rankings',keywords:'rankings insights development fiscal delivery strengths gaps recognition'},
     {kind:'page',label:'CountyIQ',sub:'County context, evidence, opportunities and fiscal history',route:'#/countyiq',keywords:'countyiq county intelligence evidence documents opportunities fiscal health education agriculture connectivity'}
   ];
 

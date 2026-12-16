@@ -140,18 +140,18 @@
 
     <section class="rankings-route" id="rankings-results" data-view="rankings" hidden>
       <div class="ri-hero">
-        <div><p class="eyebrow">County Rankings &amp; Insights</p><h1>See how Kenya's counties <em>compare and change.</em></h1><p>Explore indicator rankings, the current development snapshot, fiscal delivery, strengths and gaps, administration-period recognition and official county evidence.</p></div>
+        <div><p class="eyebrow">County Rankings &amp; Insights</p><h1>See how Kenya's counties <em>compare and change.</em></h1><p>Explore indicator rankings, the budget execution &amp; living-conditions snapshot, fiscal delivery, strengths and gaps, administration-period recognition and official county evidence.</p></div>
         <aside class="ri-hero-note"><small>Coverage</small><strong>47 counties</strong><span>Results are shown where the underlying evidence supports them; missing inputs remain visibly unscored.</span></aside>
       </div>
       <div class="ri-summary" id="ri-summary"><article><small>Loading rankings</small><strong>—</strong><span id="ri-load-state">Results load on demand.</span></article></div>
       <div class="ri-phase-strip" aria-label="Available results">
         <article><strong>Rankings &amp; trends</strong><span>National and peer positions for every eligible county indicator.</span></article>
-        <article><strong>Development snapshot</strong><span>A current 0–100 score with broad five-band relative position.</span></article>
+        <article><strong>Execution &amp; living-conditions snapshot</strong><span>A current 0–100 score from five named inputs, with a broad five-band relative position.</span></article>
         <article><strong>Fiscal delivery</strong><span>FY2024/25 execution, revenue mobilisation and arrears-control results.</span></article>
         <article><strong>Evidence &amp; recognition</strong><span>County strengths, administration-period recognition and official documents.</span></article>
       </div>
       <div class="ri-tabs" id="ri-tabs" role="tablist" aria-label="County results views">
-        <button type="button" class="active" role="tab" aria-selected="true" data-ri-tab="development">Development snapshot</button>
+        <button type="button" class="active" role="tab" aria-selected="true" data-ri-tab="development">Execution &amp; living conditions</button>
         <button type="button" role="tab" aria-selected="false" data-ri-tab="fiscal">Fiscal delivery</button>
         <button type="button" role="tab" aria-selected="false" data-ri-tab="indicator">Indicator rankings</button>
         <button type="button" role="tab" aria-selected="false" data-ri-tab="gaps">Strengths &amp; gaps</button>
@@ -161,8 +161,9 @@
       </div>
 
       <section class="ri-panel" data-ri-panel="development">
-        <div class="ri-panel-head"><div><p class="eyebrow">Current county development snapshot</p><h2>All 47 counties, one current view.</h2><p>The broad position band is the published comparison. Exact position is shown as a diagnostic so the underlying ordering remains inspectable.</p></div><span class="ri-count" id="ri-development-count"></span></div>
-        <div class="ri-table-wrap"><table class="ri-table"><thead><tr><th>County</th><th>Score</th><th>Relative position</th><th>Exact position*</th><th>Plausible range</th></tr></thead><tbody id="ri-development-body"><tr><td colspan="5">Loading development snapshot…</td></tr></tbody></table></div>
+        <div class="ri-panel-head"><div><p class="eyebrow">Budget execution &amp; living-conditions snapshot</p><h2>All 47 counties, one current view.</h2><p>The broad position band is the published comparison. Exact position is shown as a diagnostic so the underlying ordering remains inspectable. This is not a comprehensive development index: it measures only the five inputs below.</p></div><span class="ri-count" id="ri-development-count"></span></div>
+        <div class="ri-snapshot-method" id="ri-snapshot-method" aria-label="Snapshot inputs and weights"></div>
+        <div class="ri-table-wrap"><table class="ri-table"><thead><tr><th>County</th><th>Score</th><th>Relative position</th><th>Exact position*</th><th>Plausible range</th></tr></thead><tbody id="ri-development-body"><tr><td colspan="5">Loading snapshot…</td></tr></tbody></table></div>
         <p class="ri-note">* Exact composite position is diagnostic. Historical composite movement is not published.</p>
       </section>
 

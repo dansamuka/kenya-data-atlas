@@ -11,6 +11,56 @@
     "fiscal_scores": 46,
     "evidence_profiles": 47
   },
+  "development_snapshot_method": {
+    "label": "Budget execution & living-conditions snapshot",
+    "measures": "Budget execution (overall and development absorption) plus rent burden, school attendance and labour-force participation. It is not a comprehensive development index.",
+    "primary_weighting": "equal_domain",
+    "weighting_note": "Each domain counts equally; inputs share their domain's weight. Two alternative weightings are published as sensitivity diagnostics.",
+    "minimum_inputs": 5,
+    "minimum_rule": "A county is scored only when all 5 inputs are published for it; otherwise it is shown as withheld.",
+    "inputs": [
+      {
+        "indicator_code": "IND-COUNTY-BUDGET-ABSORPTION",
+        "name": "County budget absorption rate",
+        "domain": "fiscal",
+        "domain_label": "Budget execution",
+        "weight": 0.125,
+        "higher_is_better": true
+      },
+      {
+        "indicator_code": "IND-COUNTY-DEVELOPMENT-ABSORPTION",
+        "name": "Development budget absorption rate",
+        "domain": "fiscal",
+        "domain_label": "Budget execution",
+        "weight": 0.125,
+        "higher_is_better": true
+      },
+      {
+        "indicator_code": "IND-LABOUR-FORCE-PARTICIPATION",
+        "name": "Labour-force participation rate, age 15–64",
+        "domain": "economic",
+        "domain_label": "Economic",
+        "weight": 0.25,
+        "higher_is_better": true
+      },
+      {
+        "indicator_code": "IND-RENT-BURDEN",
+        "name": "Rent as a share of household expenditure",
+        "domain": "living",
+        "domain_label": "Living standards",
+        "weight": 0.25,
+        "higher_is_better": false
+      },
+      {
+        "indicator_code": "IND-SCHOOL-ATTENDANCE-RATE",
+        "name": "Population age 3+ at school or learning institution",
+        "domain": "education",
+        "domain_label": "Education",
+        "weight": 0.25,
+        "higher_is_better": true
+      }
+    ]
+  },
   "development_snapshot": [
     {
       "geo_code": "KEN-C020",

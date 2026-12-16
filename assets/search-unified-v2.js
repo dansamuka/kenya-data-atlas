@@ -12,7 +12,7 @@
     ['Compare places','Compare places within and across geographic levels','#/compare','compare county constituency ward eligibility'],
     ['Series Explorer','Time series, observations and sources','#/series/KDA-CPI-YOY-KEN','series history revisions observations trend'],
     ['Data & sources','Dataset catalogue and source lineage','#/data','data sources catalogue datasets download lineage'],
-    ['County Rankings & Insights','Rankings, development snapshot and fiscal delivery','#/rankings','rankings development fiscal delivery'],
+    ['County Rankings & Insights','Rankings, execution & living-conditions snapshot and fiscal delivery','#/rankings','rankings development fiscal delivery'],
     ['CountyIQ','County context, evidence, opportunities and fiscal history','#/countyiq','countyiq evidence opportunities fiscal']
   ].map(([label,sub,route,keywords])=>({kind:'page',label,sub,route,keywords}));
   let indexPromise=null,lastQuery='',activeIndex=-1,currentItems=[];

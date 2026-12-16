@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const html=read('index.html'),js=read('assets/rankings-insights.js'),css=read('assets/rankings-insights.css'),visual=read('assets/rankings-visual-v2.js'),visualCss=read('assets/rankings-visual-v2.css'),siteV2=read('assets/site-v2.js'),lazy=read('assets/lazy-integrations.js'),router=read('assets/router.js');
 const out=JSON.parse(read('data/results/county-results.json'));
 const assert=(ok,msg)=>{if(!ok)throw new Error(`Rankings UI validation: ${msg}`);};
-for(const token of ['#/rankings','data-view="rankings"','County Rankings &amp; Insights','Development snapshot','Fiscal delivery','Indicator rankings','Strengths &amp; gaps','Administration scorecards','Recognition','Official evidence'])assert(html.includes(token),`missing UI token ${token}`);
+for(const token of ['#/rankings','data-view="rankings"','County Rankings &amp; Insights','Execution &amp; living conditions','id="ri-snapshot-method"','Fiscal delivery','Indicator rankings','Strengths &amp; gaps','Administration scorecards','Recognition','Official evidence'])assert(html.includes(token),`missing UI token ${token}`);
 assert(!html.includes('Methods &amp; Comparability')&&!html.includes('Indicator policy catalogue')&&!html.includes('Cross-level decisions'),'backend/methods copy still exposed in main UI');
 assert(router.includes("'rankings'")&&router.includes('County Rankings & Insights'),'rankings route missing');
 assert(lazy.includes('assets/rankings-insights.js')&&lazy.includes("view==='rankings'"),'rankings UI not lazy-loaded');

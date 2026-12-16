@@ -236,8 +236,8 @@
       "formats": {
         "json": {
           "path": "data/results/county-results.json",
-          "bytes": 1424398,
-          "sha256": "b26442e3035845e98f796aaa865b34e0cefd2b748cf6763d77937e7dc94d6176"
+          "bytes": 1426356,
+          "sha256": "f6edebf09bb9662d756b12f5c99b3e8009b696b0008023325567dc4018202d9c"
         },
         "csv": {
           "path": "data/distribution/csv/county-results.csv",
