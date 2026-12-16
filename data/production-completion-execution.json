@@ -768,7 +768,7 @@
         }
       ],
       "output": "Independent UI release evidence, approved tag/deploy",
-      "acceptance": "All core journeys pass Chromium/Firefox/WebKit and documented device checks; zero unhandled errors; accessibility assessment and performance budgets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at field p75 or ratified lab proxy; mobile Lighthouse ≥90; first paint ≤500 KB and route ≤1 MB compressed); Tier 1 gates remain green; independent review and verified deployment.",
+      "acceptance": "All core journeys pass Chromium/Firefox/WebKit and documented device checks; zero unhandled errors; accessibility assessment and performance budgets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at field p75 or ratified lab proxy; mobile Lighthouse ≥90; first paint ≤500 KB and route ≤1 MB compressed); Tier 1 gates remain green; independent review and verified deployment. Owner decision 2026-12-16: complete full staged public artifact cross-browser and Lighthouse certification on the exact release candidate; configure required independent human reviewers at S25 only. Retain existing mandatory CI and scoped regression tests during S01–S24.",
       "status": "planned",
       "evidence": []
     },
