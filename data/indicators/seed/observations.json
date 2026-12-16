@@ -758,31 +758,31 @@
   },
   {
     "series_code": "KDA-FUEL-PETROL-KEN-C047",
-    "period_start": "2026-08-14",
-    "period_end": "2026-08-14",
-    "period_type": "point_in_time",
-    "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+    "period_start": "2026-08-15",
+    "period_end": "2026-09-14",
+    "period_type": "period",
+    "period_label": "15 Aug–14 Sep 2026",
     "value": 214.03,
     "geographic_method": "direct",
     "statistical_status": "final",
     "release_code": "REL-EPRA-FUEL-AUG2026",
     "source_url": "https://www.epra.go.ke/pump-price-formulae",
-    "published_at": "2026-08-14",
-    "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+    "published_at": "",
+    "notes": "Maximum retail price of Super Petrol, Nairobi pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
   },
   {
     "series_code": "KDA-FUEL-PETROL-KEN-C001",
-    "period_start": "2026-08-14",
-    "period_end": "2026-08-14",
-    "period_type": "point_in_time",
-    "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+    "period_start": "2026-08-15",
+    "period_end": "2026-09-14",
+    "period_type": "period",
+    "period_label": "15 Aug–14 Sep 2026",
     "value": 210.87,
     "geographic_method": "direct",
     "statistical_status": "final",
     "release_code": "REL-EPRA-FUEL-AUG2026",
     "source_url": "https://www.epra.go.ke/pump-price-formulae",
-    "published_at": "2026-08-14",
-    "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022."
+    "published_at": "",
+    "notes": "Maximum retail price of Super Petrol, Mombasa pricing town, announced 14 August 2026 under the Petroleum Act 2019 and Legal Notice No. 192 of 2022. Reference period normalised on 2026-12-15 (P44-13) from the announcement date to the effective pricing cycle; the announcement date (14 August 2026) is recorded here because published_at may not precede the reference period, matching the other 45 county rows."
   },
   {
     "series_code": "KDA-P04-POVERTY-KEN-C001",

@@ -694,12 +694,12 @@
     "geo_code": "KEN-C047",
     "dataset_code": "DS-EPRA-FUEL-HEADLINE",
     "frequency": "monthly",
-    "period_type": "point_in_time",
+    "period_type": "period",
     "unit_code": "kes_per_litre",
     "price_basis": "not_applicable",
     "transformation": "level",
     "geographic_method": "direct",
-    "comparability_group": "FUEL-PETROL-EPRA-PRICING-CYCLE"
+    "comparability_group": "EPRA-SUPER-PETROL-PRICING-TOWN"
   },
   {
     "code": "KDA-FUEL-PETROL-KEN-C001",
@@ -707,12 +707,12 @@
     "geo_code": "KEN-C001",
     "dataset_code": "DS-EPRA-FUEL-HEADLINE",
     "frequency": "monthly",
-    "period_type": "point_in_time",
+    "period_type": "period",
     "unit_code": "kes_per_litre",
     "price_basis": "not_applicable",
     "transformation": "level",
     "geographic_method": "direct",
-    "comparability_group": "FUEL-PETROL-EPRA-PRICING-CYCLE"
+    "comparability_group": "EPRA-SUPER-PETROL-PRICING-TOWN"
   },
   {
     "code": "KDA-P04-POVERTY-KEN-C001",

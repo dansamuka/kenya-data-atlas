@@ -108202,7 +108202,7 @@
       "conflict_id": ""
     },
     {
-      "record_or_slot_id": "observation:16c10eee-1355-560b-8caf-f13cc99aa4ba",
+      "record_or_slot_id": "observation:05766150-084c-541b-babd-daa7ad2ca349",
       "record_type": "preferred_observation",
       "indicator_id": "IND-FUEL-PETROL",
       "geography_id": "d4d620d7-8602-55a8-8c78-774bc9148a70",
@@ -108224,8 +108224,8 @@
       "audited_at": "2026-09-12",
       "requires_manual_review": false,
       "series_code": "KDA-FUEL-PETROL-KEN-C001",
-      "observation_id": "16c10eee-1355-560b-8caf-f13cc99aa4ba",
-      "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+      "observation_id": "05766150-084c-541b-babd-daa7ad2ca349",
+      "period_label": "15 Aug–14 Sep 2026",
       "badge": "A",
       "source_class": "official",
       "geographic_method": "direct",
@@ -192624,7 +192624,7 @@
       "conflict_id": ""
     },
     {
-      "record_or_slot_id": "observation:b35b7fcf-8660-5822-9732-98b69435d42b",
+      "record_or_slot_id": "observation:bf52367e-2f9e-570d-9337-06f8845c2fd5",
       "record_type": "preferred_observation",
       "indicator_id": "IND-FUEL-PETROL",
       "geography_id": "bf6864bc-9f15-5e5f-819e-b6c30c83e8e8",
@@ -192646,8 +192646,8 @@
       "audited_at": "2026-09-12",
       "requires_manual_review": false,
       "series_code": "KDA-FUEL-PETROL-KEN-C047",
-      "observation_id": "b35b7fcf-8660-5822-9732-98b69435d42b",
-      "period_label": "Announced 14 Aug 2026, effective 15 Aug – 14 Sep 2026",
+      "observation_id": "bf52367e-2f9e-570d-9337-06f8845c2fd5",
+      "period_label": "15 Aug–14 Sep 2026",
       "badge": "A",
       "source_class": "official",
       "geographic_method": "direct",

@@ -67,7 +67,7 @@ for (const s of targetSeries) {
   const expected = mappingByGeo.get(geo.geo_code);
   assert(expected, `${s.series_code}: no pricing-town mapping for ${geo.geo_code}`);
   assert(s.geographic_method === 'proxy', `${s.series_code}: geographic_method must be proxy`);
-  assert(s.comparability_group === 'EPRA-SUPER-PETROL-PRICING-TOWN-AUG2026', `${s.series_code}: unexpected comparability group`);
+  assert(s.comparability_group === 'EPRA-SUPER-PETROL-PRICING-TOWN', `${s.series_code}: unexpected comparability group`); // P44-13: shared with the Nairobi and Mombasa pricing-town series
 
   const o = obsById.get(s.latest_observation_id);
   assert(o, `${s.series_code}: latest observation missing`);
