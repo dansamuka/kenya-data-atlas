@@ -15,28 +15,28 @@ test.use({ serviceWorkers: 'block' });
 
 const MART = '**/data/countyiq/county-summary.json*';
 
-for (const failure of [
-  { kind: 'http', fulfil: { status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' } },
-  { kind: 'invalid', fulfil: { status: 200, contentType: 'application/json', body: '{"meta":' } }
-]) {
-  test(`P45-17: a ${failure.kind} mart failure shows a typed error and no county figures`, async ({ page }) => {
-    let fail = true;
-    await page.route(MART, route => (fail ? route.fulfill(failure.fulfil) : route.continue()));
-    await page.goto('/#/countyiq', { waitUntil: 'domcontentloaded' });
+// One page walks both typed failures and the recovery: HTTP error, then invalid JSON, then success.
+test('P45-17: mart failures show a typed error, no county figures, and retry recovers', async ({ page }) => {
+  const failures = [
+    { kind: 'http', fulfil: { status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' } },
+    { kind: 'invalid', fulfil: { status: 200, contentType: 'application/json', body: '{"meta":' } }
+  ];
+  let step = 0;
+  await page.route(MART, route => (step < failures.length ? route.fulfill(failures[step].fulfil) : route.continue()));
+  await page.goto('/#/countyiq', { waitUntil: 'domcontentloaded' });
 
-    const view = page.locator('#countyiq-view');
+  const view = page.locator('#countyiq-view');
+  const alert = page.locator('#ciq-metrics [role="alert"]');
+  for (const failure of failures) {
     await expect(view).toHaveAttribute('data-countyiq-state', 'error', { timeout: 30_000 });
     await expect(view).toHaveAttribute('data-countyiq-error', failure.kind);
-    const alert = page.locator('#ciq-metrics [role="alert"]');
     await expect(alert).toContainText('No county figures or rankings are shown');
     // No bundled counties: the picker never fills and no benchmark or rank is rendered.
     expect(await page.locator('#ciq-county-select option[value^="KEN-C"]').count()).toBe(0);
-    expect(await page.locator('#countyiq-view').getByText(/\bof 6\b/).count()).toBe(0);
-
-    // Retry recovers once the mart is reachable again.
-    fail = false;
+    expect(await view.getByText(/\bof 6\b/).count()).toBe(0);
+    step += 1;
     await alert.getByRole('button', { name: 'Try again' }).click();
-    await expect(view).toHaveAttribute('data-countyiq-state', 'production', { timeout: 30_000 });
-    expect(await page.locator('#ciq-county-select option[value^="KEN-C"]').count()).toBe(47);
-  });
-}
+  }
+  await expect(view).toHaveAttribute('data-countyiq-state', 'production', { timeout: 30_000 });
+  expect(await page.locator('#ciq-county-select option[value^="KEN-C"]').count()).toBe(47);
+});
