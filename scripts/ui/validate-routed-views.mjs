@@ -21,15 +21,17 @@ const compare=read('assets/compare.js');
 const ux=read('assets/ux-polish.js');
 
 try{
-  const routeLinks=['#/pulse','#/explore','#/compare','#/series/KDA-CPI-YOY-KEN','#/data','#/rankings','#/countyiq'];
+  const routeLinks=['#/pulse','#/explore','#/compare','#/series/KDA-CPI-YOY-KEN','#/data','#/rankings','#/countyiq','#/nakuru-revenue'];
   for(const href of routeLinks)assert(html.includes(`href="${href}"`),`missing navigation route ${href}`);
-  for(const view of ['home','pulse','explore','compare','series','data','rankings','countyiq'])assert(html.includes(`data-view="${view}"`),`missing data-view ${view}`);
+  for(const view of ['home','pulse','explore','compare','series','data','rankings','countyiq','nakuru-revenue'])assert(html.includes(`data-view="${view}"`),`missing data-view ${view}`);
   assert(html.includes('id="home-glance-grid"'),'home is missing the short at-a-glance teaser');
   assert(html.includes('id="pulse-filters"')&&['core','economy','social','environment','institutions'].every(x=>html.includes(`data-pulse-filter="${x}"`)),'Pulse category picker is incomplete');
   assert(html.includes('class="geo-context-rail"')&&html.includes('class="geo-workspace"'),'Explore persistent context rail is missing');
   assert(html.includes('id="countyiq-view"')&&html.includes('id="ciq-county-select"'),'integrated CountyIQ route is incomplete');
   assert(html.includes('id="rankings-results"')&&html.includes('id="ri-indicator-body"'),'rankings/results route is incomplete');
   console.log('IA_EIGHT_ROUTE_STRUCTURE_OK');
+  assert(html.includes('data-src="nakuru-revenue.html"')&&exists('nakuru-revenue.html'),'Nakuru Revenue must have a lazy, same-origin map');
+  assert(router.includes("next.view==='nakuru-revenue'"),'Nakuru Revenue must initialize only on route entry');
 
   for(const token of ['hashchange','popstate','data-view-link','window.KDARouter','canonicalHash','#/explore/','countyiq'])assert(router.includes(token),`router missing ${token}`);
   assert(router.includes("'#map/'")||router.includes("startsWith('#map/')"),'legacy map hashes are not canonicalised');

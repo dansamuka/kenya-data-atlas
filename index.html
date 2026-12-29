@@ -29,6 +29,7 @@
       <a href="#/data" data-view-link="data">Data</a>
       <a href="#/rankings" data-view-link="rankings">Rankings</a>
       <a href="#/countyiq" data-view-link="countyiq">CountyIQ</a>
+      <a href="#/nakuru-revenue" data-view-link="nakuru-revenue">Nakuru Revenue</a>
     </nav>
     <button class="header-search" data-focus-search aria-label="Open search">⌕ <span>Search</span></button>
   </header>
@@ -239,12 +240,20 @@
       </div>
     </section>
 
+    <section class="nakuru-revenue-route" id="nakuru-revenue-view" data-view="nakuru-revenue" hidden aria-labelledby="nakuru-revenue-heading">
+      <div class="nakuru-revenue-toolbar">
+        <div><h1 id="nakuru-revenue-heading">Nakuru Revenue Atlas</h1><p>Explore reported collections and location-tagged illustrative revenue scenarios. Project overlays stay in your browser.</p></div>
+        <a href="nakuru-revenue.html" target="_blank" rel="noopener">Open full-screen map ↗</a>
+      </div>
+      <iframe id="nakuru-revenue-frame" data-src="nakuru-revenue.html" title="Interactive Nakuru County revenue atlas" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+
     <section class="catalogue-section section" id="catalogue" data-view="data" hidden>
       <div class="catalogue-copy"><p class="eyebrow">Data catalogue</p><h2>Follow the number<br>back to its source.</h2><p>Browse documented datasets, inspect coverage and download the observations used across the Atlas.</p><div class="coverage"><div><strong>Public</strong><span>indicator catalogue</span></div><div><strong>Open</strong><span>downloadable data</span></div><div><strong>4</strong><span>geographic levels</span></div></div><button class="primary-button" data-toast="Downloadable JSON and CSV registries are available in the data catalogue.">Browse the catalogue →</button></div><div class="dataset-list" id="dataset-list"></div>
     </section>
   </main>
 
-  <footer><div class="footer-brand"><span class="brand-mark"><i></i><i></i><i></i></span><div><strong>Kenya Data Atlas</strong><p>Understand Kenya. Compare places. Follow the data.</p></div></div><div class="footer-links"><a href="#/pulse">Pulse</a><a href="#/explore">Explore</a><a href="#/compare">Compare</a><a href="#/series/KDA-CPI-YOY-KEN">Series</a><a href="#/data">Data & sources</a><a href="#/rankings">Rankings</a><a href="#/countyiq">CountyIQ</a><a href="README.md">About</a></div></footer>
+  <footer><div class="footer-brand"><span class="brand-mark"><i></i><i></i><i></i></span><div><strong>Kenya Data Atlas</strong><p>Understand Kenya. Compare places. Follow the data.</p></div></div><div class="footer-links"><a href="#/pulse">Pulse</a><a href="#/explore">Explore</a><a href="#/compare">Compare</a><a href="#/series/KDA-CPI-YOY-KEN">Series</a><a href="#/data">Data & sources</a><a href="#/rankings">Rankings</a><a href="#/countyiq">CountyIQ</a><a href="#/nakuru-revenue">Nakuru Revenue</a><a href="README.md">About</a></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/data-loader.js?v=20260831-cache-v1"></script>
   <!-- Lazy route module contract: assets/geo-explorer.js -->

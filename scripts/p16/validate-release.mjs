@@ -68,7 +68,7 @@ assert(scriptBytes <= budgets.js, `initial JS ${scriptBytes}B exceeds ${budgets.
 assert(initialBytes <= budgets.initialLocal, `initial local shell ${initialBytes}B exceeds ${budgets.initialLocal}B budget`);
 console.log(`P16_STATIC_BUDGET_OK html=${htmlBytes} css=${styleBytes} js=${scriptBytes} total=${initialBytes}`);
 
-const requiredRoutes = ['#/', '#/pulse', '#/explore', '#/compare', '#/series/KDA-CPI-YOY-KEN', '#/data', '#/rankings', '#/countyiq'];
+const requiredRoutes = ['#/', '#/pulse', '#/explore', '#/compare', '#/series/KDA-CPI-YOY-KEN', '#/data', '#/rankings', '#/countyiq', '#/nakuru-revenue'];
 for (const route of requiredRoutes) {
   const needle = route === '#/' ? 'href="#/"' : route.includes('/series/') ? `href="${route}"` : `href="${route}"`;
   assert(html.includes(needle) || route === '#/', `critical route is not linked from the shell: ${route}`);

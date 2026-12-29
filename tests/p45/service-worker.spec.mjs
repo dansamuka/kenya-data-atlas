@@ -48,3 +48,12 @@ test('P45-02: activation deletes only this app\'s outdated caches', async () => 
   await done;
   assert.deepEqual([...w.stores.keys()].sort(), ['sibling-project-site-v1', 'workbox-precache-v2']);
 });
+
+test('Nakuru Revenue: offline first-open returns an explicit offline document (not the parent shell)', async () => {
+  const shell = new Response('<!doctype html><title>Atlas</title>', { headers: { 'Content-Type': 'text/html' } });
+  const w = loadWorker({ networkUp: false, cached: { './index.html': shell } });
+  const request = { method: 'GET', mode: 'navigate', url: 'https://dansamuka.github.io/kenya-data-atlas/nakuru-revenue.html' };
+  const res = await dispatchFetch(w, request);
+  assert.equal(res.status, 503);
+  assert.match(await res.text(), /Revenue map unavailable offline/);
+});

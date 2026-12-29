@@ -4,7 +4,7 @@
  * style request returns a typed 503 instead of index.html. Only navigations fall back to the shell.
  */
 const CACHE_PREFIX='kenya-data-atlas-';
-const CACHE_NAME=CACHE_PREFIX+'v3-20261215-scoped';
+const CACHE_NAME=CACHE_PREFIX+'v4-20261229-revenue-route';
 const APP_SHELL=['./','./index.html','./assets/styles.css','./assets/router.js','./assets/app.js','./assets/pulse-carousel.css','./assets/pulse-carousel.js','./assets/data-loader.js','./assets/site-v2.css','./assets/site-v2.js','./assets/site-v2-route.css','./assets/site-v2-route.js','./assets/pwa-v2.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));
@@ -20,8 +20,9 @@ self.addEventListener('fetch',event=>{
   const requestUrl=new URL(event.request.url);
   if(requestUrl.origin!==self.location.origin)return;
   const isNavigation=event.request.mode==='navigate';
+  const isRevenuePage=requestUrl.pathname.endsWith('/nakuru-revenue.html');
   event.respondWith(fetch(event.request).then(response=>{
     if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
     return response;
-  }).catch(()=>caches.match(event.request).then(cached=>cached||(isNavigation?caches.match('./index.html'):offlineFailure(event.request)))));
+  }).catch(()=>caches.match(event.request).then(cached=>cached||(isRevenuePage?new Response('<!doctype html><html lang="en"><meta charset="utf-8"><title>Revenue map offline</title><body><h1>Revenue map unavailable offline</h1><p>Connect to the internet and reload this page.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','X-KDA-Offline':'1'}}):isNavigation?caches.match('./index.html'):offlineFailure(event.request)))));
 });
