@@ -57,3 +57,20 @@ test('Shell links to the public standalone module without eager loading, and mod
   assert.match(moduleHtml, /HDX \/ American Red Cross/);
   assert.match(moduleHtml, /nakuru\.revenue\.overlays\.v1/);
 });
+
+test('Land evidence is modeled independently of actual and incremental receipts',()=>{
+  const geometry=moduleHtml.match(/<script id="countyGeometry" type="application\/json">([\s\S]*?)<\/script>/)[1];
+  const script=moduleHtml.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+  const ctx=vm.createContext({document:{getElementById:()=>({textContent:geometry})},Intl,console,localStorage:{getItem:()=>null}});
+  vm.runInContext(script.split("const svg=$('mapSvg')")[0],ctx);
+  const run=source=>vm.runInContext(source,ctx);
+  assert.equal(run('landPoints.length'),17);
+  assert.equal(run('new Set(landPoints.map(r=>r.area)).size'),11);
+  assert.equal(run('landPoints.every(r=>inside(r.lon,r.lat)&&r.valueHigh>=r.valueLow&&r.source.startsWith("https://"))'),true);
+  assert.equal(run('landSensitivity(landPoints[0],.125,1,100)[0]'),62500);
+  assert.equal(run('landSensitivity(landPoints[3],1,.5,50)[1]'),17500);
+  assert.equal(run('landSensitivity(landPoints[3],0,1,100)'),null);
+  assert.equal(run('seed.reduce((a,r)=>a+amount(r),0)'),31825000);
+  assert.equal(run('facilities.length'),16);
+  assert.match(moduleHtml,/No countywide estimate is calculated/);
+});
