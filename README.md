@@ -55,6 +55,10 @@ The dedicated results surface publishes the analytical outputs of CountyIQ rathe
 
 CountyIQ brings together fiscal history, health and living standards, education, economy, agriculture, connectivity, peer context, trends and official county evidence. It does not assign personal governor causal scores.
 
+### Nakuru Revenue Atlas (beta)
+
+The [Nakuru Revenue](https://dansamuka.github.io/kenya-data-atlas/#/nakuru-revenue) tab opens a self-contained location-tagged county fiscal workspace. It distinguishes the signed FY2025/26 county collection report (including restricted FIF) from illustrative, unverified incremental revenue scenarios. All pins are approximate locality tags. Users can filter, model, import/export project overlays and drop pins; overlays remain browser-local. The static map is a pinned snapshot of the standalone Nakuru application (source revision `34a06a258f6b36a4dbd14d8110abaedc138726c0`), not a live data or AI service. Its separately attributed KDA county boundary and official revenue report remain visible. Refresh the snapshot deliberately when the standalone app updates; do not mix its modelled values with canonical Atlas registries.
+
 ### Action & Opportunity Finder Beta
 
 P14 adds a bounded, date-aware programme layer inside CountyIQ. Programme status, amount and window claims are source-backed; stale records are downgraded after their review date. A county relevance match is an evidence-based thematic signal and **does not establish personal eligibility**.

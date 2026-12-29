@@ -16,3 +16,15 @@
 @media(max-width:1180px){[data-view="pulse"] .metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.geo-workspace{grid-template-columns:1fr}.geo-context-rail{position:static}.geo-context-rail .geo-header{display:grid;grid-template-columns:1fr minmax(220px,.45fr);gap:1rem}.home-glance .metric-grid,[data-view="pulse"] .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#main-nav a.active:after,#main-nav a[aria-current="page"]:after{display:none}.geo-context-rail .geo-header{display:block}.home-glance .metric-grid,[data-view="pulse"] .metric-grid{grid-template-columns:1fr}.pulse-filter-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:.25rem}.pulse-filter-bar button{white-space:nowrap}}
+
+/* Revenue workspace: isolated document, loaded only on route entry. */
+.nakuru-revenue-route{padding:1.15rem clamp(.6rem,2.4vw,2rem) 1.6rem;background:#f4f7f4}
+.nakuru-revenue-toolbar{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin:0 0 .85rem}
+.nakuru-revenue-toolbar h1{font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.2;margin:0;color:var(--green)}
+.nakuru-revenue-toolbar p{margin:.35rem 0 0;font-size:.85rem;color:var(--muted)}
+.nakuru-revenue-toolbar a{flex-shrink:0;display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:white;color:var(--green2);font-weight:700;font-size:.8rem;padding:.65rem .8rem}
+#nakuru-revenue-frame{display:block;border:1px solid var(--line);border-radius:12px;width:100%;height:max(680px,calc(100dvh - 165px));background:#fff}
+#main-nav a[data-view-link="nakuru-revenue"]{white-space:nowrap}
+.footer-links{flex-wrap:wrap}
+@media(min-width:901px) and (max-width:1280px){.site-header{gap:1rem;padding-inline:2vw}.site-header #main-nav{gap:clamp(.5rem,1vw,1rem)}}
+@media(max-width:760px){.nakuru-revenue-route{padding:.65rem .45rem 1rem}.nakuru-revenue-toolbar{align-items:flex-start;flex-wrap:wrap;gap:.5rem}.nakuru-revenue-toolbar a{padding:.5rem .65rem}#nakuru-revenue-frame{height: max(610px,calc(100dvh - 140px));border-radius:8px}}

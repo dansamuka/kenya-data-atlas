@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const exact = new Set([
- 'index.html','county-dashboard.html','404.html','robots.txt','sitemap.xml','manifest.webmanifest','sw.js','.nojekyll','README.md','LICENSE','DATA-NOTICE.md',
+ 'index.html','nakuru-revenue.html','county-dashboard.html','404.html','robots.txt','sitemap.xml','manifest.webmanifest','sw.js','.nojekyll','README.md','LICENSE','DATA-NOTICE.md',
  'data/distribution/manifest.json','data/distribution/checksums.sha256',
  'data/indicators/registry/worldbank-display.json','data/indicators/registry/cross-level-eligibility.json',
  'data/geography/reference/geography-subsets.json','data/indicators/seed/placeholder-taxonomy.json',
@@ -42,7 +42,7 @@ export function build(root,out) {
  for(const product of manifest.products){if(product.schema)add(product.schema);for(const format of Object.values(product.formats))add(format.path);}
  for(const subset of Object.values(manifest.subsets)){add(subset.index.path);for(const row of read(subset.index.path))add(row.path);}
  const selected=tracked.filter(p=>allowed(p,products));
- for(const p of [...products,'index.html','sw.js','data/distribution/manifest.json'])assert(selected.includes(p),'Missing public file: '+p);
+ for(const p of [...products,'index.html','nakuru-revenue.html','sw.js','data/distribution/manifest.json'])assert(selected.includes(p),'Missing public file: '+p);
  fs.mkdirSync(out,{recursive:false});
  for(const p of selected){
   const src=path.join(root,p),dest=path.join(out,p);
@@ -56,7 +56,7 @@ export function build(root,out) {
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(process.argv[2]==='--self-test'){
   for(const p of ['.git/config','.github/workflows/a.yml','data/raw/a.json','data/staged/a.json','data/p42/sae-pilot.json','docs/production/a.md','scripts/a.js','assets/../secret.js','assets/.env','assets/a.js.map'])assert(!allowed(p),p);
-  for(const p of ['index.html','assets/app.js','data/ui/initial-pulse.json'])assert(allowed(p),p);
+  for(const p of ['index.html','nakuru-revenue.html','assets/app.js','data/ui/initial-pulse.json'])assert(allowed(p),p);
   assert(allowed('data/distribution/ndjson/units.ndjson',new Set(['data/distribution/ndjson/units.ndjson'])));
   const sample=footprint([{name:'a.json',size:11},{name:'b.json',size:13},{name:'index.html',size:7}]);
   assert.equal(sample.bytes,31);assert.equal(sample.byType.json,24);
